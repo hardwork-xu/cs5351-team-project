@@ -1,7 +1,6 @@
-# CS5351 Team Project / CS5351 团队项目
+# CS5351 Team Project
 
 Private collaboration repository for the CS5351 Software Engineering team project.
-本仓库是用于 CS5351 软件工程团队项目的私有协作仓库。
 
 ## Current Status / 当前状态
 
@@ -14,7 +13,7 @@ Private collaboration repository for the CS5351 Software Engineering team projec
 * Default branch: `main`
   默认分支：`main`
 
-* Development approach: Agile, with at least three sprints
+* Development approach: Agile, with at least 3 sprints
   开发方法：采用敏捷开发，至少完成三个冲刺周期
 
 ## Working Agreement / 团队协作约定
@@ -26,7 +25,7 @@ Private collaboration repository for the CS5351 Software Engineering team projec
    所有开发工作都应在短期分支上完成；不要将功能开发代码直接提交到 `main` 分支。
 
 3. Open a Pull Request and request at least one teammate review before merging.
-   合并代码前必须创建 Pull Request，并邀请至少一名团队成员进行代码审查。
+   合并代码前必须创建 Pull Request，并邀请组长进行代码审查。
 
 4. Add or update tests for every behavior change.
    每当软件行为发生改变时，都必须添加或更新相应的测试。
