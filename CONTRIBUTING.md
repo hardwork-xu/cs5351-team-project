@@ -1,5 +1,8 @@
 # Contributing Guide
 
+> New to GitHub? Read [GitHub Workflow for Beginners](docs/guides/github-workflow-for-beginners.md) first.  
+> GitHub 新手请先阅读这份中英对照协作指南。
+
 ## Issue-First Workflow
 
 Before starting work, create or claim an Issue with a clear acceptance criterion. Link all branches and Pull Requests to that Issue.
