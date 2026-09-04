@@ -47,7 +47,20 @@ Private collaboration repository for the CS5351 Software Engineering team projec
 | `docs/meetings/`     | Weekly standing-meeting minutes                  | 存放每周团队例会的会议纪要         |
 | `docs/sprints/`      | Sprint goals, plans, reviews, and retrospectives | 存放各冲刺周期的目标、计划、评审和回顾记录 |
 | `docs/burndown/`     | Burndown data and exported charts                | 存放燃尽图数据和导出的图表         |
-| `docs/evidence/`     | Weekly evidence index for the final report       | 存放用于最终报告的每周工作证据索引     |
+| `docs/evidence/`     | Evidence guidance for the final report           | 存放最终报告证据的整理规则          |
+| `docs/weekly/`       | Week 1–13 working records and evidence indexes   | 存放第 1–13 周工作记录与证据索引    |
+| `docs/discussions/`  | Raw discussion records and processing guidance   | 存放小组讨论原文及整理说明          |
+| `docs/guides/`       | Team onboarding and operating guides             | 存放组员入门与操作指南            |
+| `docs/report/`       | Final-report claim-to-evidence map                | 存放最终报告声明与证据对应表         |
+
+## Start Here / 从这里开始
+
+- Team members / 组员入门: [GitHub Workflow for Beginners](docs/guides/github-workflow-for-beginners.md)
+- Weekly records / 每周记录: [Week 1–13 Index](docs/weekly/README.md)
+- Discussion records / 讨论记录: [Discussion Recording Workflow](docs/discussions/README.md)
+- Sprint management / 冲刺管理: [Sprint Index](docs/sprints/README.md)
+- Evidence management / 证据管理: [Evidence Guide](docs/evidence/README.md)
+- Documentation index / 文档总目录: [Project Documentation](docs/README.md)
 
 ## Evidence Rule / 工作证据记录规则
 
