@@ -1,8 +1,8 @@
 # Week 01 Record / 第 1 周工作记录
 
 > Status: **Not started / 未开始**  
-> This is a blank structure. Replace `TBD` only with verified information and links.  
-> 本文件是待填写框架；只有在信息和链接经过核实后，才替换 `TBD`。
+> This structure contains the verified Week 1 plan, but no meeting or decision is recorded yet. Replace TBD only with verified information and links.  
+> 本文件已写入第一周计划，但尚未记录会议或决定；只有在信息和链接经过核实后，才替换 TBD。
 
 ## 1. Metadata / 基本信息
 
@@ -14,10 +14,13 @@
 
 ## 2. Weekly Objective / 本周目标
 
-TBD / 待填写
+Review and compare five candidate topics, then confirm one bounded project topic through the Week 1 team discussion.
+
+评审并比较五个候选选题，通过第一周小组讨论确认一个范围清晰、可完成的项目主题。
 
 ## 3. Standing Meeting / 每周例会
 
+- Pre-meeting agenda / 会前议程: [Week 01 Topic Selection Agenda](../discussions/week-01-topic-selection-agenda.md)
 - Meeting date / 会议日期: TBD
 - Raw discussion / 讨论原文: TBD
 - Formal minutes / 正式会议纪要: TBD
@@ -40,9 +43,9 @@ Do not infer attendance from chat messages; record only confirmed participants.
 
 ## 5. Work Items and Evidence / 工作项与证据
 
-| Type | Issue | Owner | Result | PR or commit | Test or document evidence | Status |
+| Type | Issue | Owner | Planned result | PR or commit | Test or document evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Story, NFR, bug, test, docs, experiment, or chore | TBD | TBD | TBD | TBD | TBD | Not started |
+| Discussion and decision / 讨论与决策 | Not created / 尚未创建 | Team / 全组 | Compare candidates and confirm one topic / 比较候选方案并确认一个选题 | TBD | [Pre-meeting agenda](../discussions/week-01-topic-selection-agenda.md) | Planned / 计划中 |
 
 ## 6. Tests and Quality / 测试与质量
 
@@ -63,7 +66,7 @@ Do not infer attendance from chat messages; record only confirmed participants.
 
 | Decision or proposal | Confirmed? | Rationale | Related Issue, NFR, or ADR |
 | --- | --- | --- | --- |
-| TBD | No / 否 | TBD | TBD |
+| Final project topic / 最终项目选题 | No — pending Week 1 discussion / 否——待第一周讨论 | TBD after team comparison / 团队比较后填写 | [Topic Selection Agenda](../discussions/week-01-topic-selection-agenda.md) |
 
 ## 9. Risks, Blockers, and Actions / 风险、阻塞与行动
 
