@@ -1,43 +1,30 @@
 ---
-name: General task
-about: Track testing, documentation, experiments, maintenance, or other project work
-title: "[Task] "
+name: Work item / 工作项
+about: A task, story, bug, test, or non-functional requirement
+title: ""
 labels: ""
 assignees: ""
 ---
 
-## Objective / 目标
+## Goal / 目标
 
-What outcome is required? / 需要完成什么结果？
+What needs to be completed? / 需要完成什么？
 
-## Why It Matters / 原因
+## Why / 原因
 
-Explain the user, engineering, sprint, or evidence value.
+Why is it needed? / 为什么需要？
 
-说明该任务对用户、工程实现、sprint 或证据记录的价值。
+## Done When / 完成标准
 
-## Scope / 范围
+- [ ] TBD
 
-### Included / 包含
+## Owner and Due Date / 负责人和截止日期
 
--
+- Owner / 负责人: TBD
+- Due date / 截止日期: TBD
 
-### Not Included / 不包含
+## Evidence / 证据
 
--
+Add the related PR, commit, test, or document link when available.
 
-## Acceptance Criteria / 验收标准
-
-- [ ] The expected output is clearly defined.
-- [ ] Verification evidence is linked.
-- [ ] Documentation and NFR impact are considered.
-
-## Estimate and Ownership / 估算与负责人
-
-- Owner / 负责人:
-- Story points / 故事点:
-- Target week or sprint / 目标周或冲刺:
-
-## Evidence Expected / 预期证据
-
-Issue discussion, PR, commits, tests, benchmark, document, screenshot, or other permanent link.
+完成后添加相关 PR、commit、测试或文档链接。

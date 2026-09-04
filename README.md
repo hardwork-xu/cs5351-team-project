@@ -1,76 +1,54 @@
 # CS5351 Team Project
 
-Private collaboration repository for the CS5351 Software Engineering team project.
+Private repository for our six-person CS5351 Software Engineering project.
+
+本仓库用于六人小组完成 CS5351 软件工程项目。
 
 ## Current Status / 当前状态
 
-* Team size: 6
-  团队人数：6 人
-
-* Project topic: To be selected
-  项目选题：待确定
-
-* Default branch: `main`
-  默认分支：`main`
-
-* Development approach: Agile, with at least 3 sprints
-  开发方法：采用敏捷开发，至少完成三个冲刺周期
-
-## Working Agreement / 团队协作约定
-
-1. Create or reference a GitHub Issue for every planned task, user story, bug, and non-functional requirement.
-   每一项计划任务、用户故事、软件缺陷和非功能性需求，都必须新建或关联一个 GitHub Issue。
-
-2. Work on a short-lived branch; do not commit feature work directly to `main`.
-   所有开发工作都应在短期分支上完成；不要将功能开发代码直接提交到 `main` 分支。
-
-3. Open a Pull Request and request at least one teammate review before merging.
-   合并代码前必须创建 Pull Request，并邀请组长进行代码审查。
-
-4. Add or update tests for every behavior change.
-   每当软件行为发生改变时，都必须添加或更新相应的测试。
-
-5. Record the weekly standing meeting, sprint progress, burndown data, and evidence links.
-   团队必须记录每周例会、冲刺进度、燃尽图数据以及相关工作证据的链接。
-
-6. Keep all final-report claims traceable to commits, tests, Issues, Pull Requests, meeting records, or design decisions.
-   最终报告中的所有工作说明和成果都必须能够追溯到相应的代码提交、测试、Issues、Pull Requests、会议记录或设计决策。
-
-## Repository Structure / 仓库结构
-
-| Path                 | Purpose                                          | 中文用途                  |
-| -------------------- | ------------------------------------------------ | --------------------- |
-| `src/`               | Product source code                              | 存放项目产品的源代码            |
-| `tests/`             | Automated and manual test assets                 | 存放自动化测试和人工测试材料        |
-| `docs/requirements/` | Functional requirements, user stories, and NFRs  | 存放功能需求、用户故事和非功能性需求    |
-| `docs/decisions/`    | Architecture Decision Records (ADRs)             | 存放架构决策记录（ADRs）        |
-| `docs/meetings/`     | Weekly standing-meeting minutes                  | 存放每周团队例会的会议纪要         |
-| `docs/sprints/`      | Sprint goals, plans, reviews, and retrospectives | 存放各冲刺周期的目标、计划、评审和回顾记录 |
-| `docs/burndown/`     | Burndown data and exported charts                | 存放燃尽图数据和导出的图表         |
-| `docs/evidence/`     | Evidence guidance for the final report           | 存放最终报告证据的整理规则          |
-| `docs/weekly/`       | Week 1–13 working records and evidence indexes   | 存放第 1–13 周工作记录与证据索引    |
-| `docs/discussions/`  | Raw discussion records and processing guidance   | 存放小组讨论原文及整理说明          |
-| `docs/guides/`       | Team onboarding and operating guides             | 存放组员入门与操作指南            |
-| `docs/report/`       | Final-report claim-to-evidence map                | 存放最终报告声明与证据对应表         |
+- Team / 小组: 6 members / 6 人
+- Project topic / 项目选题: **TBD / 待确认**
+- Default branch / 默认分支: main
+- Process / 开发方式: weekly standing meeting and three Agile sprints / 每周例会与三个敏捷冲刺
 
 ## Start Here / 从这里开始
 
-- Team members / 组员入门: [GitHub Workflow for Beginners](docs/guides/github-workflow-for-beginners.md)
-- Weekly records / 每周记录: [Week 1–13 Index](docs/weekly/README.md)
-- Discussion records / 讨论记录: [Discussion Recording Workflow](docs/discussions/README.md)
-- Sprint management / 冲刺管理: [Sprint Index](docs/sprints/README.md)
-- Evidence management / 证据管理: [Evidence Guide](docs/evidence/README.md)
-- Documentation index / 文档总目录: [Project Documentation](docs/README.md)
+1. [Choose one of three project topics / 从三个候选选题中确认一个](docs/topic-selection.md)
+2. [Learn the simple GitHub workflow / 查看简明 GitHub 操作指南](GITHUB-GUIDE.md)
+3. [Open the Week 1 record / 查看第一周记录](docs/weekly/week-01.md)
 
-## Evidence Rule / 工作证据记录规则
+## Simple Repository Structure / 简明仓库结构
 
-Evidence should be added continuously, not reconstructed near the deadline.
-工作证据应在项目进行过程中持续记录，而不应在临近截止日期时重新拼凑。
+| Path | Purpose / 用途 |
+| --- | --- |
+| src/ | Product code / 产品代码 |
+| tests/ | Tests and test results / 测试与测试结果 |
+| docs/topic-selection.md | Week 1 topic discussion / 第一周选题讨论 |
+| docs/weekly/ | One evidence record for each completed week / 每周一份工作与证据记录 |
+| docs/meetings/ | Standing-meeting records / 每周例会记录 |
+| docs/burndown/ | Three sprint burndown data files / 三个冲刺的燃尽图数据 |
+| GITHUB-GUIDE.md | Beginner workflow for all members / 组员 GitHub 入门指南 |
 
-At the end of every week, create one evidence record linking to the relevant Issues, Pull Requests, commits, test results, meeting minutes, burndown snapshot, and architectural decisions.
-每周结束时，应创建一份工作证据记录，并在其中关联相关的 Issues、Pull Requests、代码提交、测试结果、会议纪要、燃尽图快照和架构决策。
+New files will be added only when the team actually needs them.
 
-## Technology Stack / 技术栈
+只有在项目真正需要时才新增文件，避免提前建立大量空目录和空模板。
 
-The stack, license, `.gitignore`, CI workflow, and deployment configuration will be added after the team selects the project topic.
-团队确定项目选题后，将补充技术栈、软件许可证、`.gitignore`、持续集成工作流和部署配置。
+## Team Workflow / 团队工作流程
+
+**Issue → Branch → Commit and Test → Pull Request → Leader Review → Merge → Weekly Record**
+
+**Issue → 分支 → 提交与测试 → Pull Request → 组长审核 → 合并 → 写入周记录**
+
+- Use one GitHub Issue for each agreed work item.
+- Develop on a short branch instead of directly on main.
+- Link the Issue in the Pull Request.
+- Ask the team leader or another teammate to review before merging.
+- Add links to Issues, Pull Requests, commits, tests, meeting records, and burndown data in that week’s record.
+
+第一周的选题尚未确认，因此暂不创建开发类 Issues。小组确认选题后再建立 Sprint 1 backlog。
+
+## Weekly Evidence / 每周证据
+
+At the start of a new week, copy [week-template.md](docs/weekly/week-template.md) and name it week-XX.md. Record only work that actually happened.
+
+每周开始时复制周记录模板并命名为 week-XX.md，只记录真实发生的工作，不提前填写未来周次。
