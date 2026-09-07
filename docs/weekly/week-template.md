@@ -1,36 +1,24 @@
-# Week XX Record / 第 XX 周记录
+# Week 1 Record / 第 1 周记录
 
 > **Status / 状态:** In progress / 进行中
 
-- Date range / 日期范围: TBD
-- Sprint / 冲刺: TBD
+- Date range / 日期范围: 2026-09-01 to 2026-09-06
+- Sprint 1
 
 ## Goal / 本周目标
 
-TBD
+初步讨论选题
 
 ## Standing Meeting / 每周例会
 
-- Date / 日期: TBD
-- Participants / 参与成员: TBD
-- Meeting record / 会议记录: TBD
+- Date / 日期: 2026-09-05
+- Participants / 参与成员: ALL of the 6
 
-## Work and Evidence / 工作与证据
-
-| Member | Issue | PR or commit | Test or document evidence | Result and blocker |
-| --- | --- | --- | --- | --- |
-| TBD | TBD | TBD | TBD | TBD |
-
-## Burndown / 燃尽图
-
-- Data file or chart / 数据或图表: TBD
-- Remaining work / 剩余工作量: TBD
-- Scope change / 范围变化: TBD
-
-## Decisions / 决定
-
-TBD
+## Discussions & Decisions / 讨论 & 决定
+通过分析可行性以及创新性，暂时推荐Xu Yixian提出的三个选题中的第二个选题。
+Zheng Shitao
+Li Sihan
+Ou Ziran
 
 ## Next Week / 下周计划
-
-TBD
+继续讨论选题
