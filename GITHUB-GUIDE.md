@@ -57,9 +57,9 @@ Request review from the team leader or another teammate. Fix comments, then merg
 
 ### 5. Update the weekly record / 更新周记录
 
-Add the Issue, PR, commit, test result, and meeting link to docs/weekly/week-XX.md. These links become evidence for the final report.
+Write the meeting notes and completed work together in docs/weekly/week-XX.md. Add real Issue, PR, commit and test-result links when available; write "Not created yet" when they do not exist. These links become evidence for the final report.
 
-将 Issue、PR、commit、测试结果和会议记录链接写入对应周记录，作为最终报告的证据。
+组会内容和本周工作写在同一份周记录中。有 Issue、PR、commit 或测试结果时再添加链接；尚无相关内容就写“尚未创建”，不需要为记录而虚构材料。
 
 ## Three Rules / 三条规则
 

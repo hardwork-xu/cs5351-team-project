@@ -1,24 +1,29 @@
-# Week 1 Record / 第 1 周记录
+# Week XX Work and Meeting Record / 第 XX 周工作与会议记录
 
-> **Status / 状态:** In progress / 进行中
+> **Status / 状态:** Planned / 待开展。
 
-- Date range / 日期范围: 2026-09-01 to 2026-09-06
-- Sprint 1
+- Meeting date / 会议日期:
+- Participants / 参与成员:
 
-## Goal / 本周目标
+## Work Completed / 本周完成了什么
 
-初步讨论选题
+- Who did what, and the actual result / 谁做了什么，实际结果如何：
 
-## Standing Meeting / 每周例会
+## Discussion and Decisions / 讨论与决定
 
-- Date / 日期: 2026-09-05
-- Participants / 参与成员: ALL of the 6
+- What was discussed / 讨论了什么：
+- What was confirmed, and why / 确定了什么，为什么：
+- What is still undecided or blocked / 还有什么没确定或被卡住：
 
-## Discussions & Decisions / 讨论 & 决定
-通过分析可行性以及创新性，暂时推荐Xu Yixian提出的三个选题中的第二个选题。
-Zheng Shitao
-Li Sihan
-Ou Ziran
+## Next Steps / 下一步
 
-## Next Week / 下周计划
-继续讨论选题
+- Task — owner — due date / 任务 — 负责人 — 截止时间：
+
+## Evidence / 相关材料
+
+- Files, PRs, commits or test results / 文件、PR、提交或测试结果：
+- Sprint burndown update, when applicable / 适用时记录燃尽图更新：
+
+Keep work and meeting notes in this one file. Record only actual events; use "Not recorded" or "Not created yet" when appropriate. No scoring table or duplicate meeting file is required.
+
+工作与组会放在同一份周记录中。只记真实发生的事情，没有的信息写“未记录”或“尚未创建”，不需要评分表，也不用重复建会议文件。

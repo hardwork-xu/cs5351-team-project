@@ -1,5 +1,9 @@
 # Week XX Standing Meeting / 第 XX 周例会
 
+> Optional drafting template only. Keep the final minutes in [that week's work record](../weekly/); no separate meeting file is required.
+>
+> 本模板仅供组长整理草稿；最终内容放入对应周记录，不必再保存一份重复会议文件。
+
 - Date / 日期: TBD
 - Participants / 参与成员: TBD
 - Recorder / 记录人: TBD

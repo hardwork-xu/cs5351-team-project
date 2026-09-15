@@ -6,49 +6,47 @@ Private repository for our six-person CS5351 Software Engineering project.
 
 ## Current Status / 当前状态
 
-- Team / 小组: 6 members / 6 人
-- Project topic / 项目选题: **TBD / 待确认**
-- Default branch / 默认分支: main
-- Process / 开发方式: weekly standing meeting and three Agile sprints / 每周例会与三个敏捷冲刺
+- Team / 小组: 6 members; leader: Xu Yixian / 六人小组，组长 Xu Yixian。
+- Weeks 1–2 / 第一、二周: meetings completed; feasibility and innovation discussed / 已完成组会，讨论了选题的可行性与创新性。
+- Recommended topic / 推荐选题: **Task-Aware Agent Instruction Compiler** — a tool that prepares relevant, traceable instructions for an AI coding task / 为 AI 编程任务整理相关、可追溯的项目说明。
+- Decision / 决策状态: **Provisional — pending Week 3 professor consultation / 暂定，第三周与教授交流后确认。**
+- Implementation / 实现状态: proposal stage; no product code or executable tests committed yet / 目前为选题阶段，尚未提交产品代码或可执行测试。
 
 ## Start Here / 从这里开始
 
-1. [Choose one of three project topics / 从三个候选选题中确认一个](docs/topic-selection.md)
-2. [Learn the simple GitHub workflow / 查看简明 GitHub 操作指南](GITHUB-GUIDE.md)
-3. [Open the Week 1 record / 查看第一周记录](docs/weekly/week-01.md)
+1. [Topic proposal and member submissions / 暂定选题与组员原始材料](docs/topic-selection.md)
+2. [Week 1 work and meeting record / 第一周工作与会议记录](docs/weekly/week-01.md)
+3. [Week 2 work and meeting record / 第二周工作与会议记录](docs/weekly/week-02.md)
+4. [Simple GitHub guide / 简明 GitHub 操作指南](GITHUB-GUIDE.md)
 
-## Simple Repository Structure / 简明仓库结构
+## Keep It Simple / 保持简单
 
-| Path | Purpose / 用途 |
-| --- | --- |
-| src/ | Product code / 产品代码 |
-| tests/ | Tests and test results / 测试与测试结果 |
-| docs/topic-selection.md | Week 1 topic discussion / 第一周选题讨论 |
-| docs/weekly/ | One evidence record for each completed week / 每周一份工作与证据记录 |
-| docs/meetings/ | Standing-meeting records / 每周例会记录 |
-| docs/burndown/ | Three sprint burndown data files / 三个冲刺的燃尽图数据 |
-| GITHUB-GUIDE.md | Beginner workflow for all members / 组员 GitHub 入门指南 |
+- [docs/topic-selection.md](docs/topic-selection.md): the current proposal and links to original research / 当前方案与原始调研入口。
+- [docs/weekly/](docs/weekly/): **one file per week**, containing both work and meeting notes / **每周一份文件**，同时记录工作与组会。
+- [src/](src/) and [tests/](tests/): product code and tests when implementation starts / 开发后存放代码和测试。
+- [docs/burndown/](docs/burndown/): the three sprint data files / 三个冲刺的燃尽图数据文件。
+- Member uploads stay in their original locations / 组员已上传的材料保留原位置，不另建归档目录。
 
-New files will be added only when the team actually needs them.
+Copy [week-template.md](docs/weekly/week-template.md) only when a new week starts. The existing meeting template is optional drafting help; do not create a second copy of the same weekly minutes.
 
-只有在项目真正需要时才新增文件，避免提前建立大量空目录和空模板。
+新的一周再复制模板，不预建未来周次。已有会议模板仅供整理草稿，同一周不用重复写两份记录。
 
 ## Team Workflow / 团队工作流程
 
-**Issue → Branch → Commit and Test → Pull Request → Leader Review → Merge → Weekly Record**
+**Issue → Branch → Commit and Test → Pull Request → Review → Merge → Weekly Record**
 
-**Issue → 分支 → 提交与测试 → Pull Request → 组长审核 → 合并 → 写入周记录**
+**任务 → 分支 → 提交与测试 → 请求合并 → 组员审核 → 合并 → 周记录**
 
-- Use one GitHub Issue for each agreed work item.
-- Develop on a short branch instead of directly on main.
-- Link the Issue in the Pull Request.
-- Ask the team leader or another teammate to review before merging.
-- Add links to Issues, Pull Requests, commits, tests, meeting records, and burndown data in that week’s record.
+Use an Issue for an agreed task, write its owner and completion conditions, and request a teammate's review before merging. Link real PRs, commits and test results in that week's record.
 
-第一周的选题尚未确认，因此暂不创建开发类 Issues。小组确认选题后再建立 Sprint 1 backlog。
+为确定的任务创建 Issue，写清负责人和完成标准；合并前请组员审核，并把真实的 PR、commit 和测试结果链接记入周记录。
 
-## Weekly Evidence / 每周证据
+## Next Step / 下一步
 
-At the start of a new week, copy [week-template.md](docs/weekly/week-template.md) and name it week-XX.md. Record only work that actually happened.
+Take the provisional proposal to the professor in Week 3. After feedback, confirm the scope, task owners, estimates and acceptance criteria.
 
-每周开始时复制周记录模板并命名为 week-XX.md，只记录真实发生的工作，不提前填写未来周次。
+第三周先与教授讨论方案，再确认范围、分工、工作量和验收标准。
+
+The burndown CSV files currently contain headers only: no measured progress or chart is available yet. Record actual estimates and remaining work as they become available; do not invent past values.
+
+燃尽图文件目前只有表头，还没有真实数据或图表。后续按实际估算和剩余工作更新，不倒填虚构数据。
