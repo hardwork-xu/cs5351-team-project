@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ContextForge v0.1 human annotation labels",
+  "description": "Shape of the file accepted by `python -m evaluation.run --labels <file>`. The file is a single JSON object mapping case_id -> one label entry. v0.1 ships NO collected labels: metrics that need double-annotated ground truth stay null with human_labels_status=not_collected. This schema is a contract for future annotations, not evidence that any exist.",
+  "type": "object",
+  "additionalProperties": { "$ref": "#/definitions/entry" },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_rule_ids", "irrelevant_rule_ids"],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Optional copy of the key; the loader reads the key, so a mismatch is a label-file defect."
+        },
+        "required_rule_ids": {
+          "type": "array",
+          "description": "Rule ids a human labels as required for this case's task. Denominator of required_retention. Every id must exist among the case's discovered rules, otherwise the run aborts without publishing results.",
+          "items": { "type": "string" }
+        },
+        "irrelevant_rule_ids": {
+          "type": "array",
+          "description": "Rule ids a human labels as irrelevant for this case's task. Denominator input of irrelevant_body_ratio.",
+          "items": { "type": "string" }
+        },
+        "expected_diagnostics": {
+          "type": "array",
+          "description": "Optional diagnostic codes a human expects for this case. Compared against report.diagnostics codes; used only when labels are supplied (synthetic_expected in cases.json is the program-checked counterpart).",
+          "items": { "type": "string" }
+        },
+        "annotator": { "type": "string" },
+        "second_annotator": {
+          "type": "string",
+          "description": "Ground truth is double-annotated: an entry with a single annotator is treated as unvalidated, not as agreement."
+        }
+      }
+    }
+  }
+}

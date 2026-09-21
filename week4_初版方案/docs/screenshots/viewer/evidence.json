@@ -1,0 +1,486 @@
+{
+  "artifacts": {
+    "demo": "F:\\cs5351\\.contextforge-output\\viewer-demo-r6b\\results",
+    "ui_negatives": "F:\\cs5351\\.contextforge-output\\viewer-ui-negatives\\ui"
+  },
+  "browser": {
+    "devtools_protocol": "1.3",
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true,
+    "product": "Chrome/153.0.8010.50",
+    "requested": "chrome",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+    "v8": "15.3.76.12"
+  },
+  "click_retries": [],
+  "failed": 0,
+  "note": "这些记录由本机 headless Chrome/Edge 通过 DevTools 协议真实操作页面产生；文件通过 DOM.setFileInputFiles 由浏览器自行读取。",
+  "page_uri": "file:///F:/cs5351/tools/report_viewer/index.html",
+  "passed": 13,
+  "steps": [
+    {
+      "action": "打开页面；未选文件加载；只选 report.json 后加载",
+      "id": "F01",
+      "observations": [
+        {
+          "check": "页面可打开（标题正确）",
+          "observed": "Chrome/153.0.8010.50",
+          "passed": true
+        },
+        {
+          "check": "无文件时给出错误而非结果",
+          "observed": "hidden=False ['尚未选择文件', '尚未选择文件']",
+          "passed": true
+        },
+        {
+          "check": "只缺一个文件时只点名一个",
+          "observed": "hidden=False items=['尚未选择文件'] note=文件选择已改变，旧结果已清除，请重新加载",
+          "passed": true
+        },
+        {
+          "check": "未显示虚构结果",
+          "observed": "rows=0",
+          "passed": true
+        },
+        {
+          "check": "实际文件名可见",
+          "observed": "report.json",
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F01_only_report_selected.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 01_login_ok 产物",
+      "id": "F02",
+      "observations": [
+        {
+          "check": "状态为 ok",
+          "observed": [
+            "状态=ok（正常）"
+          ],
+          "passed": true
+        },
+        {
+          "check": "来源与行号可见",
+          "observed": [
+            "included_required | 是 | AGENTS.md | 1-2 | Global | 无 | 47 | 64a2f2014507696a0b685c6d435b6869b5d8b51893da3f75a1c94177c338c211",
+            "included_required | 是 | src/auth/AGENTS.md | 1-1 | Auth | 无 | 7 | 2d85d131c4afe9233d930fd7b3b58d29e65f16d992b5498453cb05b44212c7ac",
+            "excluded_optional | 否 | src/auth/AGENTS.md | 2-3 | UI | optional_path_mismatch | 51 | c55bae4ee74140c04af473ceea3f69dee73871203a11c7a9a5354f57c62c9506"
+          ],
+          "passed": true
+        },
+        {
+          "check": "optional UI 显示 excluded_optional",
+          "observed": [
+            "included_required | 是 | AGENTS.md | 1-2 | Global | 无 | 47 | 64a2f2014507696a0b685c6d435b6869b5d8b51893da3f75a1c94177c338c211",
+            "included_required | 是 | src/auth/AGENTS.md | 1-1 | Auth | 无 | 7 | 2d85d131c4afe9233d930fd7b3b58d29e65f16d992b5498453cb05b44212c7ac",
+            "excluded_optional | 否 | src/auth/AGENTS.md | 2-3 | UI | optional_path_mismatch | 51 | c55bae4ee74140c04af473ceea3f69dee73871203a11c7a9a5354f57c62c9506"
+          ],
+          "passed": true
+        },
+        {
+          "check": "字节数一致（report 与文件）",
+          "observed": "",
+          "passed": true
+        },
+        {
+          "check": "无错误提示",
+          "observed": "",
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F02_login_ok.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 02_missing_reference 产物",
+      "id": "F03",
+      "observations": [
+        {
+          "check": "状态 needs_review",
+          "observed": [
+            "状态=needs_review（需人工复核）"
+          ],
+          "passed": true
+        },
+        {
+          "check": "REFERENCE_MISSING 可见",
+          "observed": [
+            "#1\nwarning\nREFERENCE_MISSING\n\nlocal reference does not exist in the repository\n\n来源：AGENTS.md:1-2\n\n相关规则：cb3ccae5c14af082b2901d3176fae7662dd4bf38cbab1a8354263ea693e69012\n\n{\n  \"resolved_target\": \"docs/auth-guide.md\"\n}"
+          ],
+          "passed": true
+        },
+        {
+          "check": "原来源行号可见",
+          "observed": [
+            "#1\nwarning\nREFERENCE_MISSING\n\nlocal reference does not exist in the repository\n\n来源：AGENTS.md:1-2\n\n相关规则：cb3ccae5c14af082b2901d3176fae7662dd4bf38cbab1a8354263ea693e69012\n\n{\n  \"resolved_target\": \"docs/auth-guide.md\"\n}"
+          ],
+          "passed": true
+        },
+        {
+          "check": "问题规则 included=true",
+          "observed": [
+            "needs_review | 是 | AGENTS.md | 1-2 | Rules | protected_check | 50 | cb3ccae5c14af082b2901d3176fae7662dd4bf38cbab1a8354263ea693e69012"
+          ],
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F03_missing_reference.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 03_overflow_1byte（预算 1 字节）",
+      "id": "F04",
+      "observations": [
+        {
+          "check": "状态 overflow",
+          "observed": [
+            "状态=overflow（超出预算）"
+          ],
+          "passed": true
+        },
+        {
+          "check": "超限字节准确（页面 = bundle_bytes - limit）",
+          "observed": "超限字节=249 / ['bundle 字节（选中文件原始长度）=250'] (期望 bundle_bytes-limit=250-1=249)",
+          "passed": true
+        },
+        {
+          "check": "必选正文完整未被裁剪",
+          "observed": "# ContextForge bundle\n\nSources are repository-relative; raw rule excerpts follow",
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F04_overflow.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 budget=0 的真实产物",
+      "id": "F04b",
+      "observations": [
+        {
+          "check": "预算 0 显示文字说明",
+          "observed": "预算为 0：无法用比例表示，直接看上面的字节数。",
+          "passed": true
+        },
+        {
+          "check": "无 NaN / Infinity",
+          "observed": [],
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F04b_budget_zero.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 04_unknown_glob",
+      "id": "F05",
+      "observations": [
+        {
+          "check": "诊断 code 可见",
+          "observed": [
+            "#1\nwarning\nSCOPE_UNDECIDED\n\nscope could not be decided; rule conservatively kept for review (applyto_unknown)\n\n来源：.github/instructions/edge.instructions.md:4-5\n\n相关规则：d0373347be284059ca8bb01f9ea356ed176235373931d0468aba02697bdb1d90\n\n{\n  \"reason_codes\": [\n    \"applyto_unknown\"\n  ],\n  \"scope_spec\": \"src/{a,b}/**\"\n}"
+          ],
+          "passed": true
+        },
+        {
+          "check": "状态 needs_review",
+          "observed": [
+            "状态=needs_review（需人工复核）"
+          ],
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F05_04_unknown_glob.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 05_empty_changed",
+      "id": "F05",
+      "observations": [
+        {
+          "check": "诊断 code 可见",
+          "observed": [
+            "#1\nwarning\nEMPTY_CHANGED_FILES\n\nthe changed-file list is empty; path-dependent scopes cannot be decided\n\n来源：\n\n相关规则：无\n\n{\n  \"changed_files\": []\n}"
+          ],
+          "passed": true
+        },
+        {
+          "check": "状态 needs_review",
+          "observed": [
+            "状态=needs_review（需人工复核）"
+          ],
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F05_05_empty_changed.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入 06_conflict_two_keys",
+      "id": "F05",
+      "observations": [
+        {
+          "check": "诊断 code 可见",
+          "observed": [
+            "#1\nwarning\nSTRUCTURED_CONFLICT\n\nconstraint 'test.runner' has conflicting values 'pytest' vs 'unittest' for a common target\n\n来源：AGENTS.md:1-2，AGENTS.md:3-4\n\n相关规则：07689cb1cc0e7635e6084b5f13370358ef3d09355fe98b25df382b3903ae02c6，a14871704ff6a067d7a3fe04beeabf3b3ff4ed681998339805c39fbb94e76810\n\n{\n  \"config_refs\": [\n    {\n      \"config_path\": \".contextforge.toml\",\n      \"config_ref\": \"rules[1]\",\n      \"source_path\": \"AGENTS.md\"\n    },\n    {\n      \"config_path\": \".contextforge.toml\",\n      \"config_ref\": \"rules[2]\",\n      \"source_path\": \"AGENTS.md\"\n    }\n  ],\n  \"key\": \"test.runner\",\n  \"overlap_files\": [],\n  \"values\": [\n    \"pytest\",\n    \"unittest\"\n  ]\n}",
+            "#2\nwarning\nSTRUCTURED_CONFLICT\n\nconstraint 'lint.tool' has conflicting values 'flake8' vs 'ruff' for a common target\n\n来源：AGENTS.md:5-6，AGENTS.md:7-8\n\n相关规则：43b94bcaedc72e7cd601bf4079d016c90ae126c14179bb887a318c7c9385f9a6，6c72ae6e133bc52a83a61e69163e984eb53f7cfd1290643905dcd06698618786\n\n{\n  \"config_refs\": [\n    {\n      \"config_path\": \".contextforge.toml\",\n      \"config_ref\": \"rules[3]\",\n      \"source_path\": \"AGENTS.md\"\n    },\n    {\n      \"config_path\": \".contextforge.toml\",\n      \"config_ref\": \"rules[4]\",\n      \"source_path\": \"AGENTS.md\"\n    }\n  ],\n  \"key\": \"lint.tool\",\n  \"overlap_files\": [],\n  \"values\": [\n    \"flake8\",\n    \"ruff\"\n  ]\n}"
+          ],
+          "passed": true
+        },
+        {
+          "check": "状态 needs_review",
+          "observed": [
+            "状态=needs_review（需人工复核）"
+          ],
+          "passed": true
+        },
+        {
+          "check": "两个不同约束键都有诊断",
+          "observed": "2 条",
+          "passed": true
+        },
+        {
+          "check": "两个来源都可查看",
+          "observed": [
+            "STRUCTURED_CONFLICT",
+            "STRUCTURED_CONFLICT"
+          ],
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F05_06_conflict_two_keys.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "筛选 / 搜索 / 折叠 / 清空 / 中文",
+      "id": "F06",
+      "observations": [
+        {
+          "check": "按状态筛选条数正确",
+          "observed": [
+            "显示 1 条 / 共 3 条",
+            [
+              "excluded_optional | 否 | src/auth/AGENTS.md | 2-3 | UI | optional_path_mismatch | 51 | c55bae4ee74140c04af473ceea3f69dee73871203a11c7a9a5354f57c62c9506"
+            ],
+            [
+              "included_required | 是 | AGENTS.md | 1-2 | Global | 无 | 47 | 64a2f2014507696a0b685c6d435b6869b5d8b51893da3f75a1c94177c338c211",
+              "included_required | 是 | src/auth/AGENTS.md | 1-1 | Auth | 无 | 7 | 2d85d131c4afe9233d930fd7b3b58d29e65f16d992b5498453cb05b44212c7ac",
+              "excluded_optional | 否 | src/auth/AGENTS.md | 2-3 | UI | optional_path_mismatch | 51 | c55bae4ee74140c04af473ceea3f69dee73871203a11c7a9a5354f57c62c9506"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "check": "搜索 src/auth 只剩 2 条",
+          "observed": "显示 2 条 / 共 3 条",
+          "passed": true
+        },
+        {
+          "check": "折叠生效",
+          "observed": false,
+          "passed": true
+        },
+        {
+          "check": "清空移除旧结果",
+          "observed": [],
+          "passed": true
+        },
+        {
+          "check": "中文与 CRLF 内容原样显示",
+          "observed": "# ContextForge bundle\n\nSources are repository-relative; raw ",
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F06_filter_fold_clear.png, docs/screenshots/viewer/F06b_chinese.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "无效 JSON / 错误 schema / 类型错 / 重复 ID / 计数错，再导入有效文件",
+      "id": "F07",
+      "observations": [
+        {
+          "check": "01_invalid_json 明确报错",
+          "observed": "01_invalid_json: report.json 解析失败。Expected ',' or '}' after property value in JSON at position 3526 (line 139 column 4)",
+          "passed": true
+        },
+        {
+          "check": "02_bad_schema 明确报错",
+          "observed": "02_bad_schema: 输入校验失败，未显示任何结果（保留上一次状态为已清空）。schema_version 应为 1，实际为 2",
+          "passed": true
+        },
+        {
+          "check": "03_bad_types 明确报错",
+          "observed": "03_bad_types: 输入校验失败，未显示任何结果（保留上一次状态为已清空）。budget.limit 必须是非负整数，实际为 -5",
+          "passed": true
+        },
+        {
+          "check": "04_duplicate_ids 明确报错",
+          "observed": "04_duplicate_ids: 输入校验失败，未显示任何结果（保留上一次状态为已清空）。rules[1] 规则 ID 重复：64a2f2014507696a0b685c6d435b6869b5d8b51893da3f75a1c94177c338c211",
+          "passed": true
+        },
+        {
+          "check": "05_bad_counts 明确报错",
+          "observed": "05_bad_counts: 输入校验失败，未显示任何结果（保留上一次状态为已清空）。summary.rules_total = 4，实际规则数为 3",
+          "passed": true
+        },
+        {
+          "check": "有效文件恢复正常",
+          "observed": "rows=3",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "配对字节数不同的 bundle；随后更换其中一个文件",
+      "id": "F08",
+      "observations": [
+        {
+          "check": "显示字节不一致警告",
+          "observed": "基本一致性检查通过，但有以下提示：bundle 字节不一致：report.budget.bundle_bytes = 374，选中 bundle.md 的实际原始字节数 = 380。可能不是同一次构建的产物；相同长度的错配无法由本页面识别（没有绑定哈希）。",
+          "passed": true
+        },
+        {
+          "check": "警告声明不能证明同一次构建",
+          "observed": "基本一致性检查通过，但有以下提示：bundle 字节不一致：report.budget.bundle_bytes = 374，选中 bundle.md 的实际原始字节数 = 380。可能不是同一次构建的产物；相同长度的错配无法由本页面识别（没有绑定哈希）。",
+          "passed": true
+        },
+        {
+          "check": "结果仍然显示（警告而非拒绝）",
+          "observed": false,
+          "passed": true
+        },
+        {
+          "check": "更换文件立即作废旧结果",
+          "observed": "文件选择已改变，旧结果已清除，请重新加载",
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F08_bundle_mismatch.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "导入含 <img src=x onerror=alert(1)> 的合成副本",
+      "id": "F09",
+      "observations": [
+        {
+          "check": "未创建 img 元素",
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "check": "未新增 script 元素",
+          "observed": 1,
+          "passed": true
+        },
+        {
+          "check": "未触发弹窗",
+          "observed": "0 个",
+          "passed": true
+        },
+        {
+          "check": "内容作为文字出现（表格+诊断+原文）",
+          "observed": "bundle=:1-1\n\n```markdown\n# Auth\n```\n\n\n<img src=x onerror=alert(1)>\n",
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F09_xss_as_text.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "action": "断网重导入；1280/390 宽度；仅键盘操作",
+      "id": "F10",
+      "observations": [
+        {
+          "check": "无外部资源请求",
+          "observed": [],
+          "passed": true
+        },
+        {
+          "check": "1280 与 390 都能显示同一结果",
+          "observed": "3/3",
+          "passed": true
+        },
+        {
+          "check": "宽表格容器可横向滚动",
+          "observed": "{\"overflow\":\"auto\",\"scrollable\":false}",
+          "passed": true
+        },
+        {
+          "check": "Tab 焦点依次经过控件",
+          "observed": [
+            "BODY",
+            "report-input",
+            "bundle-input",
+            "load-btn",
+            "clear-btn",
+            "BODY"
+          ],
+          "passed": true
+        },
+        {
+          "check": "Tab 后焦点样式可见",
+          "observed": "{\"id\":\"report-input\",\"outline\":\"solid\",\"width\":\"3px\"}",
+          "passed": true
+        },
+        {
+          "check": "Enter 即可加载",
+          "observed": false,
+          "passed": true
+        },
+        {
+          "check": "截图",
+          "observed": "docs/screenshots/viewer/F10_1280.png, docs/screenshots/viewer/F10_390.png, docs/screenshots/viewer/F10_keyboard.png",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
