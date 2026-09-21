@@ -1,11 +1,12 @@
 # Project Topic / 项目选题
 
-> **Recommendation / 推荐方案:** Task-Aware Agent Instruction Compiler  
-> **Status / 状态:** Provisional — pending Week 3 professor consultation / 暂定，第三周与教授交流后确认。
+> **Confirmed topic / 已确认选题:** Task-Aware Agent Instruction Compiler
+>
+> **Status / 状态:** Selected in Week 3; confirmation reported by the team leader on 2026-09-21 / 第三周已确认，组长于 9 月 21 日补充确认。
 
-This is the current recommendation prepared after reviewing the repository. It is not a final team vote or professor approval. Earlier notes call this direction **ContextForge**, Xu Yixian's second proposal; this page uses a descriptive working title.
+This is Xu Yixian's original second proposal, previously called **ContextForge**. The topic is confirmed. Detailed MVP choices, work-package assignments and NFR thresholds below remain proposals until explicitly agreed; no specific professor feedback or vote count has been provided.
 
-本页是检查仓库后整理的推荐方案，不代表已最终投票通过或获教授批准。它对应原来的第二个选题 ContextForge，现用描述性标题说明项目内容。
+已确认的是选题方向。以下功能细节、分工和非功能指标仍需落实；没有提供的教授原话或投票结果不代写。另见 [Week 3 record / 第三周记录](weekly/week-03.md) 和 [archived alternatives / 未采用方向归档](topic-archive.md)。
 
 ## What Would We Build? / 到底做什么？
 
@@ -15,13 +16,13 @@ An AI coding assistant may receive many project rules. For a specific task, some
 
 **English pitch:** We propose a local tool that compiles repository instructions into a task-specific context, preserves mandatory rules, and produces an auditable explanation of what was included, excluded or flagged for review.
 
-## Why This Direction? / 为什么推荐它？
+## Rationale / 选题依据
 
-- The original Week 1 minutes tentatively favor Xu Yixian's second proposal; Liu Bo's submission also supports it. This recommendation follows that documented preference, without claiming unanimous agreement.
+- The Week 1 record tentatively favored the second proposal. Liu Bo's Week 1 and Week 3 notes support it, and the leader has now confirmed the Week 3 selection. No unanimous vote is implied.
 - A Python command-line MVP can be developed and tested locally without training a model or building a large web application.
-- The proposal has clear engineering work: parsing, scope selection, validation, budgeting, reporting and testing. The innovation still needs to be justified to the professor.
+- The proposal has clear engineering work: parsing, scope selection, validation, budgeting, reporting and testing. Its contribution still needs to be demonstrated through comparison and evaluation.
 
-第一周已有这个倾向，Liu Bo 的材料也明确支持；实现可以从小型本地工具开始。相比依赖大量外部数据或用户实验的方向，它更适合先做出可重复演示的原型，但“创新是否足够”仍需要教授确认。
+第一周已有这个倾向，Liu Bo 的材料持续支持，组长已确认第三周定题。先做本地可测试原型；选题确认不等于创新效果已经得到证明。
 
 See the [Week 1 record](weekly/week-01.md) and [Liu Bo's proposal](../week1_Liu%20bo.md).
 
@@ -60,31 +61,21 @@ Two **proposed**, not yet achieved, non-functional requirements:
 - **Performance:** p95 end-to-end local processing time at most 1 second across 30 measured runs after 5 warm-ups, with up to 100 instruction files and 1 MiB total instruction text. Fix and report the machine, Python version, tokenizer and fixture before testing; no network or model calls.
 - **Reproducibility and traceability:** identical repository snapshot, task, configuration and tool version produce byte-identical outputs in 30 repeats; every inclusion, exclusion and warning links to its source and reason.
 
-两个初步非功能目标：限定规模与测试环境下的处理速度，以及相同输入下结果一致、每项判断能追溯来源。是否采用这些具体指标，第三周再确认。
+两个初步非功能目标：限定规模与测试环境下的处理速度，以及相同输入下结果一致、每项判断能追溯来源。具体指标仍需小组明确确认，当前未实测。
 
-## Original Proposals / 组员原始材料
+## Current Supporting Material / 当前落实材料
 
-These are research inputs, not meeting transcripts or implemented features. Original files are preserved; upload dates do not necessarily equal the week when the work was done.
+- [Zheng Shitao: Week 3 implementation proposal](../week3_zheng%20shitao/ContextForge_待确认落实方案.md) — proposed scope, interfaces, six work packages, test cases and evaluation.
+- [Liu Bo: Week 3 feasibility and module preparation](../week3_Liu%20bo.md) — supports this direction and expresses interest in work package B, reading and scope matching.
+- [Original research and archived alternatives](topic-archive.md) — preserves all earlier topics and member contributions, including the EnvGuard research.
 
-以下是讨论依据，不是逐字会议记录，也不代表功能已实现；原文件保持不变，上传时间不等于实际工作时间。
+这些原文保持不变。其中“待定”等表述反映作者当时的状态；最新选题状态以本页和第三周记录为准。Liu Bo 的工作包意向不等于已经正式分派。
 
-- **Xu Yixian:** [original three candidates](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md) — dependency provenance (SlopFence), task-aware instructions (ContextForge), and test quality through mutation testing (MutantGate).
-- **Li Sihan:** [proposal file](../week%201_Li%20Sihan) — contribution/activity dashboard, commit/PR writing helper, and documentation–code consistency.
-- **Chang Ming:** [proposal file](../week1_Chang%20ming) — code-change risk review and development-environment compatibility.
-- **Liu Bo:** [proposal file](../week1_Liu%20bo.md) — support for the second original topic, with a bounded Python/Markdown/CLI implementation.
-- **Ou Ziran:** [proposal file](../week1_Ou%20ziran) — prioritizing technical debt using code metrics and change history.
-- **Zheng Shitao:** [initial research](../week1_zheng%20shitao/CS5351项目选题调研报告.md), [recent-tool investigation](../week1_zheng%20shitao/CS5351近期GitHub创新项目补充调查.md), [eight candidate directions](../week1_zheng%20shitao/CS5351_八领域选题讨论_2026-09-05.md), and [implementation notes](../week1_zheng%20shitao/CS5351_八议题实现策略与基础知识.md) — review-evidence budgeting, requirement-evidence freshness, change-aware API testing, performance regressions, contextual code smells, technical debt, sprint risk and architecture exceptions.
+## Decisions Still Needed / 接下来需要落实
 
-Other directions remain research references, not parallel project commitments. No new scoring table is used to make the recommendation.
+1. Confirm the exact input-format subset, task types and budget unit.
+2. Agree on shared data structures and a small end-to-end example.
+3. Confirm the two NFRs, baselines and acceptance cases.
+4. Agree on the six work-package owners, reviewers, deadlines and estimates, then create the real development Issues.
 
-其他方向保留为调研参考，不同时开展多个项目；本次推荐不采用评分表。
-
-## Week 3 Professor Consultation / 第三周与教授交流
-
-1. Is this contribution sufficiently distinct from existing instruction tools?
-2. Is the bounded MVP substantial enough for six members and the remaining course time?
-3. Are the baselines, two proposed NFRs and evaluation cases appropriate?
-
-After feedback, confirm the topic and scope, divide tasks among the six members, and record owners, deadlines and sprint estimates. No individual assignments or professor feedback have been recorded yet.
-
-交流后再确认选题、范围和六人分工，补上负责人、截止时间和冲刺估算；目前不预填这些决定。
+下一步围绕已经选定的项目落实范围和分工，不继续同时推进多个候选项目。具体教授反馈如有补充，记入当周记录；不把定题推断为所有技术细节都已获批。

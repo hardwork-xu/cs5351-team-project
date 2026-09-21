@@ -1,33 +1,36 @@
 # Week 01 Work and Meeting Record / 第一周工作与会议记录
 
-> **Status / 状态:** Meeting completed; topic not finalized / 组会已完成，选题未最终确定。
+> **Outcome at the time / 当周结果:** Initial comparison completed; second topic tentatively preferred / 完成初步比较，暂时倾向第二个选题。
 
-- Week / 周期: 2026-09-01 to 2026-09-06
-- Meeting date / 会议日期: **2026-09-05**
-- Participants / 参与成员: **All six members / 全体六名成员**
-- Goal / 目标: initial topic discussion / 初步讨论选题。
+- Meeting / 组会: **2026-09-01, Tuesday / 周二**
+- Participants / 参加人员: **All six members / 全体六人**
+- Record basis / 依据: original notes and the leader's 2026-09-21 clarification / 原始笔记及组长于 9 月 21 日补充的信息。
 
-## Discussion and Outcome / 讨论与结果
+The leader clarified that the first three meetings were held on Tuesdays with all six members present. This corrects the former Week 1 date of 2026-09-05 to 2026-09-01; the [original note](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/weekly/week-template.md) remains preserved.
 
-The team discussed feasibility and innovation. The original minutes tentatively recommended the second of Xu Yixian's three proposals, then called **ContextForge**. The recorded next step was to continue discussing the topics.
+组长最新确认前三周均在周二召开、全员参加，因此本次更正第一周日期；旧记录仍保留，不覆盖历史来源。
 
-小组从可行性和创新性出发进行了讨论，暂时倾向 Xu Yixian 提出的第二个选题 ContextForge；当时确定的下一步是继续讨论，并非已经最终定题。
+## Discussion and Meeting Outcome / 讨论与会议结果
 
-The current working title for that direction is **Task-Aware Agent Instruction Compiler**. Its current scope and recommendation are on the [topic page](../topic-selection.md); later refinements are not decisions retrospectively attributed to this meeting.
+The team compared feasibility and innovation. The original notes tentatively favored the second of Xu Yixian's three proposals, ContextForge, now named **Task-Aware Agent Instruction Compiler**. The next step was to continue comparing topics in Week 2, not to treat the choice as final.
 
-该方向现用“面向当前任务的 AI 编程说明整理工具”解释。选题页中的后续细化方案不算作本次会议已经通过的决定。
+围绕“能否做出来”和“创新点是否明确”进行讨论，暂时倾向第二个方向；第二周继续比较，并非第一周已最终定题。
 
-## Work and Evidence / 工作与依据
+## Six-Member Research Record / 六人调研记录
 
-- The original minutes were entered in the reusable weekly template. Their meeting facts have now been moved into this weekly record, and the template has been restored.
-- [Original Week 1 note, preserved in Git history](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/weekly/week-template.md).
-- [Original three-topic discussion material](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md).
-- Member research is linked on the [topic page](../topic-selection.md). Some Week 1-labelled files were uploaded later; this record does not treat upload dates as meeting dates.
+The following summarizes Week 1-labelled materials retrospectively. It does not attribute statements to particular moments in the meeting, and later uploads are not backdated.
 
-第一周的原始记录原本误写在模板中，现已归入本文件，原文仍可通过历史链接查看。未记录的投票、个人分工和测试结果不补编。
+以下按现有材料整理个人贡献，不编写逐人发言，也不把后续上传日期改成第一周。
 
-## Next Step Recorded at the Time / 当时的下一步
+- **Xu Yixian:** proposed the original three directions and recorded the tentative preference / 提出原三个方向并记录初步倾向。[Original topics](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md).
+- **Zheng Shitao:** prepared comparative research across multiple software-engineering tool directions / 整理多个软件工程工具方向的调研。[Research files](../topic-archive.md).
+- **Li Sihan:** proposed GroupDev Insights, CommitPilot and DocSync / 提出贡献看板、提交规范助手和文档一致性工具。[Original](../../week%201_Li%20Sihan).
+- **Ou Ziran:** prepared the Technical Debt Prioritizer proposal / 提出技术债优先级分析工具。[Original](../../week1_Ou%20ziran).
+- **Chang Ming:** analyzed RepoGuard and EnvGuard and their scope / 分析代码评审风险与环境冲突两个方向。[Original](../../week1_Chang%20ming).
+- **Liu Bo:** compared alternatives and supported a bounded Python/Markdown/CLI implementation of ContextForge / 比较方向，支持范围可控的第二个选题。[Original](../../week1_Liu%20bo.md); uploaded through [PR #1](https://github.com/hardwork-xu/cs5351-team-project/pull/1), merged on 2026-09-15.
 
-Continue topic discussion in Week 2, considering feasibility and innovation. See the [Week 2 record](week-02.md) for the follow-up.
+## Follow-Up / 后续
 
-第二周继续讨论选题的可行性与创新性。
+Continue topic comparison in [Week 2](week-02.md). The later confirmation belongs to [Week 3](week-03.md); it is not retroactively recorded as a Week 1 decision.
+
+第二周继续比较，第三周的正式确认不倒写成第一周的决定。
