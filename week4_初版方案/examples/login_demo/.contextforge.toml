@@ -1,0 +1,9 @@
+schema_version = 1
+
+[[rules]]
+source = "AGENTS.md"
+heading_path = ["Project rules", "UI"]
+optional = true
+task_types = ["feature", "refactor"]
+paths = ["src/ui/**"]
+priority = 5

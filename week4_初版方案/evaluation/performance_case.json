@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "note": "Fixed performance corpus, generated deterministically from the spec below: 50 discovered instruction files (roughly 0.4 MiB of UTF-8 text in total) so discovery, YAML front-matter parsing, scope resolution and rendering all run at a realistic size. Only used for the 5 warm-up + 30 measured CLI runs; the measured unit is a whole `python -m contextforge build` process.",
+  "cases": [
+    {
+      "id": "perf_50_instructions",
+      "files": {
+        "AGENTS.md": "# Global\nBase repository rule that is always required.\n"
+      },
+      "generated": {
+        "files": 50,
+        "path_template": ".github/instructions/mod{index:02d}.instructions.md",
+        "frontmatter_template": "---\napplyTo: \"src/mod{index:02d}/**\"\n---\n",
+        "rules_per_file": 4,
+        "bytes_per_rule": 512
+      },
+      "config": null,
+      "task": "fix",
+      "changed_files": ["src/mod07/app.py"],
+      "budget": 262144,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "within_budget": true,
+        "included_sources": ["AGENTS.md", ".github/instructions/mod07.instructions.md"],
+        "excluded_sources": [".github/instructions/mod49.instructions.md"]
+      }
+    }
+  ]
+}
