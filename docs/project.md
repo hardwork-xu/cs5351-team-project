@@ -1,4 +1,4 @@
-# Project Topic / 项目选题
+# Project Brief / 当前项目说明
 
 > **Confirmed topic / 已确认选题:** Task-Aware Agent Instruction Compiler
 >
@@ -6,7 +6,7 @@
 
 This is Xu Yixian's original second proposal, previously called **ContextForge**. The topic is confirmed. Detailed MVP choices, work-package assignments and NFR thresholds below remain proposals until explicitly agreed; no specific professor feedback or vote count has been provided.
 
-已确认的是选题方向。以下功能细节、分工和非功能指标仍需落实；没有提供的教授原话或投票结果不代写。另见 [Week 3 record / 第三周记录](weekly/week-03.md) 和 [archived alternatives / 未采用方向归档](topic-archive.md)。
+已确认的是选题方向。以下功能细节、分工和非功能指标仍需落实；没有提供的教授原话或投票结果不代写。另见 [Week 3 record / 第三周记录](weekly/week-03.md) 和 [archived alternatives / 未采用方向归档](archive/README.md)。
 
 ## What Would We Build? / 到底做什么？
 
@@ -15,16 +15,6 @@ An AI coding assistant may receive many project rules. For a specific task, some
 例如：让 AI 修改登录接口时，它应看到后端规范、登录安全要求和测试要求，而不必同时阅读无关的页面配色说明。工具会整理出“这次任务要看的说明”，保留必须遵守的规则，并告诉使用者每条规则来自哪里、为什么保留或排除。
 
 **English pitch:** We propose a local tool that compiles repository instructions into a task-specific context, preserves mandatory rules, and produces an auditable explanation of what was included, excluded or flagged for review.
-
-## Rationale / 选题依据
-
-- The Week 1 record tentatively favored the second proposal. Liu Bo's Week 1 and Week 3 notes support it, and the leader has now confirmed the Week 3 selection. No unanimous vote is implied.
-- A Python command-line MVP can be developed and tested locally without training a model or building a large web application.
-- The proposal has clear engineering work: parsing, scope selection, validation, budgeting, reporting and testing. Its contribution still needs to be demonstrated through comparison and evaluation.
-
-第一周已有这个倾向，Liu Bo 的材料持续支持，组长已确认第三周定题。先做本地可测试原型；选题确认不等于创新效果已经得到证明。
-
-See the [Week 1 record](weekly/week-01.md) and [Liu Bo's proposal](../week1_Liu%20bo.md).
 
 ## Proposed MVP / 建议的最小版本
 
@@ -65,9 +55,9 @@ Two **proposed**, not yet achieved, non-functional requirements:
 
 ## Current Supporting Material / 当前落实材料
 
-- [Zheng Shitao: Week 3 implementation proposal](../week3_zheng%20shitao/ContextForge_待确认落实方案.md) — proposed scope, interfaces, six work packages, test cases and evaluation.
-- [Liu Bo: Week 3 feasibility and module preparation](../week3_Liu%20bo.md) — supports this direction and expresses interest in work package B, reading and scope matching.
-- [Original research and archived alternatives](topic-archive.md) — preserves all earlier topics and member contributions, including the EnvGuard research.
+- [Zheng Shitao: Week 3 implementation proposal](members/week-03-zheng-shitao.md) — proposed scope, interfaces, six work packages, test cases and evaluation.
+- [Liu Bo: Week 3 feasibility and module preparation](members/week-03-liu-bo.md) — supports this direction and expresses interest in work package B, reading and scope matching.
+- [Original research and archived alternatives](archive/README.md) — preserves all earlier topics and member contributions, including the EnvGuard research.
 
 这些原文保持不变。其中“待定”等表述反映作者当时的状态；最新选题状态以本页和第三周记录为准。Liu Bo 的工作包意向不等于已经正式分派。
 

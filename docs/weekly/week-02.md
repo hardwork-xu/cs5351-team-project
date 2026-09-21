@@ -1,34 +1,29 @@
-# Week 02 Work and Meeting Record / 第二周工作与会议记录
-
-> **Outcome at the time / 当周结果:** Comparison continued; final choice still pending / 继续比较，当时尚未最终定题。
+# Week 02 / 第二周
 
 - Meeting / 组会: **2026-09-08, Tuesday / 周二**
 - Participants / 参加人员: **All six members / 全体六人**
-- Record basis / 依据: meeting completion, Tuesday schedule and attendance confirmed by the leader / 会议已完成、周二召开和全员参加均由组长确认。
+- Outcome / 结果: comparison continued; final selection still pending at the time / 继续比较，当时尚未定题。
 
-## Discussion and Meeting Outcome / 讨论与会议结果
+## Discussion and Meeting / 讨论与组会
 
-Across the first two meetings, the team discussed both the leader's and members' proposals, focusing on feasibility and innovation. Week 2 continued that comparison and prepared for the planned Week 3 professor consultation.
+The team continued comparing the leader's and members' proposals for feasibility and innovation, preparing for the planned Week 3 professor consultation. Week 1's preference remained a discussion input, not a final vote.
 
-前两周讨论了组长和组员提出的选题，重点是可行性与创新性。第二周继续比较，并为第三周与教授交流做准备。
+继续讨论组长及组员的选题，重点仍是可行性与创新性，并准备第三周交流；第一周的倾向不等于最终投票结果。
 
-The tentative preference from Week 1 remained an input, not proof of a final vote. The recommendation later written into the repository favored **Task-Aware Agent Instruction Compiler**. That written recommendation is not presented as a verbatim Week 2 conversation.
+## Team Activity / 小组工作
 
-第一周的倾向是讨论依据，不等于最终投票。后续整理仓库时推荐了第二个方向，但不把整理后的分析伪装成本次会议的逐字发言。
+Xu Yixian, Zheng Shitao, Li Sihan, Ou Ziran, Chang Ming and Liu Bo attended. The available evidence supports this collective topic discussion; no separate Week 2 individual outputs or speaking notes were supplied.
 
-## Six-Member Activity / 六人活动
+六人均参加组会。当前只有集体讨论信息，没有第二周逐人工作条目，因此不额外安排虚构的个人成果。
 
-Xu Yixian, Zheng Shitao, Li Sihan, Ou Ziran, Chang Ming and Liu Bo attended the meeting, as confirmed by the leader. Separate Week 2 speaking notes, individual hours and per-person deliverables were not supplied; no individual tasks or results are invented.
+Reference material / 讨论材料: [research archive](../archive/README.md). Personal contributions from other weeks are indexed in the [activity overview](README.md).
 
-六人均参加本次组会。未提供第二周逐人发言、工时或独立成果，因此不额外编排“谁在某天完成了什么”。
+## Follow-Up / 下一步
 
-See the [Week 1 contributions](week-01.md) and [archived original research](../topic-archive.md) for the available comparison material.
+At the time, the next step was consultation and confirmation in Week 3. The leader has since confirmed the chosen topic; see [Week 3](week-03.md).
 
-## Evidence and Follow-Up / 依据与后续
+当时计划第三周交流后定题，最新结果已记入第三周。
 
-- [Week 1 meeting and tentative preference](week-01.md).
-- [Documentation update on 2026-09-15](https://github.com/hardwork-xu/cs5351-team-project/commit/c18eae49233723ca864f89dad8da0049d3c5c3bf): organized Weeks 1–2 and the provisional proposal. This is the record-publication date, not the Week 2 meeting date.
-- At the time, the next step was Week 3 consultation and topic confirmation. The leader has since confirmed the selection; see [Week 3](week-03.md).
-- No product implementation, executable-test result or measured burndown progress is evidenced by these research notes.
+## Record Note / 记录说明
 
-周记录的补录时间与会议时间分开保留；研发进展和燃尽数据不根据调研文档推算。
+Meeting completion, the Tuesday schedule and attendance are leader-confirmed. The shared summary was published on September 15 in [c18eae4](https://github.com/hardwork-xu/cs5351-team-project/commit/c18eae49233723ca864f89dad8da0049d3c5c3bf); that is the publication date, not the meeting date. No implementation or test result is claimed by these notes.

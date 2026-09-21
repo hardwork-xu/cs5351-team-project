@@ -9,7 +9,7 @@
 
 ## 1. 依据与目标
 
-本方案依据仓库 [README](../README.md)、[当前选题方案](../docs/topic-selection.md)、[第一周记录](../docs/weekly/week-01.md)和[第二周记录](../docs/weekly/week-02.md)。原始三个候选方案保留在[历史选题文档](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md)。
+本方案依据仓库 [README](../../README.md)、[当前选题方案](../project.md)、[第一周记录](../weekly/week-01.md)和[第二周记录](../weekly/week-02.md)。原始三个候选方案保留在[历史选题文档](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md)。
 
 现有记录表明，小组暂时倾向第二个选题，正式选题、个人分工和冲刺估算仍需确认。本方案把已有建议进一步拆解为可讨论、可实现、可验收的工作。
 

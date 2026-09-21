@@ -61,6 +61,17 @@ Write the meeting notes and completed work together in docs/weekly/week-XX.md. A
 
 组会内容和本周工作写在同一份周记录中。有 Issue、PR、commit 或测试结果时再添加链接；尚无相关内容就写“尚未创建”，不需要为记录而虚构材料。
 
+## Where to Put Files / 文件放在哪里
+
+- Current-project personal notes: docs/members/week-XX-first-last.md / 当前项目的个人材料放这里，文件名用英文。
+- Shared work and meeting record: docs/weekly/week-XX.md / 每周统一记录，不必每人另建一份组会记录。
+- Earlier topics: docs/archive/ / 已结束的选题研究归档，不放在根目录。
+- Code and tests: src/ and tests/ / 代码与测试放入对应目录。
+
+Read the [project brief](docs/project.md) and [weekly index](docs/weekly/README.md) before adding new material. Move existing files through a normal commit and update their links; do not erase the original research.
+
+添加材料前看当前项目和周记录，避免继续在根目录堆放文件。归档通过正常移动完成，并修正链接，保留原始研究。
+
 ## Three Rules / 三条规则
 
 1. Do not develop directly on main / 不直接在 main 上开发。

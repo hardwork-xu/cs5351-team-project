@@ -1,48 +1,48 @@
-# CS5351 Team Project
+# Task-Aware Agent Instruction Compiler
 
-Private repository for our six-person CS5351 Software Engineering project.
+CS5351 Software Engineering · Six-member team project / 六人小组项目
 
-本仓库用于六人小组完成 CS5351 软件工程项目。
+A local tool that prepares task-relevant instructions for an AI coding assistant, preserves mandatory rules, and explains its choices.
 
-## Current Status / 当前状态
+根据当前编程任务整理必要的项目说明，保留重要规则，并解释每条规则的来源和处理理由。原选题名称：ContextForge。
 
-- **Selected topic / 已确认选题: Task-Aware Agent Instruction Compiler** (originally ContextForge).
-- **Decision / 决策:** confirmed in Week 3, as reported by team leader Xu Yixian on 2026-09-21 / 组长于 9 月 21 日确认：第三周已定题。
-- Team / 成员: Xu Yixian, Zheng Shitao, Li Sihan, Ou Ziran, Chang Ming and Liu Bo.
-- Meetings / 例会: Tuesdays; Weeks 1–3 attendance confirmed by the leader as all six members / 每周二；组长确认前三周全员参加。
-- Progress / 进度: topic research and implementation planning; no product code or executable tests committed yet / 已有调研和落实方案，尚未提交产品代码或可执行测试。
+## Current Progress / 当前进度
 
-## Start Here / 从这里开始
+- Topic confirmed in Week 3 / 第三周已确认选题。
+- **Week 4, Monday — 2026-09-21 / 第四周周一。**
+- Research and implementation planning are documented; product implementation has not yet been committed / 已有调研与落实方案，尚未提交产品实现。
+- Next standing meeting: Tuesday, September 22; not yet held / 下次组会为 9 月 22 日周二，尚未召开。
 
-1. [Confirmed topic and proposed scope / 已确认选题与建议范围](docs/topic-selection.md)
-2. Weekly work and meetings / 每周工作与组会: [Week 1](docs/weekly/week-01.md) · [Week 2](docs/weekly/week-02.md) · [Week 3](docs/weekly/week-03.md)
-3. [Archived alternatives and original research / 未采用选题归档与原始材料](docs/topic-archive.md)
-4. [Simple GitHub guide / 简明 GitHub 操作指南](GITHUB-GUIDE.md)
+## Start Here / 常用入口
 
-## Keep It Simple / 保持简单
+- [Project brief / 当前项目说明](docs/project.md)
+- [Team activity and weekly meetings / 六人活动总览与每周组会](docs/weekly/README.md)
+- [Week 4 — current work / 第四周当前工作](docs/weekly/week-04.md)
+- [GitHub guide / 组员操作指南](GITHUB-GUIDE.md)
 
-- One file per week in [docs/weekly/](docs/weekly/), combining the meeting summary, personal contributions and evidence links / 每周只写一份，包含组会、个人工作和材料链接。
-- The [topic archive](docs/topic-archive.md) marks unselected directions as inactive and links their original documents. Member uploads remain unchanged in their original locations / 归档采用索引方式，原文件不删除、不移动、不改写。
-- [src/](src/) and [tests/](tests/) hold implementation and tests when available / 开发后存放代码和测试。
-- [docs/burndown/](docs/burndown/) holds the three sprint data files / 存放三个冲刺的燃尽图数据。
-- Copy [week-template.md](docs/weekly/week-template.md) only when needed; no duplicate meeting file is required / 按需复制周模板，不重复建会议文件。
+## Repository Layout / 仓库结构
 
-## Team Workflow / 团队工作流程
+```text
+src/               Product code / 产品代码
+tests/             Tests / 测试
+docs/
+  project.md       Current project / 当前项目
+  weekly/          Work and meeting records / 每周工作与组会
+  members/         Current-project personal notes / 当前项目个人材料
+  archive/         Earlier topics and reference material / 历史选题与参考材料
+  burndown/        Sprint data / 冲刺数据
+```
 
-**Issue → Branch → Commit and Test → Pull Request → Review → Merge → Weekly Record**
+Member documents have been moved into the appropriate folders, not discarded. Read the [archive index](docs/archive/README.md) for earlier proposals. New contributions belong in docs/members/, not the repository root.
 
-**任务 → 分支 → 提交与测试 → 请求合并 → 组员审核 → 合并 → 周记录**
+成员文件已分类归位，历史选题不再夹在主页。新个人材料放入 docs/members/，不要继续上传到根目录。
 
-Agree on a task, owner and completion conditions; work on a branch, request a teammate's review, and link the actual PR, commit and test results in the weekly record.
+## Working Together / 协作方式
 
-先确定任务、负责人和完成标准，再分支开发、请组员审核，并把真实的提交和测试结果链接记入周记录。
+**Issue → Branch → Commit and Test → PR → Review → Merge → Weekly Record**
 
-## Next Step / 下一步
+Team / 成员: Xu Yixian (leader), Zheng Shitao, Li Sihan, Ou Ziran, Chang Ming and Liu Bo.
 
-Use the [Week 3 implementation proposal](week3_zheng%20shitao/ContextForge_待确认落实方案.md) to agree on the MVP, module interfaces, six work-package owners and estimates. Topic confirmation does not automatically approve every detail of that individual proposal.
+Confirm module ownership and acceptance criteria before development. Keep actual work, tests and remaining-work observations in the weekly record; the burndown files currently have no measured data.
 
-以第三周落实方案为基础，接下来确定最小功能、模块接口、六人分工和工作量。选题已确认，不等于方案中的所有细节和分工已经确认。
-
-Burndown files still contain headers only. Start recording agreed estimates and observed remaining work; missing historical measurements stay missing.
-
-燃尽图目前只有表头；后续记录真实估算和剩余工作，不补造过去的数据。
+开发前确认分工和验收标准；按实际发生的工作更新记录。燃尽图目前尚无实测数据。
