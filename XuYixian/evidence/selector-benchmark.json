@@ -1,0 +1,133 @@
+{
+  "environment": {
+    "implementation": "CPython",
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.14"
+  },
+  "limitations": [
+    "machine-specific timings",
+    "no model calls or semantic relevance labels",
+    "not a global knapsack optimum",
+    "no speedup threshold asserted"
+  ],
+  "method": "fixed synthetic corpus, alternating method order, independent output equality check",
+  "reference": "same priority-greedy policy with complete rendering for each candidate",
+  "repetitions": 7,
+  "results": [
+    {
+      "budget_bytes": 6578,
+      "bundle_sha256": "e7ecfaabe7172a7da0575d1dcedf3ba9c4fa2c9877322d3b455bd49abf036f3c",
+      "optional_rules": 30,
+      "reference_over_optimized_median_ratio": 9.640263116273223,
+      "required_rules": 1,
+      "selected_rule_count": 21,
+      "selection_identical": true,
+      "timings": {
+        "full_render_reference": {
+          "median_ms": 2.377125,
+          "p95_ms": 2.502708,
+          "samples_ms": [
+            2.377125,
+            2.26,
+            2.377916,
+            2.45375,
+            2.37125,
+            2.243458,
+            2.502708
+          ]
+        },
+        "optimized_selector": {
+          "median_ms": 0.246583,
+          "p95_ms": 0.407083,
+          "samples_ms": [
+            0.407083,
+            0.242208,
+            0.261542,
+            0.234917,
+            0.246583,
+            0.232292,
+            0.252375
+          ]
+        }
+      }
+    },
+    {
+      "budget_bytes": 22626,
+      "bundle_sha256": "9003760cd921a574d629eeacbb1d7b0c0362587fdfdfb0d67f08b68762821369",
+      "optional_rules": 100,
+      "reference_over_optimized_median_ratio": 32.33087898595575,
+      "required_rules": 1,
+      "selected_rule_count": 69,
+      "selection_identical": true,
+      "timings": {
+        "full_render_reference": {
+          "median_ms": 25.700333,
+          "p95_ms": 30.452583,
+          "samples_ms": [
+            24.386584,
+            24.900041,
+            30.452583,
+            27.207834,
+            28.000166,
+            25.700333,
+            24.593875
+          ]
+        },
+        "optimized_selector": {
+          "median_ms": 0.794916,
+          "p95_ms": 0.969375,
+          "samples_ms": [
+            0.784708,
+            0.767042,
+            0.824334,
+            0.766042,
+            0.810875,
+            0.969375,
+            0.794916
+          ]
+        }
+      }
+    },
+    {
+      "budget_bytes": 68346,
+      "bundle_sha256": "f32b31584cb0d4d80f523be2de48f12e623093f6bcaddc13454225f9e31dbcf4",
+      "optional_rules": 300,
+      "reference_over_optimized_median_ratio": 90.2176805563732,
+      "required_rules": 1,
+      "selected_rule_count": 202,
+      "selection_identical": true,
+      "timings": {
+        "full_render_reference": {
+          "median_ms": 216.078833,
+          "p95_ms": 220.884917,
+          "samples_ms": [
+            217.742875,
+            220.884917,
+            219.697209,
+            213.225917,
+            215.02275,
+            215.7905,
+            216.078833
+          ]
+        },
+        "optimized_selector": {
+          "median_ms": 2.395083,
+          "p95_ms": 2.537334,
+          "samples_ms": [
+            2.395083,
+            2.515541,
+            2.537334,
+            2.317458,
+            2.377042,
+            2.478833,
+            2.323917
+          ]
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "in-process selection kernel; not end-to-end CLI or LLM task quality",
+  "warmups_per_size_and_method": 2
+}

@@ -1,0 +1,7 @@
+{
+  "failure_count": 0,
+  "failures": [],
+  "note": "synthetic_expected is asserted here; a non-empty failure list means the expectation and the code disagree.",
+  "passed": true,
+  "schema_version": 1
+}

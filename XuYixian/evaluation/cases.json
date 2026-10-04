@@ -1,0 +1,306 @@
+{
+  "schema_version": 2,
+  "note": "Synthetic local cases only. synthetic_expected fields are ASSERTED by evaluation/run.py (exit code, status, diagnostic codes, inclusion sets, bundle text). They are program-checkable invariants, NOT double-annotated human ground truth.",
+  "expectation_keys": {
+    "exit_code": "process exit code",
+    "status": "report.status: ok | needs_review | overflow",
+    "codes_present": "diagnostic codes that must all appear",
+    "codes_absent": "diagnostic codes that must not appear",
+    "included_sources": "source paths that must have at least one included rule",
+    "excluded_sources": "source paths that must have no included rule",
+    "states_present": "rule states that must appear",
+    "bundle_contains": "literal strings that must appear in bundle.md",
+    "bundle_absent": "literal strings that must not appear in bundle.md",
+    "over_budget": "report.budget.overflow_bytes > 0",
+    "within_budget": "report.budget.within_budget"
+  },
+  "cases": [
+    {
+      "id": "c01_empty",
+      "files": {"README.md": "# Nothing to compile\n"},
+      "config": null,
+      "task": "fix",
+      "changed_files": ["README.md"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["NO_INSTRUCTION_FILES"],
+        "note": "no supported instruction files"
+      }
+    },
+    {
+      "id": "c02_single_agents",
+      "files": {"AGENTS.md": "# Rules\nAlways run tests.\n"},
+      "config": null,
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "included_sources": ["AGENTS.md"],
+        "bundle_contains": ["Always run tests."],
+        "within_budget": true
+      }
+    },
+    {
+      "id": "c03_nested_agents",
+      "files": {
+        "AGENTS.md": "# Global\nRepo-wide rule.\n",
+        "src/auth/AGENTS.md": "# Auth\nAuth-specific rule.\n"
+      },
+      "config": null,
+      "task": "fix",
+      "changed_files": ["src/auth/login.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "included_sources": ["AGENTS.md", "src/auth/AGENTS.md"],
+        "bundle_contains": ["Repo-wide rule.", "Auth-specific rule."]
+      }
+    },
+    {
+      "id": "c04_instructions_valid",
+      "files": {
+        "AGENTS.md": "# Global\nBase.\n",
+        ".github/instructions/py.instructions.md": "---\napplyTo: \"src/**/*.py\"\n---\n# Py\nType hints.\n"
+      },
+      "config": null,
+      "task": "feature",
+      "changed_files": ["src/app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "included_sources": ["AGENTS.md", ".github/instructions/py.instructions.md"],
+        "codes_absent": ["FRONTMATTER_DEGRADED"]
+      }
+    },
+    {
+      "id": "c05_instructions_no_applyto",
+      "files": {
+        ".github/instructions/py.instructions.md": "# Py\nNo frontmatter.\n"
+      },
+      "config": null,
+      "task": "fix",
+      "changed_files": ["src/app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["FRONTMATTER_DEGRADED", "SCOPE_UNDECIDED"],
+        "included_sources": [".github/instructions/py.instructions.md"],
+        "states_present": ["needs_review"]
+      }
+    },
+    {
+      "id": "c06_unknown_glob",
+      "files": {
+        ".github/instructions/edge.instructions.md": "---\napplyTo: \"src/{a,b}/**\"\n---\n# Edge\nKeep me.\n"
+      },
+      "config": null,
+      "task": "fix",
+      "changed_files": ["src/c/app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["SCOPE_UNDECIDED"],
+        "included_sources": [".github/instructions/edge.instructions.md"],
+        "bundle_contains": ["Keep me."],
+        "note": "unsupported glob -> unknown scope -> protected"
+      }
+    },
+    {
+      "id": "c07_optional_task_mismatch",
+      "files": {"AGENTS.md": "# Req\nBase.\n# Opt\nOptional text.\n"},
+      "config": "schema_version = 1\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"Opt\"]\noptional = true\ntask_types = [\"docs\"]\n",
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "states_present": ["excluded_optional"],
+        "bundle_contains": ["Base."],
+        "bundle_absent": ["Optional text."]
+      }
+    },
+    {
+      "id": "c08_optional_path_mismatch",
+      "files": {"AGENTS.md": "# Req\nBase.\n# UI\nInterface text.\n"},
+      "config": "schema_version = 1\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"UI\"]\noptional = true\ntask_types = [\"feature\", \"refactor\", \"fix\"]\npaths = [\"src/ui/**\"]\n",
+      "task": "fix",
+      "changed_files": ["src/backend/api.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "states_present": ["excluded_optional"],
+        "bundle_absent": ["Interface text."]
+      }
+    },
+    {
+      "id": "c09_required_overflow",
+      "files": {"AGENTS.md": "# Rules\nRequired content that cannot be dropped.\n"},
+      "config": null,
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 10,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "overflow",
+        "over_budget": true,
+        "included_sources": ["AGENTS.md"],
+        "bundle_contains": ["Required content that cannot be dropped."]
+      }
+    },
+    {
+      "id": "c10_missing_reference",
+      "files": {"AGENTS.md": "# Rules\nSee [guide](docs/gone.md).\n"},
+      "config": null,
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["REFERENCE_MISSING"]
+      }
+    },
+    {
+      "id": "c11_structured_conflict",
+      "files": {"AGENTS.md": "# A\nRunner A.\n# B\nRunner B.\n"},
+      "config": "schema_version = 1\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"A\"]\nconstraints = { \"test.runner\" = \"pytest\" }\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"B\"]\nconstraints = { \"test.runner\" = \"unittest\" }\n",
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["STRUCTURED_CONFLICT"],
+        "states_present": ["needs_review"],
+        "note": "both sides protected as needs_review"
+      }
+    },
+    {
+      "id": "c12_larger_multi",
+      "files": {
+        "AGENTS.md": "# Global\nBase repository rule that is always required.\n",
+        "src/auth/AGENTS.md": "# Auth\nAuthentication rules for this subtree.\n",
+        "src/util/AGENTS.md": "# Util\nUtility subtree rules.\n",
+        ".github/instructions/py.instructions.md": "---\napplyTo: \"src/**/*.py\"\n---\n# Python\nPrefer pure functions.\n",
+        ".github/instructions/tests.instructions.md": "---\napplyTo: \"tests/**\"\n---\n# Tests\nKeep tests offline.\n"
+      },
+      "config": "schema_version = 1\n[[rules]]\nsource = \".github/instructions/tests.instructions.md\"\nheading_path = [\"Tests\"]\noptional = true\ntask_types = [\"test\"]\n",
+      "task": "refactor",
+      "changed_files": ["src/auth/login.py", "src/util/helpers.py"],
+      "budget": 2048,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "included_sources": ["AGENTS.md", "src/auth/AGENTS.md", "src/util/AGENTS.md",
+                             ".github/instructions/py.instructions.md"],
+        "excluded_sources": [".github/instructions/tests.instructions.md"],
+        "bundle_absent": ["Keep tests offline."]
+      }
+    },
+    {
+      "id": "c13_empty_changed_files",
+      "files": {"AGENTS.md": "# Rules\nBase rule.\n"},
+      "config": null,
+      "task": "fix",
+      "changed_files": [],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["EMPTY_CHANGED_FILES"],
+        "note": "an empty change set is a reviewable input problem, not a silent success"
+      }
+    },
+    {
+      "id": "c14_disjoint_constraints",
+      "files": {"AGENTS.md": "# A\nBuild A.\n# B\nBuild B.\n"},
+      "config": "schema_version = 1\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"A\"]\nconstraints = { \"build.tool\" = \"make\" }\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"B\"]\nconstraints = { \"lint.tool\" = \"ruff\" }\n",
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "codes_absent": ["STRUCTURED_CONFLICT"],
+        "note": "different constraint keys never conflict"
+      }
+    },
+    {
+      "id": "c15_chinese_bom_crlf",
+      "files": {"AGENTS.md": "\ufeff# 规则\r\n必须运行测试。\r\n构建命令保持不变。\r\n"},
+      "config": null,
+      "task": "fix",
+      "changed_files": ["app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "bundle_contains": ["必须运行测试。", "构建命令保持不变。"],
+        "note": "BOM and CRLF are normalized for the body but hashed from the raw bytes"
+      }
+    },
+    {
+      "id": "c16_reference_style_markdown",
+      "files": {
+        ".github/instructions/ref.instructions.md": "---\napplyTo: \"src/**\"\n---\n# R\nSee [x] for details.\n\n[x]: docs/gone.md\n"
+      },
+      "config": null,
+      "task": "fix",
+      "changed_files": ["src/app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 1,
+        "status": "needs_review",
+        "codes_present": ["MARKDOWN_REFERENCE_STYLE_FALLBACK", "REFERENCE_MISSING"],
+        "included_sources": [".github/instructions/ref.instructions.md"],
+        "note": "reference definitions are not link syntax the renderer resolves; degrade and keep"
+      }
+    },
+    {
+      "id": "c17_large_budget_same_corpus",
+      "files": {
+        "AGENTS.md": "# Global\nBase repository rule that is always required.\n",
+        "src/auth/AGENTS.md": "# Auth\nAuthentication rules for this subtree.\n",
+        "src/util/AGENTS.md": "# Util\nUtility subtree rules.\n",
+        ".github/instructions/py.instructions.md": "---\napplyTo: \"src/**/*.py\"\n---\n# Python\nPrefer pure functions.\n",
+        ".github/instructions/tests.instructions.md": "---\napplyTo: \"tests/**\"\n---\n# Tests\nKeep tests offline.\n"
+      },
+      "config": null,
+      "task": "refactor",
+      "changed_files": ["src/auth/login.py", "src/util/helpers.py"],
+      "budget": 65536,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "within_budget": true,
+        "included_sources": ["AGENTS.md", "src/auth/AGENTS.md", "src/util/AGENTS.md",
+                             ".github/instructions/py.instructions.md"],
+        "excluded_sources": [".github/instructions/tests.instructions.md"],
+        "note": "the same corpus at a generous budget: scope, not budget, decides"
+      }
+    },
+    {
+      "id": "c18_illegal_config_glob",
+      "files": {"AGENTS.md": "# Rules\nBase.\n"},
+      "config": "schema_version = 1\n[[rules]]\nsource = \"AGENTS.md\"\nheading_path = [\"Rules\"]\noptional = true\ntask_types = [\"fix\"]\npaths = [\"src/[ab]/**\"]\n",
+      "task": "fix",
+      "changed_files": ["src/a/app.py"],
+      "budget": 4096,
+      "synthetic_expected": {
+        "exit_code": 2,
+        "note": "fatal CONFIG_INVALID: no report and no output directory"
+      }
+    }
+  ]
+}
+

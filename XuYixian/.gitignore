@@ -1,0 +1,33 @@
+# Python environments, build products, and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.pytest-tmp/
+.pytest-run-tmp/
+.pytest-ci-tmp/
+.pytest-*/
+.mypy_cache/
+.ruff_cache/
+
+# Reproducible local runs are regenerated, not mixed with maintained source.
+.contextforge-output/
+
+# Private local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+.agents/
+.codex/
+.DS_Store
+
+# Keep the deliberate synthetic AGENTS.md example inputs tracked.
+# Do not add a blanket AGENTS.md exclusion: those files are required for the demo/tests.

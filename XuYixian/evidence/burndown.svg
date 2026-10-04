@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+<title id="t">Personal implementation burndown: remaining acceptance items</title>
+<desc id="d">Actual UTC observations on 4 October 2026: 3 remaining at 21:04:31, 1 at 21:07:25, 0 at 21:09:40. Seven items total; tracking began after four were done. Not team sprint history or work hours.</desc>
+<rect width="760" height="300" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#172033">
+<text x="30" y="32" font-size="18" font-weight="600">Implementation burndown — observed acceptance items</text>
+<text x="30" y="55" font-size="12" fill="#475569">2026-10-04 UTC · 7-item personal checklist · not team hours or sprint history</text>
+<path d="M85 85V225H680" fill="none" stroke="#64748b"/>
+<g stroke="#dbe3ec"><path d="M85 85H680M85 132H680M85 178H680M85 225H680"/></g>
+<g font-size="12"><text x="62" y="89">3</text><text x="62" y="136">2</text><text x="62" y="182">1</text><text x="62" y="229">0</text>
+<text x="68" y="249">21:04:31</text><text x="382" y="249">21:07:25</text><text x="641" y="249">21:09:40</text></g>
+<path d="M85 85L420 178L680 225" fill="none" stroke="#2563eb" stroke-width="3"/>
+<g fill="#2563eb"><circle cx="85" cy="85" r="5"/><circle cx="420" cy="178" r="5"/><circle cx="680" cy="225" r="5"/></g>
+<text x="30" y="279" font-size="12" fill="#475569">Tracking started after 4 items were complete. Source: progress.json. No invented earlier points.</text>
+</g></svg>

@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "name": "source_import",
+      "passed": true
+    },
+    {
+      "name": "unit_and_integration_tests",
+      "passed": true
+    },
+    {
+      "name": "dependency_consistency",
+      "passed": true
+    },
+    {
+      "name": "synthetic_evaluation_and_nfr",
+      "passed": true
+    },
+    {
+      "name": "selector_equivalence_benchmark",
+      "passed": true
+    },
+    {
+      "name": "ten_cli_demo_scenarios",
+      "passed": true
+    },
+    {
+      "name": "documented_quickstart",
+      "passed": true
+    },
+    {
+      "name": "verify_quickstart_pair",
+      "passed": true
+    },
+    {
+      "name": "build_wheel_and_sdist",
+      "passed": true
+    },
+    {
+      "name": "create_clean_environment",
+      "passed": true
+    },
+    {
+      "name": "install_built_wheel",
+      "passed": true
+    },
+    {
+      "name": "installed_wheel_version",
+      "passed": true
+    },
+    {
+      "name": "installed_wheel_compile",
+      "passed": true
+    },
+    {
+      "name": "installed_wheel_verify",
+      "passed": true
+    }
+  ],
+  "environment": {
+    "cpu_count": 10,
+    "dependencies": {
+      "PyYAML": "6.0.3",
+      "build": "1.6.1",
+      "markdown-it-py": "4.2.0",
+      "pytest": "9.1.1"
+    },
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.14"
+  },
+  "finished_utc": "2026-10-04T21:09:12.398063+00:00",
+  "passed": true,
+  "privacy": "Local home and checkout paths are redacted in commands.json; no credentials collected.",
+  "schema_version": 1,
+  "scope": "local acceptance run; not CI or human approval",
+  "source_manifest_unchanged": true,
+  "started_utc": "2026-10-04T21:08:40.748308+00:00",
+  "test_summary": "351 passed, 1 skipped in 5.10s"
+}

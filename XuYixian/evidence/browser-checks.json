@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "Actual local in-app Chromium viewer interactions, not an automated cross-browser suite",
+  "completed_utc": "2026-10-04T21:07:35Z",
+  "checks": [
+    {
+      "case": "Valid 01_login_ok report/bundle",
+      "observed": "SHA-256 verified; status ok; 3 rule rows; bundle 374 bytes",
+      "passed": true
+    },
+    {
+      "case": "State filtering",
+      "observed": "excluded_optional filter shows only the UI block",
+      "passed": true
+    },
+    {
+      "case": "Search combined with filter",
+      "observed": "Global query under optional-only filter shows no matching rule",
+      "passed": true
+    },
+    {
+      "case": "Equal-length wrong bundle",
+      "observed": "374-byte altered bundle rejected with SHA-256 mismatch; old results hidden",
+      "passed": true
+    },
+    {
+      "case": "Malformed report",
+      "observed": "JSON null rejected; no stale result shown",
+      "passed": true
+    },
+    {
+      "case": "Required overflow",
+      "observed": "1-byte budget shows overflow, 250-byte bundle and 249-byte excess; required text retained",
+      "passed": true
+    },
+    {
+      "case": "Clear",
+      "observed": "Results hidden and cleared message displayed",
+      "passed": true
+    },
+    {
+      "case": "Page console",
+      "observed": "No error-level entries returned by browser dev logs",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Default desktop viewport only; no claim of mobile or cross-browser coverage",
+    "A browser file-chooser timeout was retried through the documented input control; final interactions passed",
+    "UI performs basic report checks and digest verification; the CLI verifier performs stronger budget/status consistency validation"
+  ],
+  "cleanup": "Task-owned tab closed and loopback HTTP server stopped"
+}

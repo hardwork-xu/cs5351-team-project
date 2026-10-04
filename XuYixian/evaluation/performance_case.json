@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "note": "Fixed NFR corpus: 99 generated instruction files plus root AGENTS.md, padded deterministically across the 100 instruction files to exactly 1 MiB of raw UTF-8 bytes. Full CLI p95 must be at most 1000 ms on the recorded machine, with 5 warm-up and 30 measured runs. This is synthetic performance evidence, not a claim about agent output quality.",
+  "cases": [
+    {
+      "id": "perf_100_instructions_1mib",
+      "files": {
+        "AGENTS.md": "# Global\nBase repository rule that is always required.\n"
+      },
+      "generated": {
+        "files": 99,
+        "path_template": ".github/instructions/mod{index:02d}.instructions.md",
+        "frontmatter_template": "---\napplyTo: \"src/mod{index:02d}/**\"\n---\n",
+        "rules_per_file": 4,
+        "bytes_per_rule": 512
+      },
+      "config": null,
+      "total_instruction_bytes": 1048576,
+      "performance_contract": {
+        "instruction_files": 100,
+        "total_instruction_bytes": 1048576,
+        "p95_ms": 1000
+      },
+      "task": "fix",
+      "changed_files": ["src/mod07/app.py"],
+      "budget": 262144,
+      "synthetic_expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "within_budget": true,
+        "included_sources": ["AGENTS.md", ".github/instructions/mod07.instructions.md"],
+        "excluded_sources": [".github/instructions/mod49.instructions.md"]
+      }
+    }
+  ]
+}

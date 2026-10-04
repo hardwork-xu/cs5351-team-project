@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ContextForge annotation labels",
+  "description": "Shape of the file accepted by `python -m evaluation.run --labels <file>`. The file is a single JSON object mapping case_id -> one label entry. No collected labels ship with this evaluation: metrics needing ground truth stay null with human_labels_status=not_collected. Supplied labels remain unverified metadata. This schema is a contract for annotations, not evidence that human review occurred.",
+  "type": "object",
+  "additionalProperties": { "$ref": "#/definitions/entry" },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_rule_ids", "irrelevant_rule_ids"],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Optional copy of the key; the loader reads the key, so a mismatch is a label-file defect."
+        },
+        "required_rule_ids": {
+          "type": "array",
+          "description": "Rule ids a human labels as required for this case's task. Denominator of required_retention. Every id must exist among the case's discovered rules, otherwise the run aborts without publishing results.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "irrelevant_rule_ids": {
+          "type": "array",
+          "description": "Rule ids a human labels as irrelevant for this case's task. Denominator input of irrelevant_body_ratio.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "expected_diagnostics": {
+          "type": "array",
+          "description": "Optional diagnostic codes a human expects for this case. Compared against report.diagnostics codes; used only when labels are supplied (synthetic_expected in cases.json is the program-checked counterpart).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code"],
+            "properties": {
+              "code": { "type": "string", "minLength": 1 },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["path"],
+                  "properties": { "path": { "type": "string", "minLength": 1 } }
+                }
+              }
+            }
+          }
+        },
+        "annotator": { "type": "string", "minLength": 1 },
+        "second_annotator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A supplied name is metadata only, not verified human review. All supplied labels remain annotation_review_status=unverified_supplied_labels."
+        }
+      }
+    }
+  }
+}
