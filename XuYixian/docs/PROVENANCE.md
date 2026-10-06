@@ -27,6 +27,46 @@ Current-run evidence is in [`VALIDATION.md`](VALIDATION.md). `evidence/source-ma
 
 All published file additions are confined to `XuYixian/`. The original prototype, member notes, archived topics, shared weekly records and root-level configuration are not changed by this delivery. GitHub Actions is supplied only as an inactive template because activating it would require a file outside the authorized folder.
 
+## Follow-up changes (2026-10-06, branch `feature/cloudwallker-contextforge-followup`)
+
+A solo engineering follow-up by Zheng Shitao (GitHub `cloudwallker`),
+implemented with AI assistance (GLM 5.3 Flash) under his responsibility,
+starting from the PR #7 head of this folder. Everything above is unchanged;
+this delivery adds:
+
+1. One Windows test-infrastructure fix: `tests/test_remediation_r1.py`
+   captures `mklink` output as bytes so localized console text cannot crash
+   the subprocess reader thread. No product source changed.
+2. `.github/workflows/contextforge.yml` at the repository root (outside this
+   folder, per the follow-up plan): cross-platform compatibility CI adapted
+   from the retained template in `ci/`. Configured and statically checked;
+   not yet executed on GitHub.
+3. `evaluation/real_cases/` — 12 frozen cases from three pinned public
+   repositories with full source attribution, screening records and
+   provenance hashes — plus the one-off builder `tools/build_real_cases.py`.
+   Case content is verbatim from the pinned commits; tasks derive from real
+   commits and are not claimed as observed user workloads.
+4. Documentation updates (this file, `VALIDATION.md`, `TECHNICAL_REPORT.md`,
+   `DEMO.md`, `COURSE_PROGRESS.md`, `README.md`, and pointer updates in the
+   repository root `README.md`, `src/README.md`, `tests/README.md` and the
+   Week 4 weekly record). Historical text is preserved; status is appended,
+   not rewritten.
+
+Attribution rule unchanged: member materials, the original prototype and its
+history remain those of their authors. The follow-up items above are Zheng
+Shitao's AI-assisted work, not contributions of the other five members.
+
 ## AI-assistance disclosure
 
 Codex inspected the supplied course PDF and existing implementation, drafted changes and tests, ran the software, and performed automated/code-review checks. Subagent review is still AI review, not teammate review. The team should challenge the design, inspect the changes, rerun representative tests, and record its own decisions before relying on this work in an assessed submission.
+
+## Week 6 review and remediation — 郑世韬 week6 (2026-10-07)
+
+Zheng Shitao (`cloudwallker`) used Codex to review and repair the follow-up:
+byte-exact builder input/hash handling with frozen-manifest checks, complete
+excluded-source assertions, eight regression checks, upstream license/NOTICE
+copies, real-case execution in CI, and corrected current progress documentation.
+The original GLM implementation and these repairs are published as one clean
+personal follow-up commit after preserving the five unpublished commits locally
+and removing their historical local path. Existing remote history and all
+other members' attribution remain intact. This AI review is not a teammate approval.

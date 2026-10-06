@@ -9,26 +9,35 @@ A local tool that prepares task-relevant instructions for an AI coding assistant
 ## Current Progress / 当前进度
 
 - Topic confirmed in Week 3 / 第三周已确认选题。
+- **郑世韬 week6 — 2026-10-07 / Zheng Shitao, Week 6.** The personal follow-up extends [PR #7](https://github.com/hardwork-xu/cs5351-team-project/pull/7), retaining the team's implementation and attribution. [`XuYixian/`](XuYixian/README.md) is the **single active code entry**. The follow-up adds the Windows test fix, compatibility CI, 12 frozen real-repository cases, byte-exact source validation, complete scope exclusions, and upstream license/NOTICE copies. CI now includes the real cases on Ubuntu, Windows and macOS with Python 3.12; actual GitHub execution is pending. See [Week 6 contribution](docs/members/week-06-zheng-shitao.md), [validation](XuYixian/docs/VALIDATION.md), and [progress](docs/solo-progress.md) / 个人续作继承团队实现及署名，补齐 Windows 测试修复、跨平台 CI、真实案例及来源校验、许可材料。CI 已配置，真实运行结果待 GitHub 返回；人工评审及真实团队活动仍待完成。
+
+### Historical snapshot / 历史快照
+
 - **Week 4, Monday — 2026-09-21 / 第四周周一。**
 - Research and implementation planning are documented; product implementation has not yet been committed / 已有调研与落实方案，尚未提交产品实现。
 - Next standing meeting: Tuesday, September 22; not yet held / 下次组会为 9 月 22 日周二，尚未召开。
+
+The three lines above describe the September 21 snapshot. A subsequent meeting record has not been supplied / 以上三条为 9 月 21 日当时状态，后续组会记录尚未提供。
 
 ## Start Here / 常用入口
 
 - [Project brief / 当前项目说明](docs/project.md)
 - [Team activity and weekly meetings / 六人活动总览与每周组会](docs/weekly/README.md)
-- [Week 4 — current work / 第四周当前工作](docs/weekly/week-04.md)
+- [Week 6 — 郑世韬个人续作](docs/members/week-06-zheng-shitao.md)
+- [Week 4 — historical record / 第四周历史记录](docs/weekly/week-04.md)
 - [GitHub guide / 组员操作指南](GITHUB-GUIDE.md)
 
 ## Repository Layout / 仓库结构
 
 ```text
-src/               Product code / 产品代码
-tests/             Tests / 测试
+XuYixian/          Active ContextForge implementation and tests / 活跃实现与测试
+src/               Pointer to the active implementation / 实现入口指引
+tests/             Pointer to the active tests / 测试入口指引
 docs/
   project.md       Current project / 当前项目
   weekly/          Work and meeting records / 每周工作与组会
   members/         Current-project personal notes / 当前项目个人材料
+  solo-progress.md Personal follow-up evidence / 个人续作证据
   archive/         Earlier topics and reference material / 历史选题与参考材料
   burndown/        Sprint data / 冲刺数据
 ```

@@ -1,0 +1,38 @@
+[
+  {
+    "repository": "vercel/next.js",
+    "commit": "b22e5a299cb58577ce86f21b6a0f7bb31a6168f2",
+    "upstream_path": "license.md",
+    "url": "https://raw.githubusercontent.com/vercel/next.js/b22e5a299cb58577ce86f21b6a0f7bb31a6168f2/license.md",
+    "local_path": "third_party/nextjs/LICENSE-MIT.txt",
+    "bytes": 1079,
+    "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
+  },
+  {
+    "repository": "jaegertracing/jaeger",
+    "commit": "e4fd10c97f100cfcdee52fa7815bbd546a36c8e5",
+    "upstream_path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/jaegertracing/jaeger/e4fd10c97f100cfcdee52fa7815bbd546a36c8e5/LICENSE",
+    "local_path": "third_party/jaeger/LICENSE-APACHE.txt",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "repository": "jaegertracing/jaeger",
+    "commit": "e4fd10c97f100cfcdee52fa7815bbd546a36c8e5",
+    "upstream_path": "NOTICE",
+    "url": "https://raw.githubusercontent.com/jaegertracing/jaeger/e4fd10c97f100cfcdee52fa7815bbd546a36c8e5/NOTICE",
+    "local_path": "third_party/jaeger/NOTICE.txt",
+    "bytes": 227,
+    "sha256": "3560f0e0e54dfadd4a9255f2f842690b2552bae4f36c7f1895e462c1e133adc6"
+  },
+  {
+    "repository": "astral-sh/uv",
+    "commit": "d95987463e77ab664ca3734e99bb05e8028c8452",
+    "upstream_path": "LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/astral-sh/uv/d95987463e77ab664ca3734e99bb05e8028c8452/LICENSE-APACHE",
+    "local_path": "third_party/uv/LICENSE-APACHE.txt",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+]

@@ -15,6 +15,10 @@ One file per week combines the meeting, discussion outcome and follow-up work. M
 
 ## Six-Member Overview / 六人三周活动总览
 
+The [郑世韬 week6 personal contribution](../members/week-06-zheng-shitao.md)
+records work performed on October 6–7. It is an individual contribution record;
+no Week 6 team meeting is claimed / 第六周个人续作见链接，未将个人工作记为组会。
+
 | Member / 成员 | Week 1 / 第一周 | Week 2 / 第二周 | Week 3-labelled work / 第三周材料 |
 | --- | --- | --- | --- |
 | Xu Yixian | [Three proposals / 三个方向](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md) | Meeting / 参加组会 | Topic confirmation and [proposal merge](https://github.com/hardwork-xu/cs5351-team-project/pull/3) / 定题与文档协调 |
