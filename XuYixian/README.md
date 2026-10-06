@@ -61,8 +61,24 @@ python -m evaluation.run \
   --cases evaluation/cases.json \
   --performance evaluation/performance_case.json \
   --output .contextforge-output/evaluation-01
+python -m evaluation.run \
+  --cases evaluation/real_cases/real_cases.cases.json \
+  --output .contextforge-output/real-evaluation-01
 ```
 
-`tools/validate.py` runs the complete local suite, evaluation, demo, package build and clean-wheel installation, recording real commands and source hashes. The clean-install check needs dependency downloads; the compiler and synthetic evaluation themselves are offline. Use a fresh output name on each run. For the recorded dependency versions, install `requirements-dev.lock` first. The repository includes synthetic tests and comparisons, not collected human relevance labels or proof that an LLM writes better code. Current results, environment details, and limitations belong in `docs/VALIDATION.md`; no historical result is represented as a new run.
+`tools/validate.py` runs the complete local suite, evaluation, demo, package build and clean-wheel installation, recording real commands and source hashes. The clean-install check needs dependency downloads; the compiler and synthetic evaluation themselves are offline. Use a fresh output name on each run. For the recorded dependency versions, install `requirements-dev.lock` first. The repository includes synthetic tests and comparisons, not collected human relevance labels or proof that an LLM writes better code. Current results, environment details, and limitations belong in `docs/VALIDATION.md`; no historical result is represented as a new run. Recorded environments so far: **macOS 26.6.2/arm64** (original 0.2.0 acceptance, 2026-10-04) and **Windows 11/AMD64** (follow-up run, 2026-10-06: 14/14 checks, p95 722.018 ms), plus 12 frozen real-repository cases with results in the same document.
 
-`ci/verify.yml.example` is a proposed GitHub Actions workflow, **not active CI**. Activating it requires an authorized change outside this folder to the repository's `.github/workflows/` directory. 本目录可以独立安装和测试；完整课程还需要同学真实参与、每周记录和最终人工评审。
+`ci/verify.yml.example` remains the design template. The follow-up branch adds an active `.github/workflows/contextforge.yml` at the repository root with per-OS compatibility jobs (pytest, synthetic and frozen real-case evaluation without the performance contract, wheel install demo on ubuntu/windows/macos); it passes `actionlint` and [all six GitHub jobs](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) on the published Week 6 follow-up (2026-10-07). 本目录可以独立安装和测试；完整课程还需要同学真实参与、每周记录和最终人工评审。
+
+## 郑世韬 week6 / Zheng Shitao — Week 6
+
+The personal follow-up adds Windows test repair, compatibility CI, twelve
+pinned real-repository cases, exact source-byte/provenance validation,
+complete excluded-source assertions and upstream license/NOTICE copies.
+After the October 7 repairs, Windows reports **354 passed / 6 skipped** and
+all twelve real cases pass. See the [personal contribution](../docs/members/week-06-zheng-shitao.md)
+and [validation](docs/VALIDATION.md) for dates, provenance and limits.
+
+中文：本周个人续作补齐 Windows 测试修复、跨平台 CI、十二个冻结真实案例、
+来源字节与哈希校验、完整作用域排除断言及上游许可材料。10 月 7 日修复后
+Windows 测试 354 通过、6 跳过，十二案例全通过，核心实现及原成员署名保留。

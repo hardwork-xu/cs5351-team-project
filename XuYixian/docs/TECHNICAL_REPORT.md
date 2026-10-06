@@ -63,3 +63,36 @@ A SHA-256 digest detects changed or accidentally mixed artifacts, but anyone who
 Development evidence must describe actual actions. AI-assisted implementation does not establish six students' contributions, meetings, approvals, or hours. Those records and final reflection require real participants and must not be simulated.
 
 ContextForge delivers a locally testable instruction-selection prototype with explicit uncertainty, traceable decisions, reproducible output, and a reviewable improvement over the inherited implementation. Completing the course project still requires human evaluation, genuine iterative teamwork, and a final report grounded in that evidence.
+
+## 7. Follow-up delivery (October 2026)
+
+A solo engineering follow-up by Zheng Shitao (AI-assisted, GLM 5.3 Flash)
+extended the 0.2.0 delivery on `feature/cloudwallker-contextforge-followup`
+without changing the selection contract or product source:
+
+- **Windows validation.** The full acceptance run (14/14 checks) and suite
+  now have current Windows 11 results (CPython 3.12.12): 346 passed, 6
+  skipped with recorded reasons, p95 722.018 ms on the fixed workload, and
+  byte-identical 35-run determinism. One test-infrastructure defect found on
+  this platform (localized `mklink` output decoded with the wrong codec in a
+  test helper) was fixed in the test only. See
+  [validation](VALIDATION.md) for both environments side by side.
+- **Real-repository cases.** Twelve frozen cases embed verbatim instruction
+  files from three pinned public repositories (next.js, jaeger, uv;
+  permissive licenses), with tasks and changed paths taken from real commits
+  of each repository and every local reference target preserved. On these
+  inputs ContextForge equals the path-only baseline (no source repository
+  declares optional policies) and renders 13.5% fewer bytes than including
+  every discovered instruction file; the reduction is a property of these
+  snapshots, not a token, cost, or quality claim.
+- **Cross-platform CI configuration.** A workflow adapted from the retained
+  template runs per-OS functional compatibility (pytest, evaluation without
+  the performance contract, wheel install and demo) on ubuntu, windows and
+  macos; the p95 contract stays gated to the designated reference
+  environment. It is statically checked and not yet executed on GitHub.
+- **Inherited vs new.** Parser, scope model, selector, verifier, viewer and
+  all 0.2.0 product code are inherited unchanged (section 2). New in this
+  follow-up: one test-infrastructure fix, the CI workflow, the real-case
+  corpus and builder, demonstration reruns (normal, intact overflow,
+  mismatched copy), and documentation updates. No member materials,
+  prototype history, or historical results were rewritten.

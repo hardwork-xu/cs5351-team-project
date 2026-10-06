@@ -50,6 +50,36 @@ These are suggested allocations of the required work, not records that the group
 
 Resolved debt in this delivery includes missing demo inputs, exponential glob traversal, repeated bundle rendering, unsafe evaluation staging/path handling, and unbound report/bundle pairs. Remaining debt includes broad format compatibility, independent real-world relevance labels, concurrent-mutation guarantees, cross-platform verification and human validation.
 
+## Follow-up status (2026-10-06) — appended, historical text above unchanged
+
+Zheng Shitao's solo engineering follow-up (AI-assisted) completed these
+items from the table above:
+
+- **Code, tests, evaluation:** current **Windows 11** acceptance run passed
+  14/14 checks (346 passed, 6 skipped with reasons; p95 722.018 ms;
+  deterministic 35-run outputs). Details and environment:
+  [validation](VALIDATION.md).
+- **Real repository cases:** done as designed evaluation inputs — 12 frozen
+  cases from three pinned public repositories with full provenance
+  ([real_cases](../evaluation/real_cases/SOURCES.md)). This is not yet the
+  "test real repositories" a human reviewer might demand as an observed
+  user study, and no human relevance labels were collected.
+- **Cross-platform:** a CI workflow now exists at the repository root
+  (ubuntu/windows/macos compatibility jobs). It is configured and
+  statically checked but has **not** executed on GitHub — a real,
+  authorized push is still required before any CI run can be cited.
+- **Three demonstrations** (normal pair, intact overflow, mismatched copy)
+  were re-run on 2026-10-06 with recorded exit codes ([demo](DEMO.md)).
+- **Personal task tracking:** maintained in `docs/solo-progress.md`
+  (repository root `docs/`), including per-stage commands, exit codes and
+  limitations. It is one member's work log, not a team burndown.
+
+Still requiring real people (unchanged in nature): teammate code review and
+PR approval, the next real group meetings with attendance, the whole-team
+burndown from genuine estimates, three real sprints, two-person independent
+labeling if relevance metrics are to be non-null, and the final
+10,000-word report with reflections and team biographies.
+
 ## Seven-minute presentation outline
 
 Problem and example (1 minute); conservative task-aware approach and architecture (1.5); live normal/overflow/mismatch demonstrations (2); measured evaluation and two NFRs (1.5); limitations and next work (1). Keep every measured claim linked to an actual result file.

@@ -25,8 +25,9 @@ def _build(root: Path, out: Path, changed="app.py", budget="4096", task="fix"):
 def _make_link_dir(link: Path, target: Path) -> bool:
     """Create a real junction (Windows) or symlink dir (POSIX); False when not permitted."""
     if os.name == "nt":
+        # mklink prints localized console-encoding text; only the exit code is consumed.
         proc = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)],
-                              capture_output=True, text=True, check=False)
+                              capture_output=True, check=False)
         return proc.returncode == 0 and link.exists()
     try:
         os.symlink(str(target), str(link), target_is_directory=True)

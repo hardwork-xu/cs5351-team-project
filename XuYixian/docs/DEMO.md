@@ -59,7 +59,35 @@ This command intentionally returns **exit code 1**. It still produces both outpu
 
 If you run `verify` on this intact overflow pair, verification can return `0` while still showing `compilation_status: overflow`. File integrity and compilation outcome are different checks.
 
-## 5. Inspect a warning in the local viewer — 60 seconds
+## 5. Show a tampered bundle is rejected — 45 seconds
+
+Copy (never edit in place) the bundle from step 2 into a new directory,
+change one same-length substitution, and verify against the untouched
+report:
+
+```bash
+mkdir -p .contextforge-output/demo-mismatch-01
+cp .contextforge-output/demo-auth-01/bundle.md .contextforge-output/demo-mismatch-01/bundle.md
+python - <<'EOF'
+from pathlib import Path
+p = Path(".contextforge-output/demo-mismatch-01/bundle.md")
+data = p.read_bytes()
+i = data.index(b"Source:")
+p.write_bytes(data[:i] + b"SOURCE" + data[i + len(b"Source:"):])
+EOF
+python -m contextforge verify \
+  --report .contextforge-output/demo-auth-01/report.json \
+  --bundle .contextforge-output/demo-mismatch-01/bundle.md
+```
+
+This intentionally returns **exit code 2** with
+`ARTIFACT_MISMATCH: bundle SHA-256 does not match report`. Re-verify the
+original pair afterwards: it still returns 0 — the demonstration modified
+only its own copy. All three demonstrations (normal pair, intact overflow,
+mismatched copy) were re-run on 2026-10-06 with these exit codes recorded in
+[validation](VALIDATION.md).
+
+## 6. Inspect a warning in the local viewer — 60 seconds
 
 ```bash
 python tools/report_viewer/generate_examples.py \
@@ -73,7 +101,7 @@ Open `tools/report_viewer/index.html` in a browser. Select:
 
 Show the missing-reference warning and its source. The page only displays selected local files; it does not invoke a model or compile anything. Use the `01_login_ok` and `03_overflow_1byte` result pairs to compare the three statuses.
 
-## 6. Show evidence and limits — 60 seconds
+## 7. Show evidence and limits — 60 seconds
 
 ```bash
 python -m pytest -q

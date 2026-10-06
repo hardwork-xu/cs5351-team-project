@@ -93,4 +93,120 @@ Historical Windows results in the original team prototype are not represented as
 - Byte budgets are not tokenizer budgets. Required overflow is an intentional outcome, not a failure to keep important rules.
 - Source and output paths must remain stable during a run; concurrent hostile replacement and portable exclusive-directory publication are not guaranteed.
 
-See [course progress](COURSE_PROGRESS.md) for the remaining human work and [provenance](PROVENANCE.md) for attribution.
+## Follow-up delivery — Windows validation and real-repository cases (2026-10-06)
+
+Recorded by Zheng Shitao (GitHub `cloudwallker`) with AI assistance, on the
+`feature/cloudwallker-contextforge-followup` branch starting from PR #7 head
+`3e8fef826c84479495530218d3de77ab90e9375e`. The macOS results above are kept
+unchanged; this section adds independently run evidence, it does not replace
+them.
+
+### Windows acceptance run
+
+Environment: CPython **3.12.12** (python-build-standalone build, UTF-8 mode
+default), **Windows 11 / AMD64**, 20 logical CPUs; same locked dependency
+versions (pytest 9.1.1, markdown-it-py 4.2.0, PyYAML 6.0.3, build 1.6.1).
+
+- `python -m pytest -q`: **346 passed, 6 skipped, 0 warnings** in ~17–20 s.
+  The 352-test total matches the macOS run (351 + 1). Skip reasons: 3× POSIX
+  named-pipe fixtures, 2× POSIX symlink fixtures, 1× symlink privilege — all
+  POSIX-only fixtures on Windows, none silent.
+- `python tools/validate.py --output .contextforge-output/windows-20261006-01`
+  returned 0: **14/14 checks passed** (source import, tests, dependency
+  consistency, synthetic evaluation + NFR, selector benchmark, 10 CLI demo
+  scenarios, quickstart build/verify, wheel/sdist build, clean-venv wheel
+  install, installed-wheel compile + verify).
+- NFR 1 on this machine: p50 684.758 ms, **p95 722.018 ms (contract
+  ≤ 1000 ms — pass)**, min 658.824 / max 755.932 ms. Machine-specific; not a
+  cross-platform guarantee.
+- NFR 2: all 35 invocations produced one unique bundle hash and one unique
+  report hash. Source manifest unchanged during the run.
+
+One real defect was found and fixed: on a zh-CN Windows host with a UTF-8-mode
+interpreter, the `mklink` test helper in `tests/test_remediation_r1.py` decoded
+localized console output as UTF-8 and crashed its reader thread (unhandled
+thread-exception warnings; assertions still passed because only the exit code
+is consumed). Fixed by capturing bytes. Product source spawns no subprocesses;
+other call sites already fix `encoding="utf-8"` or use `sys.executable` on
+both sides.
+
+### Real-repository evaluation
+
+12 frozen cases from three pinned public repositories —
+[vercel/next.js](https://github.com/vercel/next.js) `b22e5a29` (MIT),
+[jaegertracing/jaeger](https://github.com/jaegertracing/jaeger) `e4fd10c9`
+(Apache-2.0), [astral-sh/uv](https://github.com/astral-sh/uv) `d9598746`
+(Apache-2.0) — 4 task cases each, tasks and changed paths taken from real
+commits of the same repository. Sources, screening decisions, snapshot
+fidelity and limits: [`evaluation/real_cases/SOURCES.md`](../evaluation/real_cases/SOURCES.md).
+
+`python -m evaluation.run --cases evaluation/real_cases/real_cases.cases.json
+--output .contextforge-output/real-eval-20261006-01` returned 0: **12/12
+frozen assertions pass**; human-label metrics remain `null`
+(`not_collected`). Totals on the frozen inputs: ContextForge **186,870**
+bytes = baseline_path 186,870 < baseline_all **216,004** bytes (~13.5%
+redundant instruction bytes from out-of-scope sources). With no
+`.contextforge.toml` in the source repositories every parsed rule is
+required, so ContextForge and the path-only baseline coincide here by
+design. Byte counts are not token counts and imply nothing about model cost
+or downstream coding success.
+
+### Cross-platform CI
+
+`.github/workflows/contextforge.yml` (adapted from the retained
+`ci/verify.yml.example` template) adds per-OS compatibility jobs
+(ubuntu/windows/macos, Python 3.12: pytest, synthetic evaluation without the
+performance contract, wheel build, clean-venv wheel install with the
+build/verify demo) plus the template's Python 3.11–3.13 version matrix. The
+p95 contract is deliberately not asserted on shared runners; it is accepted
+only in the designated reference environment above. `actionlint` 1.7.12
+passes. **The workflow has not executed on GitHub yet** — activation awaits
+an authorized push; until then CI status is "configured, run unverified".
+
+### Demonstration reruns (2026-10-06)
+
+Normal build (budget 4096) exit 0; `verify` exit 0 (`compilation_status:
+ok`). Overflow build (budget 1) exit 1 as intended, both artifacts written
+with required content intact (1,234 bytes); `verify` of the intact overflow
+pair returns 0 while reporting `compilation_status: overflow`. Mismatch
+demo: an independent copy of `bundle.md` with one same-length substitution
+is rejected by `verify` with exit 2 (`ARTIFACT_MISMATCH`); the original pair
+still verifies. The report viewer was not modified in this delivery; the
+historical browser checks above still describe the unchanged page and were
+not re-run.
+
+See [course progress](COURSE_PROGRESS.md) for the remaining human work and
+[provenance](PROVENANCE.md) for attribution.
+
+## Week 6 remediation — 郑世韬 week6 (2026-10-07)
+
+On Windows / CPython 3.12.12, the repaired builder passes eight new regression
+checks after a recorded failing run (7 failed, 1 passed). It preserves source
+bytes exactly, rejects pin/file/task provenance drift, and generates exclusions
+for every non-expected instruction source. The complete suite now reports
+**354 passed, 6 skipped, 0 warnings** in 20.10 seconds; the six skips retain
+the Windows platform limitations listed above.
+
+```bash
+python -m pytest -q \
+  --basetemp=.contextforge-output/pytest-tmp-real-cases-suite \
+  -o cache_dir=.contextforge-output/pytest-cache-real-cases --tb=short
+python -m evaluation.run \
+  --cases evaluation/real_cases/real_cases.cases.json \
+  --output .contextforge-output/real-eval-remediation-20261007-01
+```
+
+Both commands returned 0. The stronger real-case assertions pass on all 12
+cases; byte totals remain 186,870 / 186,870 / 216,004 (ContextForge / path
+baseline / all-source baseline), and human labels remain `not_collected`.
+The frozen source strings and all 16 file hashes are unchanged. Upstream
+license texts and Jaeger's NOTICE are now included under
+[`third_party/`](../evaluation/real_cases/third_party/README.md).
+
+The three OS/Python 3.12 CI jobs now execute both synthetic and real cases.
+Together with Ubuntu's Python 3.11–3.13 jobs there are six jobs. Updated
+actionlint and whitespace checks pass. After publication, [GitHub run 37505404589](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) completed successfully:
+all six jobs passed, including both evaluations and the clean-wheel demo on
+Ubuntu, Windows and macOS. It verifies code commit `2722e5c8cb7e7a1db812f616362555cf45cb3b9d`.
+The earlier performance number and 14-check acceptance are historical runs,
+not new measurements made during this remediation. Product `src/` is unchanged.

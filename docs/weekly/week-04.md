@@ -34,3 +34,15 @@ These are agenda suggestions, not meeting outcomes or assigned tasks.
 Research documents and their submission history are available. Product code and executable tests are not yet committed, and [Sprint 1 burndown](../burndown/sprint-1-burndown.csv) has no measurements. Add code, test results and observed remaining work when produced.
 
 已有真实调研与提交记录；代码、测试和燃尽图数据仍待实际产生后补充。
+
+## Addendum — 2026-10-06 / 补充记录（2026-10-06）
+
+> Appended by Zheng Shitao without altering the original text above; the September 22 meeting remains unrecorded because it has not been documented as held / 由郑世涛追加，未改动上文；9 月 22 日组会未见召开记录，不补写。
+
+Solo engineering follow-up completed and recorded in [`XuYixian/docs/VALIDATION.md`](../../XuYixian/docs/VALIDATION.md) and [`docs/solo-progress.md`](../solo-progress.md) / 单人技术续作，证据见验证记录与个人进度文件：
+
+- Windows 11 full acceptance run: 14/14 checks, 346 passed / 6 skipped (reasons recorded), p95 722.018 ms / Windows 完整验收通过。
+- 12 frozen real-repository evaluation cases (next.js, jaeger, uv; pinned commits, licenses and hashes recorded) / 12 个真实仓库冻结评估案例。
+- `.github/workflows/contextforge.yml` cross-platform CI configured and statically checked; **not yet run on GitHub** — awaiting authorized push / CI 已配置并通过静态检查，尚未实际运行。
+- Three demonstrations re-run (normal / intact overflow / mismatched copy) with exit codes / 三类演示复跑并有退出码记录。
+- Still outstanding / 仍未完成：teammate review and PR approval, a documented standing meeting, whole-team burndown data, human relevance labels, final report / 同学评审、组会记录、团队燃尽数据、人工标注与最终报告。
