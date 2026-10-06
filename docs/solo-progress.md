@@ -168,3 +168,19 @@ PR 标题和说明标注“郑世韬 week6”，等待真实组员审核后决�
 - PR #7 与续作 PR 的真实人工 review 和批准。
 - 9 月 22 日及本周组会记录、团队燃尽数据、三个真实冲刺、双人独立标注、
   教授对范围的确认、最终 10,000 词报告与个人反思。
+
+## 发布与 CI 实跑记录（2026-10-07）
+
+- 修复代码提交：`2722e5c8cb7e7a1db812f616362555cf45cb3b9d`，
+  提交说明标注“郑世韬 week6”，已推送个人分支。
+- 已创建 [PR #8](https://github.com/hardwork-xu/cs5351-team-project/pull/8)，
+  标题及说明均标注“郑世韬 week6”，base 为 PR #7 分支；未自行合并。
+- 远端 SHA 与扫描提交一致；GitHub 返回作者和提交者均归属 `cloudwallker`。
+- [GitHub CI 实跑](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) **六个 jobs 全部 success**：三系统 Python 3.12
+  执行全套测试、合成评估、十二个真实案例、wheel 安装及 build/verify；
+  Ubuntu Python 3.11–3.13 执行测试和构建。此前“运行未验证”描述的是发布前状态。
+- 当前三层完整树扫描对原有旧计划和截图仍报告过程/图像复核项；逐项比较证明
+  全部与远端基线完全相同。原报告保留，不改写为 pass；本次二十六个新增或
+  改动文件的候选、index、commit 对象均通过检查，全树 Gitleaks 无秘密告警。
+- 本节及 README 的 CI 结果以单独文档提交追加；五个旧本地提交仍只在本机备份。
+- 仓库简介中英文建议已放入 PR，当前 write 权限无法代替管理员设置 About。

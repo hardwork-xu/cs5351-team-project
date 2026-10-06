@@ -205,6 +205,8 @@ license texts and Jaeger's NOTICE are now included under
 
 The three OS/Python 3.12 CI jobs now execute both synthetic and real cases.
 Together with Ubuntu's Python 3.11–3.13 jobs there are six jobs. Updated
-actionlint and whitespace checks pass. GitHub execution is pending publication;
-the earlier performance number and 14-check acceptance are historical runs,
+actionlint and whitespace checks pass. After publication, [GitHub run 37505404589](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) completed successfully:
+all six jobs passed, including both evaluations and the clean-wheel demo on
+Ubuntu, Windows and macOS. It verifies code commit `2722e5c8cb7e7a1db812f616362555cf45cb3b9d`.
+The earlier performance number and 14-check acceptance are historical runs,
 not new measurements made during this remediation. Product `src/` is unchanged.

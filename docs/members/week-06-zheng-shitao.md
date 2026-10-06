@@ -20,7 +20,8 @@
 - 同步入口、验证、演示、报告和个人进度；整理未推送历史中的本机路径。
 
 验证命令、结果与限制见 [VALIDATION.md](../../XuYixian/docs/VALIDATION.md)
-及 [solo-progress.md](../solo-progress.md)。GitHub CI 结果以实际运行记录为准。
+及 [solo-progress.md](../solo-progress.md)。[GitHub CI](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) 六个 jobs 均已通过，
+包含三系统真实案例、wheel 安装及演示；[PR #8](https://github.com/hardwork-xu/cs5351-team-project/pull/8) 已创建，等待人工审核。
 Windows 完整验收和 macOS 历史验收分别注明运行日期，不把历史证据作为新运行。
 
 ## 贡献边界与待完成事项
