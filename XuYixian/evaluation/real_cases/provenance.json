@@ -1,0 +1,371 @@
+{
+ "schema_version": 1,
+ "budget_bytes": 65536,
+ "repos": [
+  {
+   "repo_url": "https://github.com/vercel/next.js",
+   "pinned_commit": "b22e5a299cb58577ce86f21b6a0f7bb31a6168f2",
+   "license": "MIT",
+   "instruction_and_reference_files": [
+    {
+     "path": "AGENTS.md",
+     "sha256": "07c35e7d11ff35a10a0bdb675e5e0306f9d046c6785b939cf06f72dca75ace61",
+     "bytes": 28643
+    },
+    {
+     "path": ".github/AGENTS.md",
+     "sha256": "2249a2aa51b311a478c9fb3281499f83e8583c98618879833b2ce27ca5ff14ad",
+     "bytes": 2925
+    },
+    {
+     "path": "apps/bundle-analyzer/AGENTS.md",
+     "sha256": "2fb5e1db87154154ca3e261ab05fea48956d5e7bf64bf3a8db9527cc325ca488",
+     "bytes": 1159
+    },
+    {
+     "path": "evals/AGENTS.md",
+     "sha256": "44194eecea50376da5f6b56bd976a1a68af1abd5bfa9eeeebcf42c680a680625",
+     "bytes": 130
+    },
+    {
+     "path": "packages/next/AGENTS.md",
+     "sha256": "7cf4bc58686d02388189b8cf6125db96ba3f9469b6f7e538d73d588638873728",
+     "bytes": 312
+    },
+    {
+     "path": "test/AGENTS.md",
+     "sha256": "c0c559aa17d86e0e87150e974e0f19d81db332c55bc88436f4dbeff76e9d3fe2",
+     "bytes": 386
+    }
+   ],
+   "cases": [
+    {
+     "id": "nx01-fix-turbo-tasks",
+     "task": "fix",
+     "source_commit": {
+      "short": "74dc549ca01d",
+      "full_sha": "74dc549ca01d7c1adada50576b2b204a4ad32df6",
+      "message": "[turbo-tasks-backend] Clean up task state before publishing execution completion (#99729)",
+      "url": "https://github.com/vercel/next.js/commit/74dc549ca01d7c1adada50576b2b204a4ad32df6"
+     },
+     "commit_changed_paths_total": 2,
+     "commit_changed_paths_recorded": [
+      "turbopack/crates/turbo-tasks-backend/src/backend/mod.rs",
+      "turbopack/crates/turbo-tasks-backend/tests/collectibles_outdated_dependency.rs"
+     ],
+     "case_changed_files": [
+      "turbopack/crates/turbo-tasks-backend/src/backend/mod.rs"
+     ]
+    },
+    {
+     "id": "nx02-feature-param-metadata",
+     "task": "feature",
+     "source_commit": {
+      "short": "e4801332c582",
+      "full_sha": "e4801332c582dcffdf234857786d63edaa815d19",
+      "message": "Record parameter matching usage in build metadata (#99594)",
+      "url": "https://github.com/vercel/next.js/commit/e4801332c582dcffdf234857786d63edaa815d19"
+     },
+     "commit_changed_paths_total": 12,
+     "commit_changed_paths_recorded": [
+      "packages/next/src/build/index.ts",
+      "test/production/app-dir/param-matching-build-metadata/app/empty-generated/[slug]/page.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/generated/[slug]/page.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/layout-only/[slug]/layout.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/layout-only/[slug]/page.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/layout.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/overridden/[slug]/layout.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/overridden/[slug]/page.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/page.tsx",
+      "test/production/app-dir/param-matching-build-metadata/app/unconfigured/[slug]/page.tsx",
+      "test/production/app-dir/param-matching-build-metadata/next.config.ts",
+      "test/production/app-dir/param-matching-build-metadata/param-matching-build-metadata.test.ts"
+     ],
+     "case_changed_files": [
+      "packages/next/src/build/index.ts",
+      "test/production/app-dir/param-matching-build-metadata/app/generated/[slug]/page.tsx"
+     ]
+    },
+    {
+     "id": "nx03-docs-turbopack-config",
+     "task": "docs",
+     "source_commit": {
+      "short": "81bdd9cb6e45",
+      "full_sha": "81bdd9cb6e459fef16f30aba66bbc35c1e07384c",
+      "message": "docs: add Turbopack experimental config references (#99723)",
+      "url": "https://github.com/vercel/next.js/commit/81bdd9cb6e459fef16f30aba66bbc35c1e07384c"
+     },
+     "commit_changed_paths_total": 6,
+     "commit_changed_paths_recorded": [
+      "docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackFileSystemCache.mdx",
+      "docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackGc.mdx",
+      "docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackLazyDynamicImports.mdx",
+      "docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackLazyDynamicImportsSSR.mdx",
+      "docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackPluginRuntimeStrategy.mdx",
+      "docs/01-app/03-api-reference/08-turbopack.mdx"
+     ],
+     "case_changed_files": [
+      "docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackFileSystemCache.mdx"
+     ]
+    },
+    {
+     "id": "nx04-test-e2e-static-params",
+     "task": "test",
+     "source_commit": {
+      "short": "1c821e2d80e3",
+      "full_sha": "1c821e2d80e3c1743a826be6a4dc572f6a13a7c8",
+      "message": "[test] Update snapshots (#99713)",
+      "url": "https://github.com/vercel/next.js/commit/1c821e2d80e3c1743a826be6a4dc572f6a13a7c8"
+     },
+     "commit_changed_paths_total": 1,
+     "commit_changed_paths_recorded": [
+      "test/e2e/app-dir/empty-generate-static-params/empty-generate-static-params.test.ts"
+     ],
+     "case_changed_files": [
+      "test/e2e/app-dir/empty-generate-static-params/empty-generate-static-params.test.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "repo_url": "https://github.com/jaegertracing/jaeger",
+   "pinned_commit": "e4fd10c97f100cfcdee52fa7815bbd546a36c8e5",
+   "license": "Apache-2.0",
+   "instruction_and_reference_files": [
+    {
+     "path": "AGENTS.md",
+     "sha256": "ae58c4a80cedab532bdc712f49e6cdb50241d954425c27e5b774a4576911fe23",
+     "bytes": 8897
+    },
+    {
+     "path": "internal/storage/elasticsearch/AGENTS.md",
+     "sha256": "99ef55be60eb4f2829f1f92851d4c285aba705faa3e4d90d52376434c901b839",
+     "bytes": 1559
+    },
+    {
+     "path": "CONTRIBUTING.md",
+     "sha256": "46a51d270ae3c01fdf57c758e3256f542308d4d0f223a150645a7fc4845230c2",
+     "bytes": 16247
+    },
+    {
+     "path": "AI_POLICY.md",
+     "sha256": "7f149e45c2ebacd9e16fb5c0e966ed795e20c3994d1955a36d39c06657d5d214",
+     "bytes": 6113
+    },
+    {
+     "path": "CONTRIBUTING_GUIDELINES.md",
+     "sha256": "0d41776cf42e05789708a2e5c1dc81938dc76de889fb0e0dde1c30bed44af05a",
+     "bytes": 9988
+    },
+    {
+     "path": "cmd/jaeger/internal/integration/README.md",
+     "sha256": "824c6a4f88885b65ac36bf86a58a1af28e15adaf099c134601eb85fe4013a17d",
+     "bytes": 6553
+    },
+    {
+     "path": "docs/adr/004-migrating-coverage-gating-to-github-actions.md",
+     "sha256": "81bdfbbbd3c91835b8239c59282d7991b73579cedd556599b568054c7a578ec6",
+     "bytes": 13443
+    },
+    {
+     "path": "docs/adr/012-unified-elasticsearch-client.md",
+     "sha256": "57ea69b51263a84a5c997dd244e378cd1f453590eab1b08f1975ffbc65afb8b1",
+     "bytes": 7625
+    },
+    {
+     "path": "internal/storage/elasticsearch/snapshottest/snapshottest.go",
+     "sha256": "2a43a36ff1eff4bf4a1193770dabbfbf555e764bf9b0e9f67053d1ac1423b252",
+     "bytes": 21519
+    }
+   ],
+   "cases": [
+    {
+     "id": "jg01-fix-promql-escape",
+     "task": "fix",
+     "source_commit": {
+      "short": "19870d188ea8",
+      "full_sha": "19870d188ea8ff5d040943a89491fba680ecbbd3",
+      "message": "fix(spm): Escape service names in PromQL matchers (#9769)",
+      "url": "https://github.com/jaegertracing/jaeger/commit/19870d188ea8ff5d040943a89491fba680ecbbd3"
+     },
+     "commit_changed_paths_total": 2,
+     "commit_changed_paths_recorded": [
+      "internal/storage/metricstore/prometheus/metricstore/reader.go",
+      "internal/storage/metricstore/prometheus/metricstore/reader_test.go"
+     ],
+     "case_changed_files": [
+      "internal/storage/metricstore/prometheus/metricstore/reader.go"
+     ]
+    },
+    {
+     "id": "jg02-feature-span-search",
+     "task": "feature",
+     "source_commit": {
+      "short": "1081aaefb20c",
+      "full_sha": "1081aaefb20c95bfd2aab19abea6b8da4fbcc3ef",
+      "message": "feat(es): Declare span search and pagination (#9729)",
+      "url": "https://github.com/jaegertracing/jaeger/commit/1081aaefb20c95bfd2aab19abea6b8da4fbcc3ef"
+     },
+     "commit_changed_paths_total": 13,
+     "commit_changed_paths_recorded": [
+      "cmd/jaeger/internal/integration/e2e_elasticsearch_test.go",
+      "cmd/jaeger/internal/integration/e2e_kafka_test.go",
+      "cmd/jaeger/internal/integration/e2e_opensearch_test.go",
+      "cmd/jaeger/internal/integration/es_rotation_helpers.go",
+      "cmd/jaeger/internal/integration/integration_harness.go",
+      "docs/rfc/0016-span-search.md",
+      "internal/storage/integration/capabilities/capabilities.go",
+      "internal/storage/integration/span_ordering.go",
+      "internal/storage/v2/api/tracestore/capabilities.go",
+      "internal/storage/v2/elasticsearch/tracestore/reader.go",
+      "internal/storage/v2/elasticsearch/tracestore/reader_test.go",
+      "internal/storage/v2/elasticsearch/tracestore/spansearch_test.go"
+     ],
+     "case_changed_files": [
+      "cmd/jaeger/internal/integration/es_rotation_helpers.go"
+     ]
+    },
+    {
+     "id": "jg03-refactor-span-options",
+     "task": "refactor",
+     "source_commit": {
+      "short": "6190dc763169",
+      "full_sha": "6190dc763169ac2e912005c3a365547b0eca2b66",
+      "message": "refactor(es): Give the span index its own options type (#9693)",
+      "url": "https://github.com/jaegertracing/jaeger/commit/6190dc763169ac2e912005c3a365547b0eca2b66"
+     },
+     "commit_changed_paths_total": 23,
+     "commit_changed_paths_recorded": [
+      "cmd/es-rollover/app/init/action_test.go",
+      "cmd/es-rollover/app/init/flags.go",
+      "cmd/es-rollover/app/init/flags_test.go",
+      "internal/storage/elasticsearch/config/config.go",
+      "internal/storage/elasticsearch/config/config_legacy.go",
+      "internal/storage/elasticsearch/config/config_rotation.go",
+      "internal/storage/elasticsearch/config/config_test.go",
+      "internal/storage/elasticsearch/esclient/index_client_test.go",
+      "internal/storage/elasticsearch/esclient/index_template.go",
+      "internal/storage/elasticsearch/esclient/index_template_test.go",
+      "internal/storage/elasticsearch/esclient/index_templates/jaeger-span.json",
+      "internal/storage/elasticsearch/mappings/command.go"
+     ],
+     "case_changed_files": [
+      "internal/storage/elasticsearch/config/config.go"
+     ]
+    },
+    {
+     "id": "jg04-docs-rfc-m3",
+     "task": "docs",
+     "source_commit": {
+      "short": "afbe9855fd63",
+      "full_sha": "afbe9855fd63add1790c1bc749edf8aae2807c2e",
+      "message": "docs(rfc): Mark RFC 0016 M3 delivered (#9759)",
+      "url": "https://github.com/jaegertracing/jaeger/commit/afbe9855fd63add1790c1bc749edf8aae2807c2e"
+     },
+     "commit_changed_paths_total": 1,
+     "commit_changed_paths_recorded": [
+      "docs/rfc/0016-span-search.md"
+     ],
+     "case_changed_files": [
+      "docs/rfc/0016-span-search.md"
+     ]
+    }
+   ]
+  },
+  {
+   "repo_url": "https://github.com/astral-sh/uv",
+   "pinned_commit": "d95987463e77ab664ca3734e99bb05e8028c8452",
+   "license": "Apache-2.0",
+   "instruction_and_reference_files": [
+    {
+     "path": "AGENTS.md",
+     "sha256": "895e488bfdb631f6fd33f70ee75a3c45229a676aa9da953fadf109ec940886b2",
+     "bytes": 2432
+    }
+   ],
+   "cases": [
+    {
+     "id": "uv01-fix-wheel-tags",
+     "task": "fix",
+     "source_commit": {
+      "short": "2003533e14fe",
+      "full_sha": "2003533e14fe76022796ea2373f0f7413fecfabd",
+      "message": "Preserve expanded wheel tag rows when checking compatibility (#22235)",
+      "url": "https://github.com/astral-sh/uv/commit/2003533e14fe76022796ea2373f0f7413fecfabd"
+     },
+     "commit_changed_paths_total": 6,
+     "commit_changed_paths_recorded": [
+      "crates/uv-distribution-filename/src/expanded_tags.rs",
+      "crates/uv-distribution-filename/src/wheel.rs",
+      "crates/uv-distribution-filename/src/wheel_tag.rs",
+      "crates/uv-lock/src/lock/mod.rs",
+      "crates/uv-platform-tags/src/lib.rs",
+      "crates/uv-platform-tags/src/tags.rs"
+     ],
+     "case_changed_files": [
+      "crates/uv-distribution-filename/src/wheel_tag.rs"
+     ]
+    },
+    {
+     "id": "uv02-feature-extra-export",
+     "task": "feature",
+     "source_commit": {
+      "short": "43ab29a2774a",
+      "full_sha": "43ab29a2774a0d56d358665b647bac486a416fad",
+      "message": "Track optional-extra activation when exporting locked dependencies (#22234)",
+      "url": "https://github.com/astral-sh/uv/commit/43ab29a2774a0d56d358665b647bac486a416fad"
+     },
+     "commit_changed_paths_total": 2,
+     "commit_changed_paths_recorded": [
+      "crates/uv-lock/src/lock/export/mod.rs",
+      "crates/uv/tests/project/export.rs"
+     ],
+     "case_changed_files": [
+      "crates/uv-lock/src/lock/export/mod.rs"
+     ]
+    },
+    {
+     "id": "uv03-refactor-script-lowering",
+     "task": "refactor",
+     "source_commit": {
+      "short": "bc76172e103a",
+      "full_sha": "bc76172e103ab4a52cc02b5f76f4f39ddd4a8d9a",
+      "message": "Move script requirement lowering into uv-requirements (#22225)",
+      "url": "https://github.com/astral-sh/uv/commit/bc76172e103ab4a52cc02b5f76f4f39ddd4a8d9a"
+     },
+     "commit_changed_paths_total": 8,
+     "commit_changed_paths_recorded": [
+      "Cargo.lock",
+      "crates/uv-requirements/Cargo.toml",
+      "crates/uv-requirements/src/lib.rs",
+      "crates/uv-requirements/src/script.rs",
+      "crates/uv/src/commands/project/lock.rs",
+      "crates/uv/src/commands/project/mod.rs",
+      "crates/uv/src/commands/project/run.rs",
+      "crates/uv/src/commands/project/sync.rs"
+     ],
+     "case_changed_files": [
+      "crates/uv-requirements/src/lib.rs"
+     ]
+    },
+    {
+     "id": "uv04-docs-required-envs",
+     "task": "docs",
+     "source_commit": {
+      "short": "fba2e0352950",
+      "full_sha": "fba2e0352950235f425571c6e82126598ecc46ad",
+      "message": "fix typo in `required-environments` documentation (#22238)",
+      "url": "https://github.com/astral-sh/uv/commit/fba2e0352950235f425571c6e82126598ecc46ad"
+     },
+     "commit_changed_paths_total": 1,
+     "commit_changed_paths_recorded": [
+      "crates/uv-workspace/src/pyproject.rs"
+     ],
+     "case_changed_files": [
+      "crates/uv-workspace/src/pyproject.rs"
+     ]
+    }
+   ]
+  }
+ ]
+}

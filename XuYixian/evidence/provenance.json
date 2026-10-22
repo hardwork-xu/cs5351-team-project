@@ -1,0 +1,252 @@
+{
+  "source_repository": "hardwork-xu/cs5351-team-project",
+  "source_commit": "470a108548e76a38b8802383781712af4f3a3e26",
+  "note": "Initial reused baseline files; later edits described in docs/PROVENANCE.md. No individual authorship inferred.",
+  "files": [
+    {
+      "path": "pyproject.toml",
+      "source": "week4_初版方案/pyproject.toml",
+      "source_blob_sha": "cd7613c1bcf3bbe7064bb45104c4c80f84d35811"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "source": "week4_初版方案/requirements-dev.lock",
+      "source_blob_sha": "9d32f0b5da72ab587d1b51d10e632a4f23102bb7"
+    },
+    {
+      "path": "evaluation/README.md",
+      "source": "week4_初版方案/evaluation/README.md",
+      "source_blob_sha": "13236fdc0be7d76d0ced12e1f10db6b895158c46"
+    },
+    {
+      "path": "evaluation/__init__.py",
+      "source": "week4_初版方案/evaluation/__init__.py",
+      "source_blob_sha": "aa90121b3b9760827fb64d7658f7b773befca4c2"
+    },
+    {
+      "path": "evaluation/baselines.py",
+      "source": "week4_初版方案/evaluation/baselines.py",
+      "source_blob_sha": "7a2ee7425e05373c7e9e4a42b9b118b4431364a6"
+    },
+    {
+      "path": "evaluation/performance_case.json",
+      "source": "week4_初版方案/evaluation/performance_case.json",
+      "source_blob_sha": "c8058cf6f46f0b363b4727e6ab558c4f8996e906"
+    },
+    {
+      "path": "evaluation/labels.schema.json",
+      "source": "week4_初版方案/evaluation/labels.schema.json",
+      "source_blob_sha": "061bcb7e31b3860e88ee364c956eaa0f359d0682"
+    },
+    {
+      "path": "evaluation/cases.json",
+      "source": "week4_初版方案/evaluation/cases.json",
+      "source_blob_sha": "df8ba16b44bb1a5a74f226a25130638252e6075b"
+    },
+    {
+      "path": "examples/login_demo/.contextforge.toml",
+      "source": "week4_初版方案/examples/login_demo/.contextforge.toml",
+      "source_blob_sha": "3374bf54941c6df678ed6e850b5e6d2ec185b682"
+    },
+    {
+      "path": "examples/login_demo/docs/testing.md",
+      "source": "week4_初版方案/examples/login_demo/docs/testing.md",
+      "source_blob_sha": "a8eac773da008b4570b1abcfdc9d043e10296f1a"
+    },
+    {
+      "path": "examples/login_demo/src/auth/login.py",
+      "source": "week4_初版方案/examples/login_demo/src/auth/login.py",
+      "source_blob_sha": "08c5d15f8e4a250e77af49a835d44d00d73beb93"
+    },
+    {
+      "path": "examples/login_demo/.github/instructions/python.instructions.md",
+      "source": "week4_初版方案/examples/login_demo/.github/instructions/python.instructions.md",
+      "source_blob_sha": "487387a58a45b542228ad6aaf23051ddce7a90e0"
+    },
+    {
+      "path": "evaluation/run.py",
+      "source": "week4_初版方案/evaluation/run.py",
+      "source_blob_sha": "0fa24d69b8b28437bc2875ae81f0ef6bba4760b4"
+    },
+    {
+      "path": "src/contextforge/cli.py",
+      "source": "week4_初版方案/src/contextforge/cli.py",
+      "source_blob_sha": "7429eda733695e28c4ea265be52d07f69df2a677"
+    },
+    {
+      "path": "src/contextforge/__init__.py",
+      "source": "week4_初版方案/src/contextforge/__init__.py",
+      "source_blob_sha": "a00aced0bce1d77db0eb0c19bb396dcc9509a896"
+    },
+    {
+      "path": "src/contextforge/__main__.py",
+      "source": "week4_初版方案/src/contextforge/__main__.py",
+      "source_blob_sha": "a5c710329906b5340993cd835e14c9c10f632e05"
+    },
+    {
+      "path": "src/contextforge/cli_inputs.py",
+      "source": "week4_初版方案/src/contextforge/cli_inputs.py",
+      "source_blob_sha": "508cf8a0732b1c44ef4fd14bf00b640089f3a97b"
+    },
+    {
+      "path": "src/contextforge/checks.py",
+      "source": "week4_初版方案/src/contextforge/checks.py",
+      "source_blob_sha": "2e9f6b0f8c7f8142b97a929739a439a6137c71e3"
+    },
+    {
+      "path": "src/contextforge/models.py",
+      "source": "week4_初版方案/src/contextforge/models.py",
+      "source_blob_sha": "162ae482de227606946e25b6cf9b01083ac1bddc"
+    },
+    {
+      "path": "src/contextforge/errors.py",
+      "source": "week4_初版方案/src/contextforge/errors.py",
+      "source_blob_sha": "238d95e357986b2efdb07d49cdaf40cf3658a3b4"
+    },
+    {
+      "path": "src/contextforge/output.py",
+      "source": "week4_初版方案/src/contextforge/output.py",
+      "source_blob_sha": "4b91c39101945e3fb4b1a7194c75ed51be0e8612"
+    },
+    {
+      "path": "src/contextforge/py.typed",
+      "source": "week4_初版方案/src/contextforge/py.typed",
+      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/contextforge/paths.py",
+      "source": "week4_初版方案/src/contextforge/paths.py",
+      "source_blob_sha": "91c9addf875d5d7df3c132bd7c8f9ee158df81a8"
+    },
+    {
+      "path": "src/contextforge/config.py",
+      "source": "week4_初版方案/src/contextforge/config.py",
+      "source_blob_sha": "3626ac4fdcd9b1666d3441c97bdcb138e36345f2"
+    },
+    {
+      "path": "src/contextforge/report.py",
+      "source": "week4_初版方案/src/contextforge/report.py",
+      "source_blob_sha": "ace212767ce51336fcf69fb8a4426202e165750f"
+    },
+    {
+      "path": "src/contextforge/selector.py",
+      "source": "week4_初版方案/src/contextforge/selector.py",
+      "source_blob_sha": "dd41bd6dc1e61844833446768974b35f022d5191"
+    },
+    {
+      "path": "src/contextforge/render.py",
+      "source": "week4_初版方案/src/contextforge/render.py",
+      "source_blob_sha": "23a66a48bd43f39c41e8561d951ac2cdb545147f"
+    },
+    {
+      "path": "src/contextforge/service.py",
+      "source": "week4_初版方案/src/contextforge/service.py",
+      "source_blob_sha": "de6a07a3cee8f87fa6b36a5b492b88e702cb6d6d"
+    },
+    {
+      "path": "src/contextforge/readers.py",
+      "source": "week4_初版方案/src/contextforge/readers.py",
+      "source_blob_sha": "a908dddf28fbd14c53cb1d11228c93373c61edc7"
+    },
+    {
+      "path": "src/contextforge/scope.py",
+      "source": "week4_初版方案/src/contextforge/scope.py",
+      "source_blob_sha": "779e44d09403f54c1c03cebad30a5186d43746fd"
+    },
+    {
+      "path": "tests/test_paths.py",
+      "source": "week4_初版方案/tests/test_paths.py",
+      "source_blob_sha": "6738d620517f17fec351d341d8ceb8f6bce6281a"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "source": "week4_初版方案/tests/test_evaluation.py",
+      "source_blob_sha": "82e1b0504b1ad5bd92dac1f14406c367d04070b1"
+    },
+    {
+      "path": "tests/test_demo_artifacts.py",
+      "source": "week4_初版方案/tests/test_demo_artifacts.py",
+      "source_blob_sha": "ece97f1fc6def680a6c89e94ad83292e1fd793f6"
+    },
+    {
+      "path": "tests/test_config.py",
+      "source": "week4_初版方案/tests/test_config.py",
+      "source_blob_sha": "214d64f26de803946f93ac23eb147d107d8e8ec6"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "source": "week4_初版方案/tests/test_cli.py",
+      "source_blob_sha": "fb27e64714bac76ec75ce448ca56bd6acbf23035"
+    },
+    {
+      "path": "tests/test_checks.py",
+      "source": "week4_初版方案/tests/test_checks.py",
+      "source_blob_sha": "b7d455c4ed19d451cdb32c1e531896941aa307bf"
+    },
+    {
+      "path": "tests/test_report.py",
+      "source": "week4_初版方案/tests/test_report.py",
+      "source_blob_sha": "e950a7d318cfd6001418a7f977202feff2bc01ed"
+    },
+    {
+      "path": "tests/test_remediation_r2.py",
+      "source": "week4_初版方案/tests/test_remediation_r2.py",
+      "source_blob_sha": "64bdd9027a94d7f85f47f4177c7456f371b5e690"
+    },
+    {
+      "path": "tests/test_remediation_r3_r4.py",
+      "source": "week4_初版方案/tests/test_remediation_r3_r4.py",
+      "source_blob_sha": "b1d3fb3bb83c8af2deef3f346283cab21918a659"
+    },
+    {
+      "path": "tests/test_readers.py",
+      "source": "week4_初版方案/tests/test_readers.py",
+      "source_blob_sha": "94c244ab0ec35c913c1a2a0f09fa1f3ba3e084ff"
+    },
+    {
+      "path": "tests/test_remediation_r1.py",
+      "source": "week4_初版方案/tests/test_remediation_r1.py",
+      "source_blob_sha": "09ea3c5e9b1541c0a28265343c10e8d1ecef8acb"
+    },
+    {
+      "path": "tests/test_remediation_r7_matrix.py",
+      "source": "week4_初版方案/tests/test_remediation_r7_matrix.py",
+      "source_blob_sha": "95175ba1865e6b2a5440de07be113e9d3b842b5b"
+    },
+    {
+      "path": "tests/test_scope.py",
+      "source": "week4_初版方案/tests/test_scope.py",
+      "source_blob_sha": "6e1c8d37648ea5ae8dd63b34becd568fd23cde1a"
+    },
+    {
+      "path": "tests/test_selector.py",
+      "source": "week4_初版方案/tests/test_selector.py",
+      "source_blob_sha": "61cdfb7fb04d6a1504fb81976fd9eb0cc4785af1"
+    },
+    {
+      "path": "tests/test_reproducibility.py",
+      "source": "week4_初版方案/tests/test_reproducibility.py",
+      "source_blob_sha": "40e486c7ffcabd663dac3a9ba7a187afce7eed43"
+    },
+    {
+      "path": "tools/report_viewer/README.md",
+      "source": "week4_初版方案/tools/report_viewer/README.md",
+      "source_blob_sha": "d38771d8871b4ad4c15db133b0a38b7387a8d570"
+    },
+    {
+      "path": "tests/test_security.py",
+      "source": "week4_初版方案/tests/test_security.py",
+      "source_blob_sha": "0518c026f63579ca8145621b631b40485eebff2f"
+    },
+    {
+      "path": "tools/report_viewer/generate_examples.py",
+      "source": "week4_初版方案/tools/report_viewer/generate_examples.py",
+      "source_blob_sha": "12ecfd189b1038a0e84adb745b70cde06d60c926"
+    },
+    {
+      "path": "tools/report_viewer/index.html",
+      "source": "week4_初版方案/tools/report_viewer/index.html",
+      "source_blob_sha": "1bc26b96db9397953a2dd2628c6c1603d8180fb8"
+    }
+  ]
+}

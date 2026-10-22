@@ -1,0 +1,81 @@
+{
+  "artifact": null,
+  "artifact_lifecycle": "Temporary CLI output was compared by SHA-256 and removed; hashes remain as evidence.",
+  "corpus": {
+    "instruction_files": 100,
+    "parsed_rule_count": 496,
+    "total_instruction_bytes": 1048576
+  },
+  "determinism": {
+    "bundle_sha256_unique": [
+      "32d93c34a9575f575065a733f376945463dfa0a9e0fddc5f7ae6cb5308330e8d"
+    ],
+    "identical": true,
+    "report_sha256_unique": [
+      "f9b07b87a5496ad3fcffbd08268db96b4bc8d92e32f3db88f7a0ea5b070296d5"
+    ],
+    "runs_compared": 35
+  },
+  "durations_seconds": [
+    0.275789,
+    0.29472,
+    0.308358,
+    0.293551,
+    0.341583,
+    0.284768,
+    0.285036,
+    0.276829,
+    0.289611,
+    0.280856,
+    0.278597,
+    0.27263,
+    0.330231,
+    0.286344,
+    0.278735,
+    0.279563,
+    0.276737,
+    0.285459,
+    0.299959,
+    0.277373,
+    0.274332,
+    0.27257,
+    0.277657,
+    0.277681,
+    0.267184,
+    0.268091,
+    0.276619,
+    0.290397,
+    0.336518,
+    0.274511
+  ],
+  "environment": {
+    "implementation": "CPython",
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.14",
+    "versions": {
+      "contextforge": "0.2.0",
+      "markdown_it": "4.2.0",
+      "python": "3.12.14",
+      "yaml": "6.0.3"
+    }
+  },
+  "measured_runs": 30,
+  "measured_scope": "process start, discovery, compile, paired atomic write, process exit",
+  "method": "subprocess CLI (python -m contextforge build), shell=False",
+  "performance_contract": {
+    "instruction_files": 100,
+    "p95_ms": 1000,
+    "total_instruction_bytes": 1048576
+  },
+  "performance_contract_passed": true,
+  "timing_ms": {
+    "max": 341.583,
+    "mean": 287.076,
+    "min": 267.184,
+    "p50": 279.149,
+    "p95": 336.518,
+    "stdev": 19.009
+  },
+  "warmup_runs": 5
+}

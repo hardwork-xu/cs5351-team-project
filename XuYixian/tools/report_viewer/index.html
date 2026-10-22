@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextForge 结果查看器（离线）</title>
+<!--
+  独立开发辅助工具：只用浏览器读入用户选择的 report.json / bundle.md 并显示。
+  不联网、不调用 Python、不执行任何导入内容。所有导入文本一律用 textContent 呈现。
+-->
+<style>
+  :root { color-scheme: light; }
+  body { font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0;
+         background: #f7f7f8; color: #1c1c1e; line-height: 1.5; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  .hint { color: #555; font-size: 13px; margin: 0 0 14px; }
+  .card { background: #fff; border: 1px solid #dcdce1; border-radius: 8px; padding: 14px 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  label { font-size: 13px; font-weight: 600; }
+  button, select, input[type=search] { font: inherit; padding: 6px 10px; border-radius: 6px;
+        border: 1px solid #b9b9c2; background: #fff; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible,
+  input[type=file]:focus-visible { outline: 3px solid #1b6fd4; outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1000px; table-layout: fixed; font-size: 13px; background: #fff; }
+  th:nth-child(1) { width: 145px; } th:nth-child(2) { width: 60px; }
+  th:nth-child(3) { width: 150px; } th:nth-child(4) { width: 42px; }
+  th:nth-child(5) { width: 100px; } th:nth-child(6) { width: 155px; }
+  th:nth-child(7) { width: 60px; } th:nth-child(8) { width: 125px; }
+  th, td { border-bottom: 1px solid #e3e3e8; padding: 6px 8px; text-align: left;
+           vertical-align: top; white-space: pre-wrap; word-break: break-word; }
+  .scroller { overflow-x: auto; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px;
+           font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+  .ok { color: #14652c; background: #e7f6ea; }
+  .needs_review { color: #8a5200; background: #fff4e0; }
+  .overflow { color: #94201a; background: #fdeceb; }
+  .fatal { color: #3b0f0c; background: #f3d9d6; }
+  #errors { border-left: 4px solid #b3261e; background: #fdf2f1; padding: 10px 12px;
+            margin: 14px 0; font-size: 13px; }
+  #errors ul { margin: 6px 0 0; padding-left: 20px; }
+  #warnings { border-left: 4px solid #8a5200; background: #fff8ec; padding: 10px 12px;
+              margin: 14px 0; font-size: 13px; }
+  pre { background: #101418; color: #e8eaf0; padding: 12px; border-radius: 8px;
+        overflow: auto; font-family: Consolas, "Courier New", monospace;
+        white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+  dl { display: grid; grid-template-columns: 180px 1fr; gap: 4px 12px; font-size: 13px; margin: 0; }
+  dt { color: #555; } dd { margin: 0; word-break: break-all; }
+  .muted { color: #666; }
+  .empty { color: #666; font-style: italic; }
+  @media (max-width: 600px) { main { padding: 14px 12px 40px; } dl { grid-template-columns: 140px 1fr; }
+    input[type=file] { max-width: 100%; } input[type=search] { max-width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>ContextForge Report Viewer / 结果查看器</h1>
+  <p class="hint">离线单页开发辅助工具：选择一次 CLI 构建产出的 <code>report.json</code> 与
+  <code>bundle.md</code>，在本地浏览器中查看。页面不联网、不执行 Python、不运行导入内容，
+  v0.2 报告支持 SHA-256 配对校验，但不验证作者身份或指令正确性。</p>
+  <p class="hint">Select a CLI-generated report and bundle. All processing stays in this browser;
+  imported content is displayed as text, never executed. SHA-256 checks consistency, not authorship.</p>
+
+  <section class="card" aria-labelledby="import-h">
+    <h2 id="import-h" style="margin-top:0">1. Import files / 文件导入</h2>
+    <div class="row">
+      <label for="report-input">report.json</label>
+      <input id="report-input" type="file" accept=".json,application/json">
+      <span id="report-name" class="muted">未选择</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label for="bundle-input">bundle.md</label>
+      <input id="bundle-input" type="file" accept=".md,.markdown,text/markdown">
+      <span id="bundle-name" class="muted">未选择</span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="load-btn" type="button">加载并显示</button>
+      <button id="clear-btn" type="button">清空结果</button>
+      <span id="loaded-note" class="muted" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div id="errors" role="alert" hidden></div>
+  <div id="warnings" role="status" hidden></div>
+
+  <div id="results" hidden>
+    <section>
+      <h2>2. 状态与预算</h2>
+      <div class="card">
+        <dl id="summary-list"></dl>
+        <div id="budget-note" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Rules / 规则表格</h2>
+      <div class="row" style="margin-bottom:8px">
+        <label for="state-filter">按状态筛选</label>
+        <select id="state-filter">
+          <option value="">全部</option>
+          <option value="included_required">included_required</option>
+          <option value="included_optional">included_optional</option>
+          <option value="excluded_optional">excluded_optional</option>
+          <option value="out_of_scope">out_of_scope</option>
+          <option value="needs_review">needs_review</option>
+        </select>
+        <label for="rule-search">搜索来源/标题</label>
+        <input id="rule-search" type="search" placeholder="例如 src/auth 或 中文标题">
+        <span id="rule-count" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="scroller card" style="padding:0">
+        <table>
+          <caption class="hint" style="padding:8px 8px 0; caption-side: top">
+            来源路径与起止行、标题路径、状态、是否 included、选择/排除原因
+          </caption>
+          <thead><tr>
+            <th>状态</th><th>included</th><th>来源</th><th>行</th><th>标题</th>
+            <th>原因</th><th>正文字节</th><th>规则 ID</th>
+          </tr></thead>
+          <tbody id="rules-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Diagnostics / 诊断列表</h2>
+      <div id="diagnostics"></div>
+    </section>
+
+    <section>
+      <h2>5. Bundle text / 原文</h2>
+      <details id="bundle-details" open>
+        <summary>展开/收起 <code>bundle.md</code> 原文（纯文本，不渲染 Markdown/HTML）</summary>
+        <pre id="bundle-text" tabindex="0"></pre>
+      </details>
+    </section>
+  </div>
+
+  <p class="hint" id="capability-note">
+    能力边界：本页面不重新实现选择算法、不执行命令、不访问网络、不读取未选择的文件；
+    产品入口始终是本地 CLI（<code>python -m contextforge build</code>）。
+  </p>
+</main>
+
+<script>
+"use strict";
+(function () {
+  var MAX_BYTES = 32 * 1024 * 1024;  // 查看器自身的导入上限，不是产品输入上限
+  var STATES = ["included_required", "included_optional", "excluded_optional",
+                "out_of_scope", "needs_review"];
+  var STATUS_LABEL = { ok: "ok（正常）", needs_review: "needs_review（需人工复核）",
+                       overflow: "overflow（超出预算）", fatal: "fatal（构建失败）" };
+
+  var els = {
+    reportInput: document.getElementById("report-input"),
+    bundleInput: document.getElementById("bundle-input"),
+    reportName: document.getElementById("report-name"),
+    bundleName: document.getElementById("bundle-name"),
+    loadBtn: document.getElementById("load-btn"),
+    clearBtn: document.getElementById("clear-btn"),
+    note: document.getElementById("loaded-note"),
+    errors: document.getElementById("errors"),
+    warnings: document.getElementById("warnings"),
+    results: document.getElementById("results"),
+    summaryList: document.getElementById("summary-list"),
+    budgetNote: document.getElementById("budget-note"),
+    stateFilter: document.getElementById("state-filter"),
+    ruleSearch: document.getElementById("rule-search"),
+    ruleCount: document.getElementById("rule-count"),
+    rulesBody: document.getElementById("rules-body"),
+    diagnostics: document.getElementById("diagnostics"),
+    bundleText: document.getElementById("bundle-text"),
+    bundleDetails: document.getElementById("bundle-details")
+  };
+
+  var state = { report: null, bundleBytes: null, bundleText: null, reportBytes: null };
+  var loadGeneration = 0;
+
+  function clearMessage(box) {
+    while (box.firstChild) { box.removeChild(box.firstChild); }
+    box.hidden = true;
+  }
+
+  function showMessages(box, title, items) {
+    clearMessage(box);
+    box.appendChild(document.createTextNode(title));
+    var ul = document.createElement("ul");
+    items.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;            // 导入内容只作为文本，绝不进入 innerHTML
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    box.hidden = false;
+  }
+
+  function invalidate() {
+    loadGeneration += 1; // discard an asynchronous load if selection/clear changes
+    state.report = null;
+    state.bundleBytes = null;
+    state.bundleText = null;
+    els.results.hidden = true;
+    els.rulesBody.textContent = "";
+    clearMessage(els.errors);
+    clearMessage(els.warnings);
+  }
+
+  function isInt(v) { return typeof v === "number" && isFinite(v) && Math.floor(v) === v; }
+
+  function validateReport(report, bundleByteLength) {
+    var errors = [];
+    var warnings = [];
+    if (report === null || typeof report !== "object" || Array.isArray(report)) {
+      return { errors: ["report.json 顶层必须是 JSON 对象"], warnings: warnings };
+    }
+    if (report.schema_version !== 1) {
+      errors.push("schema_version 应为 1，实际为 " + JSON.stringify(report.schema_version));
+    }
+    if (STATUSES.indexOf(report.status) === -1) {
+      errors.push("status 必须是 ok/needs_review/overflow 之一，实际为 " + JSON.stringify(report.status));
+    }
+    ["tool", "task", "inputs", "budget", "summary", "rules", "diagnostics"].forEach(function (k) {
+      if (!(k in report)) { errors.push("缺少必需字段：" + k); }
+    });
+    if (errors.length) { return { errors: errors, warnings: warnings }; }
+
+    ["tool", "task", "inputs", "budget", "summary"].forEach(function (k) {
+      if (!report[k] || typeof report[k] !== "object" || Array.isArray(report[k])) {
+        errors.push(k + " must be an object / 必须是对象");
+      }
+    });
+    if (errors.length) { return { errors: errors, warnings: warnings }; }
+
+    if (!isInt(report.budget.limit) || report.budget.limit < 0) {
+      errors.push("budget.limit 必须是非负整数，实际为 " + JSON.stringify(report.budget.limit));
+    }
+    ["bundle_bytes", "required_bundle_bytes", "overflow_bytes"].forEach(function (k) {
+      if (!isInt(report.budget[k]) || report.budget[k] < 0) {
+        errors.push("budget." + k + " 必须是非负整数，实际为 " + JSON.stringify(report.budget[k]));
+      }
+    });
+    if (typeof report.budget.within_budget !== "boolean") {
+      errors.push("budget.within_budget 必须是布尔值");
+    }
+    if ((report.budget.overflow_bytes > 0) !== (report.budget.within_budget === false)) {
+      warnings.push("budget.overflow_bytes 与 budget.within_budget 的关系需要复核");
+    }
+    if (!Array.isArray(report.rules)) { errors.push("rules 必须是数组"); }
+    if (!Array.isArray(report.diagnostics)) { errors.push("diagnostics 必须是数组"); }
+    if (!report.task || !Array.isArray(report.task.changed_files)) {
+      errors.push("task.changed_files 必须是数组");
+    }
+    if (errors.length) { return { errors: errors, warnings: warnings }; }
+
+    var seen = Object.create(null);
+    if (report.rules.some(function (r) { return !r || typeof r !== "object" || Array.isArray(r); }) ||
+        report.diagnostics.some(function (d) { return !d || typeof d !== "object" || Array.isArray(d); })) {
+      return { errors: ["Rules and diagnostics must contain objects / 规则和诊断项必须是对象"], warnings: warnings };
+    }
+    report.rules.forEach(function (r, i) {
+      var problems = [];
+      if (typeof r.id !== "string" || !r.id) { problems.push("id 必须是非空字符串"); }
+      if (seen[r.id]) { problems.push("规则 ID 重复：" + r.id); }
+      seen[r.id] = true;
+      if (!r.source || typeof r.source.path !== "string") { problems.push("source.path 缺失"); }
+      if (!r.source || !isInt(r.source.start_line) || !isInt(r.source.end_line)) {
+        problems.push("source 行号必须是整数");
+      }
+      if (STATES.indexOf(r.state) === -1) {
+        problems.push("未知状态：" + JSON.stringify(r.state));
+      }
+      if (typeof r.included !== "boolean") { problems.push("included 必须是布尔值"); }
+      if (!Array.isArray(r.reason_codes)) { problems.push("reason_codes 必须是数组"); }
+      if (!Array.isArray(r.heading_path)) { problems.push("heading_path 必须是数组"); }
+      if (isInt(r.body_bytes) && r.body_bytes < 0) { problems.push("body_bytes 必须非负"); }
+      if ((r.state === "included_required" || r.state === "included_optional") && r.included !== true) {
+        problems.push("状态 " + r.state + " 时 included 应为 true");
+      }
+      if ((r.state === "excluded_optional" || r.state === "out_of_scope") && r.included !== false) {
+        problems.push("状态 " + r.state + " 时 included 应为 false");
+      }
+      problems.forEach(function (p) { errors.push("rules[" + i + "] " + p); });
+    });
+
+    var counts = {};
+    STATES.forEach(function (s) { counts[s] = 0; });
+    report.rules.forEach(function (r) { if (counts[r.state] !== undefined) { counts[r.state] += 1; } });
+    STATES.forEach(function (s) {
+      var declared = report.summary.states ? report.summary.states[s] : undefined;
+      if (declared !== undefined && declared !== counts[s]) {
+        errors.push("summary.states." + s + " = " + declared + "，实际计数为 " + counts[s]);
+      }
+    });
+    if (isInt(report.summary.rules_total) && report.summary.rules_total !== report.rules.length) {
+      errors.push("summary.rules_total = " + report.summary.rules_total +
+                  "，实际规则数为 " + report.rules.length);
+    }
+    report.diagnostics.forEach(function (d, i) {
+      if (typeof d.code !== "string") { errors.push("diagnostics[" + i + "].code 缺失"); }
+      if (["info", "warning"].indexOf(d.severity) === -1) {
+        errors.push("diagnostics[" + i + "].severity 应为 info 或 warning");
+      }
+      if (!Array.isArray(d.source_refs)) { errors.push("diagnostics[" + i + "].source_refs 必须是数组"); }
+    });
+    var warnCount = report.diagnostics.filter(function (d) { return d.severity === "warning"; }).length;
+    var infoCount = report.diagnostics.filter(function (d) { return d.severity === "info"; }).length;
+    if (isInt(report.summary.warning_count) && report.summary.warning_count !== warnCount) {
+      errors.push("summary.warning_count = " + report.summary.warning_count + "，实际为 " + warnCount);
+    }
+    if (isInt(report.summary.info_count) && report.summary.info_count !== infoCount) {
+      errors.push("summary.info_count = " + report.summary.info_count + "，实际为 " + infoCount);
+    }
+    if (report.status === "ok" && warnCount > 0) {
+      errors.push("存在 warning 但 status 为 ok");
+    }
+    if (report.budget.bundle_bytes !== bundleByteLength) {
+      warnings.push("bundle 字节不一致：report.budget.bundle_bytes = " + report.budget.bundle_bytes +
+                    "，选中 bundle.md 的实际原始字节数 = " + bundleByteLength +
+                    "。可能不是同一次构建的产物 / mismatched artifact pair.");
+    }
+    return { errors: errors, warnings: warnings };
+  }
+
+  var STATUSES = ["ok", "needs_review", "overflow"];
+
+  function text(node, value) {
+    node.textContent = (value === undefined || value === null || value === "") ? "未提供" : String(value);
+  }
+
+  function renderSummary(report, bundleByteLength, reportByteLength) {
+    var list = els.summaryList;
+    while (list.firstChild) { list.removeChild(list.firstChild); }
+    function pair(label, value) {
+      var dt = document.createElement("dt"); dt.textContent = label;
+      var dd = document.createElement("dd");
+      if (value instanceof HTMLElement) { dd.appendChild(value); } else { text(dd, value); }
+      list.appendChild(dt); list.appendChild(dd);
+    }
+    var badge = document.createElement("span");
+    badge.className = "badge " + report.status;
+    badge.textContent = STATUS_LABEL[report.status] || report.status;
+    pair("状态", badge);
+    pair("任务类型", report.task.task_type);
+    pair("变更文件", report.task.changed_files.length === 0
+         ? "（空）" : report.task.changed_files.join("、"));
+    pair("预算上限", report.budget.limit + " " + (report.budget.unit || report.task.budget_unit || "bytes"));
+    pair("bundle 字节（report 记录）", report.budget.bundle_bytes);
+    pair("bundle 字节（选中文件原始长度）", bundleByteLength);
+    pair("report.json 字节", reportByteLength);
+    pair("必选部分字节", report.budget.required_bundle_bytes);
+    pair("超限字节", report.budget.overflow_bytes);
+    pair("规则总数", report.summary.rules_total);
+    pair("warning / info", report.summary.warning_count + " / " + report.summary.info_count);
+    pair("工具版本", (report.tool && (report.tool.name + " " + report.tool.version)) || null);
+    pair("配置", report.inputs.config.present
+         ? (report.inputs.config.rel_path + "（存在）") : "未提供 .contextforge.toml（保守模式）");
+    pair("人工标签", report.metrics ? report.metrics : "Not collected / 尚未收集人工标注");
+
+    while (els.budgetNote.firstChild) { els.budgetNote.removeChild(els.budgetNote.firstChild); }
+    if (report.budget.limit === 0) {
+      var p0 = document.createElement("p");
+      p0.className = "needs_review badge";
+      p0.textContent = "预算为 0：无法用比例表示，直接看上面的字节数。";
+      els.budgetNote.appendChild(p0);
+    } else {
+      var pct = Math.min(100, Math.round(report.budget.bundle_bytes / report.budget.limit * 100));
+      var bar = document.createElement("div");
+      bar.setAttribute("role", "img");
+      bar.setAttribute("aria-label", "预算使用 " + pct + "%");
+      bar.style.cssText = "background:#e6e6ea;border-radius:6px;height:14px;overflow:hidden";
+      var fill = document.createElement("div");
+      fill.style.cssText = "height:14px;width:" + pct + "%;background:" +
+        (report.budget.overflow_bytes > 0 ? "#b3261e" : "#1b6fd4");
+      bar.appendChild(fill);
+      els.budgetNote.appendChild(bar);
+      var label = document.createElement("p");
+      label.className = "muted";
+      label.textContent = "使用 " + report.budget.bundle_bytes + " / " + report.budget.limit +
+        " 字节（" + pct + "%）" + (report.budget.overflow_bytes > 0
+          ? "，超出 " + report.budget.overflow_bytes + " 字节" : "");
+      els.budgetNote.appendChild(label);
+    }
+  }
+
+  function renderRules(report) {
+    els.rulesBody.textContent = "";
+    var filter = els.stateFilter.value;
+    var query = els.ruleSearch.value.trim().toLowerCase();
+    var shown = 0;
+    report.rules.forEach(function (r) {
+      var heading = (r.heading_path || []).join(" > ");
+      var source = r.source.path;
+      if (filter && r.state !== filter) { return; }
+      if (query && (source + " " + heading + " " + r.id).toLowerCase().indexOf(query) === -1) { return; }
+      shown += 1;
+      var tr = document.createElement("tr");
+      function cell(cls, value) {
+        var td = document.createElement("td");
+        if (cls) { td.className = cls; }
+        text(td, value);
+        tr.appendChild(td);
+        return td;
+      }
+      var stateCell = document.createElement("td");
+      tr.appendChild(stateCell);
+      var badge = document.createElement("span");
+      badge.className = "badge " + (r.state === "needs_review" ? "needs_review" :
+        (r.included ? "ok" : "muted"));
+      badge.textContent = r.state;
+      stateCell.appendChild(badge);
+      cell(null, r.included ? "是" : "否");
+      cell(null, source);
+      cell(null, r.source.start_line + "-" + r.source.end_line);
+      cell(null, heading);
+      cell(null, (r.reason_codes || []).length ? r.reason_codes.join(", ") : "无");
+      cell(null, r.body_bytes);
+      cell("muted", r.id);
+      els.rulesBody.appendChild(tr);
+    });
+    if (shown === 0) {
+      var tr = document.createElement("tr");
+      var td = document.createElement("td");
+      td.colSpan = 8;
+      td.className = "empty";
+      td.textContent = "没有匹配当前筛选条件的规则";
+      tr.appendChild(td);
+      els.rulesBody.appendChild(tr);
+    }
+    text(els.ruleCount, "显示 " + shown + " 条 / 共 " + report.rules.length + " 条");
+  }
+
+  function renderDiagnostics(report) {
+    els.diagnostics.textContent = "";
+    if (!report.diagnostics.length) {
+      var none = document.createElement("p");
+      none.className = "empty";
+      none.textContent = "本次构建没有诊断记录";
+      els.diagnostics.appendChild(none);
+      return;
+    }
+    report.diagnostics.forEach(function (d, i) {
+      var card = document.createElement("div");
+      card.className = "card";
+      card.style.marginBottom = "10px";
+      var head = document.createElement("div");
+      head.className = "row";
+      var sev = document.createElement("span");
+      sev.className = "badge " + (d.severity === "warning" ? "needs_review" : "ok");
+      sev.textContent = d.severity;
+      head.appendChild(sev);
+      var code = document.createElement("strong");
+      code.textContent = d.code;
+      head.appendChild(code);
+      card.appendChild(head);
+      var msg = document.createElement("p");
+      text(msg, d.message);
+      card.appendChild(msg);
+      var refs = document.createElement("p");
+      refs.className = "muted";
+      refs.textContent = "来源：" + (d.source_refs || []).map(function (s) {
+        return s.path + ":" + s.start_line + "-" + s.end_line;
+      }).join("，") || "来源：无";
+      card.appendChild(refs);
+      var rules = document.createElement("p");
+      rules.className = "muted";
+      rules.textContent = "相关规则：" + ((d.rule_ids || []).join("，") || "无");
+      card.appendChild(rules);
+      if (d.details && Object.keys(d.details).length) {
+        var pre = document.createElement("pre");
+        pre.textContent = JSON.stringify(d.details, null, 2);
+        card.appendChild(pre);
+      }
+      els.diagnostics.appendChild(card);
+      var idx = document.createElement("span");
+      idx.className = "muted";
+      idx.textContent = "#" + (i + 1);
+      head.insertBefore(idx, head.firstChild);
+    });
+  }
+
+  function render(report, bundleText, bundleByteLength, reportByteLength) {
+    renderSummary(report, bundleByteLength, reportByteLength);
+    renderRules(report);
+    renderDiagnostics(report);
+    els.bundleText.textContent = bundleText;   // 原文按纯文本显示，不解析 Markdown/HTML
+    els.results.hidden = false;
+  }
+
+  function readFile(input) {
+    var file = input.files && input.files[0];
+    if (!file) { return Promise.reject({ name: input.id, message: "尚未选择文件" }); }
+    if (file.size > MAX_BYTES) {
+      return Promise.reject({ name: input.id,
+        message: file.name + " 超过查看器 32 MiB 上限，请改用 CLI 结果的小样本" });
+    }
+    return file.arrayBuffer().then(function (buf) { return { bytes: new Uint8Array(buf), file: file }; });
+  }
+
+  function load() {
+    invalidate();
+    var generation = loadGeneration;
+    var pending = [];
+    var problems = [];
+    var got = {};
+    function collect(input, key) {
+      return readFile(input).then(function (r) { got[key] = r; },
+                                   function (e) { problems.push(e.message); });
+    }
+    pending.push(collect(els.reportInput, "report"));
+    pending.push(collect(els.bundleInput, "bundle"));
+    Promise.all(pending).then(async function () {
+      if (generation !== loadGeneration) { return; }
+      if (problems.length) {
+        showMessages(els.errors, "无法加载：需要同时选择两个文件，且都在 32 MiB 以内。", problems);
+        return;
+      }
+      var reportText;
+      try {
+        // UTF-8 严格解码：坏字节应抛错，而不是被替换成 U+FFFD 后静默继续。
+        reportText = new TextDecoder("utf-8", { fatal: true }).decode(got.report.bytes);
+      } catch (e) {
+        showMessages(els.errors, "report.json 不是合法 UTF-8。", [String(e.message || e)]);
+        return;
+      }
+      var report;
+      try {
+        report = JSON.parse(reportText);
+      } catch (e) {
+        showMessages(els.errors, "report.json 解析失败。", [String(e.message || e)]);
+        return;
+      }
+      var bundleText;
+      try {
+        bundleText = new TextDecoder("utf-8", { fatal: true }).decode(got.bundle.bytes);
+      } catch (e) {
+        bundleText = null;  // bundle 允许非 UTF-8：仍按字节数显示，原文用替换视图
+      }
+      var bundleByteLength = got.bundle.bytes.length;  // 原始字节长度，不用 string.length
+      var check = validateReport(report, bundleByteLength);
+      if (report && report.integrity !== undefined && check.errors.length === 0) {
+        if (!report.integrity || report.integrity.algorithm !== "sha256" ||
+            !/^[0-9a-f]{64}$/.test(report.integrity.bundle_sha256)) {
+          check.errors.push("Invalid SHA-256 metadata / 哈希元数据无效");
+        } else if (!window.crypto || !window.crypto.subtle) {
+          check.errors.push("SHA-256 unavailable; use localhost or the CLI verify command / 请使用本地服务器或 CLI verify");
+        } else {
+          var digest = await window.crypto.subtle.digest("SHA-256", got.bundle.bytes);
+          var actualHash = Array.from(new Uint8Array(digest)).map(function (n) {
+            return n.toString(16).padStart(2, "0");
+          }).join("");
+          if (generation !== loadGeneration) { return; }
+          if (actualHash !== report.integrity.bundle_sha256) {
+            check.errors.push("SHA-256 mismatch: these files do not belong together / 文件内容与报告不匹配");
+          }
+        }
+      } else if (report && report.integrity === undefined && check.errors.length === 0) {
+        check.warnings.push("Legacy report: no digest binding; equal-length mismatches cannot be detected / 旧版报告无法校验同长度错配");
+      }
+      if (check.errors.length) {
+        state.report = null;
+        showMessages(els.errors, "输入校验失败，未显示任何结果（保留上一次状态为已清空）。",
+                     check.errors.slice(0, 40));
+        text(els.note, "已拒绝加载 " + got.report.file.name);
+        return;
+      }
+      state.report = report;
+      state.bundleBytes = bundleByteLength;
+      state.bundleText = bundleText === null ? "（bundle.md 不是合法 UTF-8，无法作为文本显示）" : bundleText;
+      render(report, state.bundleText, bundleByteLength, got.report.bytes.length);
+      if (check.warnings.length) {
+        showMessages(els.warnings, "基本一致性检查通过，但有以下提示：", check.warnings);
+      }
+      text(els.note, "已加载 / Loaded " + got.report.file.name + " + " + got.bundle.file.name +
+        (report.integrity ? " · SHA-256 verified (not authorship authentication) / 不代表作者身份认证" : ""));
+    }).catch(function (e) {
+      if (generation !== loadGeneration) { return; }
+      invalidate();
+      showMessages(els.errors, "Unable to load / 无法加载", [String(e.message || e)]);
+    });
+  }
+
+  els.reportInput.addEventListener("change", function () {
+    text(els.reportName, els.reportInput.files[0] ? els.reportInput.files[0].name : "未选择");
+    invalidate();                       // 任一选择变化即作废上一组结果，避免新旧混用
+    text(els.note, "文件选择已改变，旧结果已清除，请重新加载");
+  });
+  els.bundleInput.addEventListener("change", function () {
+    text(els.bundleName, els.bundleInput.files[0] ? els.bundleInput.files[0].name : "未选择");
+    invalidate();
+    text(els.note, "文件选择已改变，旧结果已清除，请重新加载");
+  });
+  els.loadBtn.addEventListener("click", load);
+  els.clearBtn.addEventListener("click", function () {
+    invalidate();
+    els.bundleDetails.open = false;
+    text(els.note, "已清空");
+  });
+  els.stateFilter.addEventListener("change", function () {
+    if (state.report) { renderRules(state.report); }
+  });
+  els.ruleSearch.addEventListener("input", function () {
+    if (state.report) { renderRules(state.report); }
+  });
+})();
+</script>
+</body>
+</html>

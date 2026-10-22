@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scope": "Personal AI-assisted implementation acceptance checklist, not whole-team sprint history",
+  "unit": "remaining acceptance items; not hours or story points",
+  "total_items": 7,
+  "note": "Tracking began after four items were complete. No earlier points, ideal line, backdated meetings or team contributions are inferred.",
+  "observations": [
+    {
+      "utc": "2026-10-04 21:04:31 UTC",
+      "remaining": 3,
+      "done": [
+        "compiler hardening",
+        "compatible selector optimization",
+        "artifact verification",
+        "runnable demo and architecture"
+      ],
+      "pending": [
+        "browser acceptance",
+        "full automated acceptance",
+        "clean package installation"
+      ]
+    },
+    {
+      "utc": "2026-10-04 21:07:25 UTC",
+      "remaining": 1,
+      "done": [
+        "compiler hardening",
+        "compatible selector optimization",
+        "artifact verification",
+        "runnable demo and architecture",
+        "browser acceptance",
+        "clean package installation"
+      ],
+      "pending": [
+        "full automated acceptance"
+      ],
+      "note": "First full run exposed macOS temporary-path alias issue; no successful NFR result claimed yet."
+    },
+    {
+      "utc": "2026-10-04 21:09:40 UTC",
+      "remaining": 0,
+      "done": [
+        "compiler hardening",
+        "compatible selector optimization",
+        "artifact verification",
+        "runnable demo and architecture",
+        "browser acceptance",
+        "clean package installation",
+        "full automated acceptance"
+      ],
+      "pending": [],
+      "note": "Final acceptance passed against unchanged executable/test input manifest."
+    }
+  ]
+}
