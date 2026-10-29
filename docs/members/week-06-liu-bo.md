@@ -9,7 +9,7 @@
 
 ## 1. 本周工作概述
 
-本周配合组长许益先与主力郑世韬推送的 ContextForge 0.2 原型实现及跨平台 CI 建设，我将重点投入到**工作包 B 对应测试用例（`test_readers.py` 和 `test_scope.py`）的复核、边界验证与跨平台环境适配**中。
+本周配合组长 Xu Yixian 与主力郑世韬推送的 ContextForge 0.2 原型实现及跨平台 CI 建设，我将重点投入到**工作包 B 对应测试用例（`test_readers.py` 和 `test_scope.py`）的复核、边界验证与跨平台环境适配**中。
 
 随着核心代码在 `XuYixian/src/contextforge/` 落地，本周的主要任务是通过严苛的单元测试和边界断言，验证 `readers.py` 的解析容错能力与 `scope.py` 的作用域判定是否完全符合前两周制定的规范。
 

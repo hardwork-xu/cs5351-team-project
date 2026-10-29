@@ -9,7 +9,7 @@
 
 ## 1. 本周工作概述
 
-本周组长许益先发起了 **[PR #9](https://github.com/hardwork-xu/cs5351-team-project/pull/9)（`feature/human-review-pilot`）**，旨在建立独立的**三人案例人工评审试点（Three-case Independent Human Review Pilot）**与完整的冒烟测试流程，以解决此前技术报告中“缺少真实人工相关性标注与团队独立复测证据”的关键短板。
+本周组长 Xu Yixian 发起了 **[PR #9](https://github.com/hardwork-xu/cs5351-team-project/pull/9)（`feature/human-review-pilot`）**，旨在建立独立的**三人案例人工评审试点（Three-case Independent Human Review Pilot）**与完整的冒烟测试流程，以解决此前技术报告中“缺少真实人工相关性标注与团队独立复测证据”的关键短板。
 
 本周我的工作重心是：
 1. 全面审查 PR #9 的方案架构与工具脚本；
