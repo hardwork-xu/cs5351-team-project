@@ -2,6 +2,8 @@
 
 This folder delivers software and reproducible technical evidence. It does **not** claim that a single AI-assisted implementation run completes the team's assessed semester process.
 
+**Current handoff (2026-10-23, Asia/Shanghai):** [PR #7](https://github.com/hardwork-xu/cs5351-team-project/pull/7) is merged, including the member's real cases and active CI. The next step is the [three-case human-review pilot](../evaluation/human_review/README.md): prepared blank materials, not completed human evaluation. Earlier dated sections below remain historical records; do not repeat completed real-case/CI setup simply because an older section lists it as pending. Teammate judgments, actual meetings, team burndown and final-report contributions still require real participation.
+
 The requirements were checked against the supplied **CS5351 Software Engineering — Week 1 Project** PDF (30 pages), especially pages 4–6, 16–19 and 27. Source SHA-256: `ef686c8876e516bc8c45ba5c04f2dd357ef7a74859da2033aa521bc472bc7e66`. The PDF itself is not republished here.
 
 ## What is provided

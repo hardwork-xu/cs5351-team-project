@@ -8,6 +8,7 @@ This is the self-contained **0.2.0 implementation** in `XuYixian/` for CS5351. I
 
 ## Start here
 
+- [Next team session: three-case human-review pilot / 下一次组会入口](evaluation/human_review/README.md) — prepared materials; no human results collected yet.
 - [Architecture and requirements](docs/ARCHITECTURE.md)
 - [Five-minute demonstration](docs/DEMO.md)
 - [Current validation evidence](docs/VALIDATION.md)
