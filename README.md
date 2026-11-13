@@ -6,7 +6,47 @@ A local tool that prepares task-relevant instructions for an AI coding assistant
 
 根据当前编程任务整理必要的项目说明，保留重要规则，并解释每条规则的来源和处理理由。原选题名称：ContextForge。
 
-## Current Progress / 当前进度
+English | [中文](README_ZH.md)
+
+![Offline viewer with the synthetic login example](docs/final/viewer.png)
+
+Actual local viewer output; synthetic demonstration data.
+
+## Run and submit
+
+The active package is **XuYixian/**. Use Python 3.11+:
+
+```bash
+cd XuYixian
+python -m pip install -e ".[dev]"
+python -m contextforge build --repo examples/login_demo --task fix --changed src/auth/login.py --budget 4096 --out-dir .contextforge-output/quickstart
+python -m contextforge verify --report .contextforge-output/quickstart/report.json --bundle .contextforge-output/quickstart/bundle.md
+```
+
+Open the [offline viewer](XuYixian/tools/report_viewer/index.html) and select both generated files. Existing output directories are refused.
+
+```mermaid
+flowchart LR
+  A[Instructions and policies] --> C[Read and resolve scope]
+  B[Task and changed paths] --> C
+  C --> D[Preserve required and uncertain rules]
+  D --> E[Select optional rules within byte budget]
+  E --> F[Bundle and digest-bound report]
+  F --> G[Verify and inspect offline]
+```
+
+- [Course report](docs/final/REPORT.md), [PDF](docs/final/REPORT.pdf), [offline slides](docs/final/PRESENTATION.html) and [seven-minute script](docs/final/PRESENTATION.md)
+- [Actual demonstration video and evidence](docs/final/DEMO_VIDEO.md)
+- [Submission instructions](docs/SUBMISSION.md) and [Chinese course checklist](docs/final/SUBMISSION_ZH.md)
+- [Fresh integration verification](XuYixian/docs/FINAL_VALIDATION.md)
+- [Human-review forms and result collection](XuYixian/evaluation/human_review/README.md)
+- [Team inputs still required](docs/final/TEAM_INPUTS.md) and [record corrections](docs/final/RECORD_CORRECTIONS.md)
+
+The integration completes submission tooling and technical materials. Genuine sprint records, independent human responses, contribution agreement, individual reflections and final human approval remain separate course requirements. No absent results are represented as collected.
+
+Current local verification: **442 tests pass; 14/15 acceptance checks pass**. The fixed-workload p95 is **1126.808 ms**, exceeding the original 1000 ms target; the mean is 897.578 ms. See the fresh verification record for all raw samples and remaining limitations.
+
+## Historical progress / 历史进展
 
 - Topic confirmed in Week 3 / 第三周已确认选题。
 - **郑世韬 week6 — 2026-10-07 / Zheng Shitao, Week 6.** The personal follow-up extends [PR #7](https://github.com/hardwork-xu/cs5351-team-project/pull/7), retaining the team's implementation and attribution. [`XuYixian/`](XuYixian/README.md) is the **single active code entry**. The follow-up adds the Windows test fix, compatibility CI, 12 frozen real-repository cases, byte-exact source validation, complete scope exclusions, and upstream license/NOTICE copies. [GitHub CI](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) passes all six jobs, including real cases on Ubuntu, Windows and macOS with Python 3.12. See [Week 6 contribution](docs/members/week-06-zheng-shitao.md), [validation](XuYixian/docs/VALIDATION.md), and [progress](docs/solo-progress.md) / 个人续作继承团队实现及署名，补齐 Windows 测试修复、跨平台 CI、真实案例及来源校验、许可材料。六个 CI jobs 已真实运行通过，包含三系统真实案例评估；人工评审及真实团队活动仍待完成。

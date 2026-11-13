@@ -1,0 +1,20 @@
+# Local environments, generated submissions and private course cover sheets
+**/.venv/
+**/__pycache__/
+**/.pytest*/
+**/*.egg-info/
+**/.contextforge-output/
+output/
+.submission/
+*.private.*
+.env
+.env.*
+!.env.example
+docs/superpowers/
+**/docs/superpowers/
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk

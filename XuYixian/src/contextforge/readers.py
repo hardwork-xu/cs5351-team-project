@@ -31,6 +31,10 @@ MAX_FILE_BYTES = 2 * 1024 * 1024      # 2 MiB
 MAX_TOTAL_BYTES = 16 * 1024 * 1024    # 16 MiB
 
 _STR_TAG = "tag:yaml.org,2002:str"
+# MarkdownIt keeps per-document state in the supplied environment and parser
+# state objects. Reuse the immutable CommonMark rule configuration; every call
+# still receives a fresh env from its caller, so definitions cannot leak.
+_COMMONMARK = MarkdownIt("commonmark")
 
 
 def _rule_id(rel_path: str, start: int, end: int, text: str) -> str:
@@ -141,8 +145,7 @@ def _bounded_read(path: Path, limit: int) -> bytes:
 
 
 def _md_parse(text: str, env: dict):
-    md = MarkdownIt("commonmark")
-    return md.parse(text, env)
+    return _COMMONMARK.parse(text, env)
 
 
 def _reference_urls(env: dict) -> list[str]:
@@ -219,7 +222,7 @@ def _parse_instructions(text: str):
     return offset, apply_spec, _split_heading_blocks(body, offset), None, meta
 
 
-def _split_heading_blocks(text: str, line_offset: int):
+def _split_heading_blocks(text: str, line_offset: int, tokens=None):
     """Return [(start_line, end_line, heading_path, block_text)] with 1-based original line numbers.
 
     Concatenating the blocks in source order reproduces ``text`` exactly, including blank lines that
@@ -229,7 +232,8 @@ def _split_heading_blocks(text: str, line_offset: int):
         return []
     lines = lines_keepends(text)
     n = len(lines)
-    tokens = _md_parse(text, {})
+    if tokens is None:
+        tokens = _md_parse(text, {})
 
     events = []
     for i, t in enumerate(tokens):
@@ -285,7 +289,11 @@ def _read_file(rel: str, text: str):
     line_count = len(lines_keepends(text))
 
     env: dict = {}
-    _md_parse(text, env)
+    # CommonMark reference definitions must start with a literal '[' (the
+    # parser's reference rule checks that character before any other work).
+    # Without it, a complete extra parse cannot produce reference metadata.
+    # Do not use a narrower regex: multiline/indented definitions still count.
+    full_tokens = _md_parse(text, env) if "[" in text else None
     reference_urls = _reference_urls(env)
     reference_style = bool(reference_urls)
 
@@ -311,7 +319,10 @@ def _read_file(rel: str, text: str):
         frontmatter_meta = meta if degrade is None else None
         blocks = _whole_file_block(text)
     else:
-        blocks = _split_heading_blocks(text, 0)
+        # AGENTS has no frontmatter offset, so this is exactly the same input
+        # already parsed for references. Instructions still parse their body
+        # separately, preserving interactions with frontmatter and Markdown.
+        blocks = _split_heading_blocks(text, 0, full_tokens)
 
     if reference_style:
         parse_uncertain = True

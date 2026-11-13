@@ -1,0 +1,490 @@
+[
+  {
+    "name": "final-acceptance",
+    "summary": {
+      "checks": [
+        {
+          "name": "source_import",
+          "passed": true
+        },
+        {
+          "name": "unit_and_integration_tests",
+          "passed": true
+        },
+        {
+          "name": "dependency_consistency",
+          "passed": true
+        },
+        {
+          "name": "synthetic_evaluation_and_nfr",
+          "passed": false
+        },
+        {
+          "name": "frozen_real_repository_evaluation",
+          "passed": true
+        },
+        {
+          "name": "selector_equivalence_benchmark",
+          "passed": true
+        },
+        {
+          "name": "ten_cli_demo_scenarios",
+          "passed": true
+        },
+        {
+          "name": "documented_quickstart",
+          "passed": true
+        },
+        {
+          "name": "verify_quickstart_pair",
+          "passed": true
+        },
+        {
+          "name": "build_wheel_and_sdist",
+          "passed": false
+        },
+        {
+          "name": "wheel_smoke_unavailable",
+          "passed": false
+        }
+      ],
+      "environment": {
+        "cpu_count": 20,
+        "dependencies": {
+          "PyYAML": "6.0.3",
+          "build": "1.6.1",
+          "markdown-it-py": "4.2.0",
+          "pytest": "9.1.1"
+        },
+        "machine": "",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.12"
+      },
+      "finished_utc": "2026-11-13T13:20:51.490108+00:00",
+      "passed": false,
+      "privacy": "Local home and checkout paths are redacted in commands.json; no credentials collected.",
+      "schema_version": 1,
+      "scope": "local acceptance run; not CI or human approval",
+      "source_manifest_unchanged": false,
+      "started_utc": "2026-11-13T13:18:13.708432+00:00",
+      "test_summary": "422 passed, 8 skipped, 2 subtests passed in 67.38s (0:01:07)"
+    },
+    "performance": {
+      "artifact": null,
+      "artifact_lifecycle": "Temporary CLI output was compared by SHA-256 and removed; hashes remain as evidence.",
+      "corpus": {
+        "instruction_files": 100,
+        "parsed_rule_count": 496,
+        "total_instruction_bytes": 1048576
+      },
+      "determinism": {
+        "bundle_sha256_unique": [
+          "32d93c34a9575f575065a733f376945463dfa0a9e0fddc5f7ae6cb5308330e8d"
+        ],
+        "identical": true,
+        "report_sha256_unique": [
+          "f9b07b87a5496ad3fcffbd08268db96b4bc8d92e32f3db88f7a0ea5b070296d5"
+        ],
+        "runs_compared": 35
+      },
+      "durations_seconds": [
+        1.22469,
+        1.08183,
+        1.139229,
+        1.220033,
+        1.276594,
+        1.161259,
+        1.117046,
+        1.225858,
+        1.285417,
+        1.166934,
+        1.390774,
+        1.456771,
+        1.362765,
+        1.118652,
+        1.186546,
+        1.182764,
+        1.253463,
+        1.239887,
+        1.244201,
+        1.359186,
+        1.293353,
+        1.304168,
+        1.332145,
+        1.20887,
+        1.328014,
+        1.302595,
+        1.235191,
+        1.307578,
+        1.275424,
+        1.290413
+      ],
+      "environment": {
+        "implementation": "CPython",
+        "machine": "",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.12",
+        "versions": {
+          "contextforge": "0.2.0",
+          "markdown_it": "4.2.0",
+          "python": "3.12.12",
+          "yaml": "6.0.3"
+        }
+      },
+      "measured_runs": 30,
+      "measured_scope": "process start, discovery, compile, paired atomic write, process exit",
+      "method": "subprocess CLI (python -m contextforge build), shell=False",
+      "performance_contract": {
+        "instruction_files": 100,
+        "p95_ms": 1000,
+        "total_instruction_bytes": 1048576
+      },
+      "performance_contract_passed": false,
+      "timing_ms": {
+        "max": 1456.771,
+        "mean": 1252.388,
+        "min": 1081.83,
+        "p50": 1248.832,
+        "p95": 1390.774,
+        "stdev": 86.7
+      },
+      "warmup_runs": 5
+    }
+  },
+  {
+    "name": "final-reference",
+    "summary": {
+      "checks": [
+        {
+          "name": "source_import",
+          "passed": true
+        },
+        {
+          "name": "unit_and_integration_tests",
+          "passed": true
+        },
+        {
+          "name": "dependency_consistency",
+          "passed": true
+        },
+        {
+          "name": "synthetic_evaluation_and_nfr",
+          "passed": false
+        },
+        {
+          "name": "frozen_real_repository_evaluation",
+          "passed": true
+        },
+        {
+          "name": "selector_equivalence_benchmark",
+          "passed": true
+        },
+        {
+          "name": "ten_cli_demo_scenarios",
+          "passed": true
+        },
+        {
+          "name": "documented_quickstart",
+          "passed": true
+        },
+        {
+          "name": "verify_quickstart_pair",
+          "passed": true
+        },
+        {
+          "name": "build_wheel_and_sdist",
+          "passed": true
+        },
+        {
+          "name": "create_clean_environment",
+          "passed": true
+        },
+        {
+          "name": "install_built_wheel",
+          "passed": true
+        },
+        {
+          "name": "installed_wheel_version",
+          "passed": true
+        },
+        {
+          "name": "installed_wheel_compile",
+          "passed": true
+        },
+        {
+          "name": "installed_wheel_verify",
+          "passed": true
+        }
+      ],
+      "environment": {
+        "cpu_count": 20,
+        "dependencies": {
+          "PyYAML": "6.0.3",
+          "build": "1.6.1",
+          "markdown-it-py": "4.2.0",
+          "pytest": "9.1.1"
+        },
+        "machine": "AMD64",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.12"
+      },
+      "finished_utc": "2026-11-13T13:26:46.507954+00:00",
+      "passed": false,
+      "privacy": "Local home and checkout paths are redacted in commands.json; no credentials collected.",
+      "schema_version": 1,
+      "scope": "local acceptance run; not CI or human approval",
+      "source_manifest_unchanged": true,
+      "started_utc": "2026-11-13T13:23:47.260851+00:00",
+      "test_summary": "424 passed, 6 skipped, 2 subtests passed in 69.13s (0:01:09)"
+    },
+    "performance": {
+      "artifact": null,
+      "artifact_lifecycle": "Temporary CLI output was compared by SHA-256 and removed; hashes remain as evidence.",
+      "corpus": {
+        "instruction_files": 100,
+        "parsed_rule_count": 496,
+        "total_instruction_bytes": 1048576
+      },
+      "determinism": {
+        "bundle_sha256_unique": [
+          "32d93c34a9575f575065a733f376945463dfa0a9e0fddc5f7ae6cb5308330e8d"
+        ],
+        "identical": true,
+        "report_sha256_unique": [
+          "f9b07b87a5496ad3fcffbd08268db96b4bc8d92e32f3db88f7a0ea5b070296d5"
+        ],
+        "runs_compared": 35
+      },
+      "durations_seconds": [
+        1.34023,
+        1.125817,
+        1.148677,
+        1.049234,
+        1.184081,
+        1.187475,
+        1.243996,
+        1.198566,
+        1.216245,
+        1.139629,
+        1.209484,
+        1.172566,
+        1.108431,
+        1.252387,
+        1.090525,
+        1.167249,
+        1.107864,
+        1.238979,
+        1.130792,
+        1.073322,
+        1.100477,
+        1.283903,
+        1.145993,
+        1.092199,
+        1.045367,
+        1.0598,
+        1.299076,
+        1.078236,
+        1.088634,
+        1.196217
+      ],
+      "environment": {
+        "implementation": "CPython",
+        "machine": "AMD64",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.12",
+        "versions": {
+          "contextforge": "0.2.0",
+          "markdown_it": "4.2.0",
+          "python": "3.12.12",
+          "yaml": "6.0.3"
+        }
+      },
+      "measured_runs": 30,
+      "measured_scope": "process start, discovery, compile, paired atomic write, process exit",
+      "method": "subprocess CLI (python -m contextforge build), shell=False",
+      "performance_contract": {
+        "instruction_files": 100,
+        "p95_ms": 1000,
+        "total_instruction_bytes": 1048576
+      },
+      "performance_contract_passed": false,
+      "timing_ms": {
+        "max": 1340.23,
+        "mean": 1159.182,
+        "min": 1045.367,
+        "p50": 1147.335,
+        "p95": 1299.076,
+        "stdev": 77.635
+      },
+      "warmup_runs": 5
+    }
+  },
+  {
+    "name": "final-optimized",
+    "summary": {
+      "checks": [
+        {
+          "name": "source_import",
+          "passed": true
+        },
+        {
+          "name": "unit_and_integration_tests",
+          "passed": true
+        },
+        {
+          "name": "dependency_consistency",
+          "passed": true
+        },
+        {
+          "name": "synthetic_evaluation_and_nfr",
+          "passed": false
+        },
+        {
+          "name": "frozen_real_repository_evaluation",
+          "passed": true
+        },
+        {
+          "name": "selector_equivalence_benchmark",
+          "passed": true
+        },
+        {
+          "name": "ten_cli_demo_scenarios",
+          "passed": true
+        },
+        {
+          "name": "documented_quickstart",
+          "passed": true
+        },
+        {
+          "name": "verify_quickstart_pair",
+          "passed": true
+        },
+        {
+          "name": "build_wheel_and_sdist",
+          "passed": true
+        },
+        {
+          "name": "create_clean_environment",
+          "passed": true
+        },
+        {
+          "name": "install_built_wheel",
+          "passed": true
+        },
+        {
+          "name": "installed_wheel_version",
+          "passed": true
+        },
+        {
+          "name": "installed_wheel_compile",
+          "passed": true
+        },
+        {
+          "name": "installed_wheel_verify",
+          "passed": true
+        }
+      ],
+      "environment": {
+        "cpu_count": 20,
+        "dependencies": {
+          "PyYAML": "6.0.3",
+          "build": "1.6.1",
+          "markdown-it-py": "4.2.0",
+          "pytest": "9.1.1"
+        },
+        "machine": "AMD64",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.12"
+      },
+      "finished_utc": "2026-11-13T13:33:43.624576+00:00",
+      "passed": false,
+      "privacy": "Local home and checkout paths are redacted in commands.json; no credentials collected.",
+      "schema_version": 1,
+      "scope": "local acceptance run; not CI or human approval",
+      "source_manifest_unchanged": true,
+      "started_utc": "2026-11-13T13:31:23.481379+00:00",
+      "test_summary": "442 passed, 6 skipped, 2 subtests passed in 57.06s"
+    },
+    "performance": {
+      "artifact": null,
+      "artifact_lifecycle": "Temporary CLI output was compared by SHA-256 and removed; hashes remain as evidence.",
+      "corpus": {
+        "instruction_files": 100,
+        "parsed_rule_count": 496,
+        "total_instruction_bytes": 1048576
+      },
+      "determinism": {
+        "bundle_sha256_unique": [
+          "32d93c34a9575f575065a733f376945463dfa0a9e0fddc5f7ae6cb5308330e8d"
+        ],
+        "identical": true,
+        "report_sha256_unique": [
+          "f9b07b87a5496ad3fcffbd08268db96b4bc8d92e32f3db88f7a0ea5b070296d5"
+        ],
+        "runs_compared": 35
+      },
+      "durations_seconds": [
+        0.796531,
+        0.83941,
+        0.843708,
+        0.807601,
+        0.90887,
+        0.968305,
+        0.932514,
+        0.871946,
+        0.893013,
+        0.954166,
+        0.964198,
+        0.834185,
+        0.83945,
+        0.913368,
+        1.039779,
+        1.126808,
+        1.145908,
+        0.961197,
+        0.9701,
+        0.862027,
+        0.940278,
+        0.816593,
+        0.844733,
+        0.764475,
+        0.796694,
+        0.793797,
+        0.950401,
+        0.962434,
+        0.815663,
+        0.769178
+      ],
+      "environment": {
+        "implementation": "CPython",
+        "machine": "AMD64",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.12",
+        "versions": {
+          "contextforge": "0.2.0",
+          "markdown_it": "4.2.0",
+          "python": "3.12.12",
+          "yaml": "6.0.3"
+        }
+      },
+      "measured_runs": 30,
+      "measured_scope": "process start, discovery, compile, paired atomic write, process exit",
+      "method": "subprocess CLI (python -m contextforge build), shell=False",
+      "performance_contract": {
+        "instruction_files": 100,
+        "p95_ms": 1000,
+        "total_instruction_bytes": 1048576
+      },
+      "performance_contract_passed": false,
+      "timing_ms": {
+        "max": 1145.908,
+        "mean": 897.578,
+        "min": 764.475,
+        "p50": 882.48,
+        "p95": 1126.808,
+        "stdev": 96.837
+      },
+      "warmup_runs": 5
+    }
+  }
+]

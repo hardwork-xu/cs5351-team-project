@@ -1,0 +1,1137 @@
+{
+  "case_count": 18,
+  "human_labels_source": null,
+  "human_labels_status": "not_collected",
+  "results": [
+    {
+      "budget": {
+        "bundle_bytes": 83,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c01_empty",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 83,
+          "bundle_bytes": 83,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 0,
+          "included_rule_count": 0,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 83,
+          "bundle_bytes": 83,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 0,
+          "included_rule_count": 0,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 83,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 83,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 0,
+          "included_rule_count": 0,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 223,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c02_single_agents",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 223,
+          "bundle_bytes": 223,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 26,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 223,
+          "bundle_bytes": 223,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 26,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 223,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 223,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 26,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 372,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c03_nested_agents",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 372,
+          "bundle_bytes": 372,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 52,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 372,
+          "bundle_bytes": 372,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 52,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 372,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 372,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 52,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 373,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c04_instructions_valid",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 373,
+          "bundle_bytes": 373,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 32,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 373,
+          "bundle_bytes": 373,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 32,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 373,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 373,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 32,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 248,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c05_instructions_no_applyto",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 248,
+          "bundle_bytes": 248,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 21,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 248,
+          "bundle_bytes": 248,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 21,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 248,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 248,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 21,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 245,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c06_unknown_glob",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 245,
+          "bundle_bytes": 245,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 16,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 245,
+          "bundle_bytes": 245,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 16,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 245,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 245,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 16,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 209,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c07_optional_task_mismatch",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 344,
+          "bundle_bytes": 344,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 33,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 344,
+          "bundle_bytes": 344,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 33,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 344,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 209,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 12,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.392442,
+          "required_retention": null,
+          "size_ratio_vs_all": 0.607558
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 209,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c08_optional_path_mismatch",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 344,
+          "bundle_bytes": 344,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 33,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 344,
+          "bundle_bytes": 344,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 33,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 344,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 209,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 12,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.392442,
+          "required_retention": null,
+          "size_ratio_vs_all": 0.607558
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 246,
+        "limit": 10,
+        "overflow_bytes": 236
+      },
+      "exit_code": 1,
+      "id": "c09_required_overflow",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 246,
+          "bundle_bytes": 246,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 49,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 246,
+          "bundle_bytes": 246,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 49,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 246,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 246,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 49,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": true,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "overflow"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 232,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c10_missing_reference",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 232,
+          "bundle_bytes": 232,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 35,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 232,
+          "bundle_bytes": 232,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 35,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 232,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 232,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 35,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 339,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c11_structured_conflict",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 339,
+          "bundle_bytes": 339,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 28,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 339,
+          "bundle_bytes": 339,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 28,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 339,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 339,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 28,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 750,
+        "limit": 2048,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c12_larger_multi",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 925,
+          "bundle_bytes": 925,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 191,
+          "included_rule_count": 5,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 925,
+          "bundle_bytes": 750,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 163,
+          "included_rule_count": 4,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.189189,
+          "required_retention": null,
+          "size_ratio_vs_all": 0.810811
+        },
+        "contextforge": {
+          "all_bundle_bytes": 925,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 750,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 163,
+          "included_rule_count": 4,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.189189,
+          "required_retention": null,
+          "size_ratio_vs_all": 0.810811
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 216,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c13_empty_changed_files",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 216,
+          "bundle_bytes": 216,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 19,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 216,
+          "bundle_bytes": 216,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 19,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 216,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 216,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 19,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 337,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c14_disjoint_constraints",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 337,
+          "bundle_bytes": 337,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 26,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 337,
+          "bundle_bytes": 337,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 26,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 337,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 337,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 26,
+          "included_rule_count": 2,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 256,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c15_chinese_bom_crlf",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 256,
+          "bundle_bytes": 256,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 59,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 256,
+          "bundle_bytes": 256,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 59,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 256,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 256,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 59,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 298,
+        "limit": 4096,
+        "overflow_bytes": 0
+      },
+      "exit_code": 1,
+      "id": "c16_reference_style_markdown",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 298,
+          "bundle_bytes": 298,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 70,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 298,
+          "bundle_bytes": 298,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 70,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "contextforge": {
+          "all_bundle_bytes": 298,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 298,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 70,
+          "included_rule_count": 1,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        }
+      },
+      "status": "needs_review"
+    },
+    {
+      "budget": {
+        "bundle_bytes": 750,
+        "limit": 65536,
+        "overflow_bytes": 0
+      },
+      "exit_code": 0,
+      "id": "c17_large_budget_same_corpus",
+      "methods": {
+        "baseline_all": {
+          "all_bundle_bytes": 925,
+          "bundle_bytes": 925,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 191,
+          "included_rule_count": 5,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.0,
+          "required_retention": null,
+          "size_ratio_vs_all": 1.0
+        },
+        "baseline_path": {
+          "all_bundle_bytes": 925,
+          "bundle_bytes": 750,
+          "diagnostics": {
+            "status": "not_applicable"
+          },
+          "human_labels_reason": "labels describe the ContextForge bundle only",
+          "human_labels_status": "not_applicable",
+          "included_body_bytes": 163,
+          "included_rule_count": 4,
+          "irrelevant_body_ratio": null,
+          "over_budget": null,
+          "reduction_vs_all": 0.189189,
+          "required_retention": null,
+          "size_ratio_vs_all": 0.810811
+        },
+        "contextforge": {
+          "all_bundle_bytes": 925,
+          "annotation_review_status": "not_collected",
+          "bundle_bytes": 750,
+          "diagnostics": {
+            "false_negatives": null,
+            "false_positives": null,
+            "precision": null,
+            "recall": null,
+            "status": "not_collected",
+            "true_positives": null
+          },
+          "human_labels_reason": "no double-annotated ground truth collected for this evaluation",
+          "human_labels_status": "not_collected",
+          "included_body_bytes": 163,
+          "included_rule_count": 4,
+          "irrelevant_body_ratio": null,
+          "over_budget": false,
+          "reduction_vs_all": 0.189189,
+          "required_retention": null,
+          "size_ratio_vs_all": 0.810811
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "exit_code": 2,
+      "fatal": "CONFIG_INVALID",
+      "id": "c18_illegal_config_glob",
+      "methods": null,
+      "status": "fatal"
+    }
+  ],
+  "schema_version": 2
+}

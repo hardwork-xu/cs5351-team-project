@@ -1,0 +1,81 @@
+{
+  "artifact": null,
+  "artifact_lifecycle": "Temporary CLI output was compared by SHA-256 and removed; hashes remain as evidence.",
+  "corpus": {
+    "instruction_files": 100,
+    "parsed_rule_count": 496,
+    "total_instruction_bytes": 1048576
+  },
+  "determinism": {
+    "bundle_sha256_unique": [
+      "32d93c34a9575f575065a733f376945463dfa0a9e0fddc5f7ae6cb5308330e8d"
+    ],
+    "identical": true,
+    "report_sha256_unique": [
+      "f9b07b87a5496ad3fcffbd08268db96b4bc8d92e32f3db88f7a0ea5b070296d5"
+    ],
+    "runs_compared": 35
+  },
+  "durations_seconds": [
+    0.796531,
+    0.83941,
+    0.843708,
+    0.807601,
+    0.90887,
+    0.968305,
+    0.932514,
+    0.871946,
+    0.893013,
+    0.954166,
+    0.964198,
+    0.834185,
+    0.83945,
+    0.913368,
+    1.039779,
+    1.126808,
+    1.145908,
+    0.961197,
+    0.9701,
+    0.862027,
+    0.940278,
+    0.816593,
+    0.844733,
+    0.764475,
+    0.796694,
+    0.793797,
+    0.950401,
+    0.962434,
+    0.815663,
+    0.769178
+  ],
+  "environment": {
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.12",
+    "versions": {
+      "contextforge": "0.2.0",
+      "markdown_it": "4.2.0",
+      "python": "3.12.12",
+      "yaml": "6.0.3"
+    }
+  },
+  "measured_runs": 30,
+  "measured_scope": "process start, discovery, compile, paired atomic write, process exit",
+  "method": "subprocess CLI (python -m contextforge build), shell=False",
+  "performance_contract": {
+    "instruction_files": 100,
+    "p95_ms": 1000,
+    "total_instruction_bytes": 1048576
+  },
+  "performance_contract_passed": false,
+  "timing_ms": {
+    "max": 1145.908,
+    "mean": 897.578,
+    "min": 764.475,
+    "p50": 882.48,
+    "p95": 1126.808,
+    "stdev": 96.837
+  },
+  "warmup_runs": 5
+}

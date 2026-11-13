@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "actual CLI output replay plus measured engineering-process card; not screen recording",
+  "video": {
+    "filename": "demo.mp4",
+    "sha256": "82106523a727b0564644221d3dbdd90795e46b6949264fa0da9e929a3027f49f",
+    "bytes": 1533216,
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "duration_seconds": 130,
+    "audio_streams": 0,
+    "full_ffmpeg_decode_exit_code": 0
+  },
+  "screenshot": {
+    "filename": "viewer.png",
+    "sha256": "33dd1825c512e5353e859bef24d03a7a90dcb4364b52da99b933d39a4b684d1d",
+    "width": 1600,
+    "height": 1200,
+    "png_metadata": {},
+    "visually_reviewed": true
+  },
+  "recorder_sha256": "133868cfb295c057086ae39ab500b142797fbc8596f60809e3f69db50c67f87d",
+  "evidence_file": "demo-evidence.json",
+  "composition": {
+    "base_duration_seconds": 112,
+    "appended_card_duration_seconds": 18,
+    "final_duration_seconds": 130,
+    "base_sha256": "ec90d431a7a4b6ebc087e77240aa94b805d3056dfab761f689deac978c915497",
+    "base_preserved_as": "demo-base-112s.mp4 (local workspace temporary storage)",
+    "base_generator": "XuYixian/tools/record_demo.py",
+    "base_generator_does_not_generate_full_final_video": true,
+    "append_card_generator": "one-time script outside repository; versioned Python source unchanged",
+    "append_card_generator_sha256": "d111befdbc75708fcdac2f60eec19c39074589694f9dd5608af33801b32f2b8d",
+    "card_sha256": "18173ef9265f5518c03c9dd8e4cb2d91166ecb3952bdc97c5819be8cca91adff",
+    "card_visually_reviewed": true,
+    "method": "ffmpeg concat filter; H.264 libx264, CRF 20, preset fast, yuv420p, 25 fps, no audio"
+  },
+  "process_evidence": {
+    "before": {
+      "run": "final-reference",
+      "source_record": "evaluation/performance.json",
+      "source_sha256": "307eb82c0d05e1bb543311871fd9de572c37983ec191659ffa9237bdf05fb7bd",
+      "mean_ms": 1159.182,
+      "p95_ms": 1299.076
+    },
+    "after": {
+      "run": "final-optimized",
+      "source_record": "evaluation/performance.json",
+      "source_sha256": "9c5dd2dd3e0a32399a81cec84b5887c90138c4e475a455aa56ef722408316930",
+      "mean_ms": 897.578,
+      "p95_ms": 1126.808
+    },
+    "published_sources": [
+      "XuYixian/evidence/final/attempts.json",
+      "XuYixian/evidence/final/evaluation/performance.json",
+      "XuYixian/evidence/final/summary.json",
+      "XuYixian/docs/FINAL_VALIDATION.md"
+    ],
+    "reader_parse_calls": {
+      "before": 200,
+      "after": 100,
+      "scope": "reader phase on the fixed 100-file corpus"
+    },
+    "profile_total_commonmark_parse_calls": {
+      "before": 206,
+      "after": 106,
+      "additional_checking_phase_calls_each": 6,
+      "before_profile_sha256": "5ab35797d0d3a3050093f69340b2bf8df13bb79b5576eb93e25e09e3cc20a270",
+      "after_profile_sha256": "8614ee0ca76c56fa670f19501d24e1d1912eb24161bd477a7ca73215bcf8dd68"
+    },
+    "test_summary": "442 passed, 6 skipped, 2 subtests passed in 57.06s",
+    "determinism": {
+      "bundle_sha256_unique": [
+        "32d93c34a9575f575065a733f376945463dfa0a9e0fddc5f7ae6cb5308330e8d"
+      ],
+      "identical": true,
+      "report_sha256_unique": [
+        "f9b07b87a5496ad3fcffbd08268db96b4bc8d92e32f3db88f7a0ea5b070296d5"
+      ],
+      "runs_compared": 35
+    },
+    "before_after_artifact_hashes_identical": true,
+    "p95_target_ms": 1000,
+    "performance_contract_passed": false,
+    "interpretation": "observed local improvement; latency target remains unmet"
+  }
+}

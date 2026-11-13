@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "name": "source_import",
+      "passed": true
+    },
+    {
+      "name": "unit_and_integration_tests",
+      "passed": true
+    },
+    {
+      "name": "dependency_consistency",
+      "passed": true
+    },
+    {
+      "name": "synthetic_evaluation_and_nfr",
+      "passed": false
+    },
+    {
+      "name": "frozen_real_repository_evaluation",
+      "passed": true
+    },
+    {
+      "name": "selector_equivalence_benchmark",
+      "passed": true
+    },
+    {
+      "name": "ten_cli_demo_scenarios",
+      "passed": true
+    },
+    {
+      "name": "documented_quickstart",
+      "passed": true
+    },
+    {
+      "name": "verify_quickstart_pair",
+      "passed": true
+    },
+    {
+      "name": "build_wheel_and_sdist",
+      "passed": true
+    },
+    {
+      "name": "create_clean_environment",
+      "passed": true
+    },
+    {
+      "name": "install_built_wheel",
+      "passed": true
+    },
+    {
+      "name": "installed_wheel_version",
+      "passed": true
+    },
+    {
+      "name": "installed_wheel_compile",
+      "passed": true
+    },
+    {
+      "name": "installed_wheel_verify",
+      "passed": true
+    }
+  ],
+  "environment": {
+    "cpu_count": 20,
+    "dependencies": {
+      "PyYAML": "6.0.3",
+      "build": "1.6.1",
+      "markdown-it-py": "4.2.0",
+      "pytest": "9.1.1"
+    },
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.12"
+  },
+  "finished_utc": "2026-11-13T13:33:43.624576+00:00",
+  "passed": false,
+  "privacy": "Local home and checkout paths are redacted in commands.json; no credentials collected.",
+  "schema_version": 1,
+  "scope": "local acceptance run; not CI or human approval",
+  "source_manifest_unchanged": true,
+  "started_utc": "2026-11-13T13:31:23.481379+00:00",
+  "test_summary": "442 passed, 6 skipped, 2 subtests passed in 57.06s"
+}

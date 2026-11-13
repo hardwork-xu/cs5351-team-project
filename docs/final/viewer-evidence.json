@@ -1,0 +1,13 @@
+{
+  "browser": "Microsoft Edge / headless Playwright",
+  "viewport": {
+    "width": 1600,
+    "height": 1200
+  },
+  "source": "tools/report_viewer/index.html",
+  "input": "synthetic login_demo normal report/bundle",
+  "loadedNote": "已加载 / Loaded report.json + bundle.md · SHA-256 verified (not authorship authentication) / 不代表作者身份认证",
+  "networkRequests": 0,
+  "pageErrors": [],
+  "screenshot": "viewer.png"
+}

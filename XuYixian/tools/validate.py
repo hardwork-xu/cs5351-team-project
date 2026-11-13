@@ -86,6 +86,8 @@ def main(argv=None):
     run("dependency_consistency", [py, "-m", "pip", "check"])
     run("synthetic_evaluation_and_nfr", [py, "-m", "evaluation.run", "--cases", "evaluation/cases.json",
         "--performance", "evaluation/performance_case.json", "--output", str(out / "evaluation")], env=env)
+    run("frozen_real_repository_evaluation", [py, "-m", "evaluation.run", "--cases",
+        "evaluation/real_cases/real_cases.cases.json", "--output", str(out / "real-evaluation")], env=env)
     run("selector_equivalence_benchmark", [py, "tools/selector_benchmark.py", "--output", str(out / "selector.json")], env=env)
     run("ten_cli_demo_scenarios", [py, "tools/report_viewer/generate_examples.py", "--out-dir", str(out / "demos")], env=env)
     demo_args = ["-m", "contextforge", "build", "--repo", "examples/login_demo", "--task", "fix",
