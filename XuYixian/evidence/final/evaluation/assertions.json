@@ -1,0 +1,14 @@
+{
+  "failure_count": 1,
+  "failures": [
+    {
+      "actual": 1126.808,
+      "case": "perf_100_instructions_1mib",
+      "expected": 1000,
+      "field": "p95_ms_upper_bound"
+    }
+  ],
+  "note": "synthetic_expected is asserted here; a non-empty failure list means the expectation and the code disagree.",
+  "passed": false,
+  "schema_version": 1
+}

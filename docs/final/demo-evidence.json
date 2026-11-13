@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-13T13:21:25.401199+00:00",
+  "kind": "actual CLI execution evidence for an output replay; not a screen recording",
+  "input": "repository synthetic login_demo; no production or personal data",
+  "command_working_directory": "XuYixian",
+  "run_path_placeholder": "<RUN>",
+  "commands": [
+    {
+      "name": "normal_build",
+      "command": [
+        "python",
+        "-m",
+        "contextforge",
+        "build",
+        "--repo",
+        "examples/login_demo",
+        "--task",
+        "fix",
+        "--changed",
+        "src/auth/login.py",
+        "--budget",
+        "4096",
+        "--out-dir",
+        "<RUN>\\normal"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "normal_verify",
+      "command": [
+        "python",
+        "-m",
+        "contextforge",
+        "verify",
+        "--report",
+        "<RUN>\\normal\\report.json",
+        "--bundle",
+        "<RUN>\\normal\\bundle.md"
+      ],
+      "stdout": "{\"authenticated\": false, \"bundle_bytes\": 1234, \"bundle_sha256\": \"b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685\", \"compilation_status\": \"ok\", \"verified\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "overflow_build",
+      "command": [
+        "python",
+        "-m",
+        "contextforge",
+        "build",
+        "--repo",
+        "examples/login_demo",
+        "--task",
+        "fix",
+        "--changed",
+        "src/auth/login.py",
+        "--budget",
+        "1",
+        "--out-dir",
+        "<RUN>\\overflow"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "overflow_verify",
+      "command": [
+        "python",
+        "-m",
+        "contextforge",
+        "verify",
+        "--report",
+        "<RUN>\\overflow\\report.json",
+        "--bundle",
+        "<RUN>\\overflow\\bundle.md"
+      ],
+      "stdout": "{\"authenticated\": false, \"bundle_bytes\": 1234, \"bundle_sha256\": \"b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685\", \"compilation_status\": \"overflow\", \"verified\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "tampered_verify",
+      "command": [
+        "python",
+        "-m",
+        "contextforge",
+        "verify",
+        "--report",
+        "<RUN>\\normal\\report.json",
+        "--bundle",
+        "<RUN>\\tampered\\bundle.md"
+      ],
+      "stdout": "",
+      "stderr": "error: ARTIFACT_MISMATCH: bundle SHA-256 does not match report\n",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "passed": true
+    },
+    {
+      "name": "original_reverify",
+      "command": [
+        "python",
+        "-m",
+        "contextforge",
+        "verify",
+        "--report",
+        "<RUN>\\normal\\report.json",
+        "--bundle",
+        "<RUN>\\normal\\bundle.md"
+      ],
+      "stdout": "{\"authenticated\": false, \"bundle_bytes\": 1234, \"bundle_sha256\": \"b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685\", \"compilation_status\": \"ok\", \"verified\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    }
+  ],
+  "reports": {
+    "normal": {
+      "status": "ok",
+      "task": {
+        "budget": 4096,
+        "budget_unit": "bytes",
+        "changed_files": [
+          "src/auth/login.py"
+        ],
+        "task_type": "fix"
+      },
+      "budget": {
+        "bundle_bytes": 1234,
+        "limit": 4096,
+        "overflow_bytes": 0,
+        "required_bundle_bytes": 1234,
+        "unit": "bytes",
+        "within_budget": true
+      },
+      "summary": {
+        "info_count": 1,
+        "rules_total": 6,
+        "states": {
+          "excluded_optional": 1,
+          "included_optional": 0,
+          "included_required": 5,
+          "needs_review": 0,
+          "out_of_scope": 0
+        },
+        "warning_count": 0
+      },
+      "integrity": {
+        "algorithm": "sha256",
+        "bundle_sha256": "b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685"
+      },
+      "rules": [
+        {
+          "body_bytes": 85,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Python conventions"
+          ],
+          "id": "de4ee95dbc13257a9b252c905cda3b018535cc4b74ab2aab3945a9dfab620342",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 7,
+            "path": ".github/instructions/python.instructions.md",
+            "start_line": 4
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 98,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Project rules"
+          ],
+          "id": "3f10673a69731364afbc807b9ae7a3aad395f9cff11c9c99c77ed748ea0c04b3",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 4,
+            "path": "AGENTS.md",
+            "start_line": 1
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 103,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Project rules",
+            "Testing"
+          ],
+          "id": "8b09ed4fd285ac0e954c1260a739f975dab2b8c6237cbdb9886cf3a5d03d8fdc",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 7,
+            "path": "AGENTS.md",
+            "start_line": 5
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 83,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Project rules",
+            "Safety"
+          ],
+          "id": "292d812ab22f67d4529f000eedf9d1edebab26839ea584b0c24a6d0aaaf0be41",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 9,
+            "path": "AGENTS.md",
+            "start_line": 8
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 77,
+          "effective_files": [],
+          "heading_path": [
+            "Project rules",
+            "UI"
+          ],
+          "id": "7698629ec74777b00be6d517ad046d7385b5dfc831453c881b2b2c125ed122da",
+          "included": false,
+          "matched_files": [],
+          "priority": 5,
+          "reason_codes": [
+            "optional_task_mismatch"
+          ],
+          "source": {
+            "end_line": 11,
+            "path": "AGENTS.md",
+            "start_line": 10
+          },
+          "state": "excluded_optional"
+        },
+        {
+          "body_bytes": 169,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Authentication"
+          ],
+          "id": "b74e0c72a4bdd91b630e0d6e9ad1c8d4eed96ed096a65dedaba37e0f456c955f",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 4,
+            "path": "src/auth/AGENTS.md",
+            "start_line": 1
+          },
+          "state": "included_required"
+        }
+      ]
+    },
+    "overflow": {
+      "status": "overflow",
+      "task": {
+        "budget": 1,
+        "budget_unit": "bytes",
+        "changed_files": [
+          "src/auth/login.py"
+        ],
+        "task_type": "fix"
+      },
+      "budget": {
+        "bundle_bytes": 1234,
+        "limit": 1,
+        "overflow_bytes": 1233,
+        "required_bundle_bytes": 1234,
+        "unit": "bytes",
+        "within_budget": false
+      },
+      "summary": {
+        "info_count": 1,
+        "rules_total": 6,
+        "states": {
+          "excluded_optional": 1,
+          "included_optional": 0,
+          "included_required": 5,
+          "needs_review": 0,
+          "out_of_scope": 0
+        },
+        "warning_count": 0
+      },
+      "integrity": {
+        "algorithm": "sha256",
+        "bundle_sha256": "b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685"
+      },
+      "rules": [
+        {
+          "body_bytes": 85,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Python conventions"
+          ],
+          "id": "de4ee95dbc13257a9b252c905cda3b018535cc4b74ab2aab3945a9dfab620342",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 7,
+            "path": ".github/instructions/python.instructions.md",
+            "start_line": 4
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 98,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Project rules"
+          ],
+          "id": "3f10673a69731364afbc807b9ae7a3aad395f9cff11c9c99c77ed748ea0c04b3",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 4,
+            "path": "AGENTS.md",
+            "start_line": 1
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 103,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Project rules",
+            "Testing"
+          ],
+          "id": "8b09ed4fd285ac0e954c1260a739f975dab2b8c6237cbdb9886cf3a5d03d8fdc",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 7,
+            "path": "AGENTS.md",
+            "start_line": 5
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 83,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Project rules",
+            "Safety"
+          ],
+          "id": "292d812ab22f67d4529f000eedf9d1edebab26839ea584b0c24a6d0aaaf0be41",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 9,
+            "path": "AGENTS.md",
+            "start_line": 8
+          },
+          "state": "included_required"
+        },
+        {
+          "body_bytes": 77,
+          "effective_files": [],
+          "heading_path": [
+            "Project rules",
+            "UI"
+          ],
+          "id": "7698629ec74777b00be6d517ad046d7385b5dfc831453c881b2b2c125ed122da",
+          "included": false,
+          "matched_files": [],
+          "priority": 5,
+          "reason_codes": [
+            "optional_task_mismatch"
+          ],
+          "source": {
+            "end_line": 11,
+            "path": "AGENTS.md",
+            "start_line": 10
+          },
+          "state": "excluded_optional"
+        },
+        {
+          "body_bytes": 169,
+          "effective_files": [
+            "src/auth/login.py"
+          ],
+          "heading_path": [
+            "Authentication"
+          ],
+          "id": "b74e0c72a4bdd91b630e0d6e9ad1c8d4eed96ed096a65dedaba37e0f456c955f",
+          "included": true,
+          "matched_files": [
+            "src/auth/login.py"
+          ],
+          "priority": 0,
+          "reason_codes": [],
+          "source": {
+            "end_line": 4,
+            "path": "src/auth/AGENTS.md",
+            "start_line": 1
+          },
+          "state": "included_required"
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "normal/bundle.md": {
+      "bytes": 1234,
+      "sha256": "b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685"
+    },
+    "normal/report.json": {
+      "bytes": 6308,
+      "sha256": "6db49c7082194e49669c06be131012d5c0afde62144c138d09defe9337519c35"
+    },
+    "overflow/bundle.md": {
+      "bytes": 1234,
+      "sha256": "b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685"
+    },
+    "overflow/report.json": {
+      "bytes": 6312,
+      "sha256": "492d91b9bb6406c9b37b7ecf07e70495ca816d662343e1766ea25a5f6abce212"
+    },
+    "tampered/bundle.md": {
+      "bytes": 1234,
+      "sha256": "a71c17392c85cc106735293ba5376c74647ab1ee82edbbc94b5af8e9adea4aff"
+    }
+  },
+  "source_sha256": {
+    "src/contextforge/__init__.py": "9e4fe7edd137a73ee4fa2bb17c99c38cac19f86c96cb196a6fc3d7e7602a8133",
+    "src/contextforge/__main__.py": "da58878f8dbca2320826c41ebf183133dc76f0c41db4b890ea88b8cf04a91ba9",
+    "src/contextforge/checks.py": "5391283a4d29587d222cbc268704c6b62a85628e755c6f9ec898636d42e1497b",
+    "src/contextforge/cli.py": "a050b0528bb1db8c1c9acbf3ca0c10c1af3487b375665f36cd97ec25bd36fd1a",
+    "src/contextforge/cli_inputs.py": "19a3566d6827a5bbc06f601045525a8ff83bc1d87950cf088f57696b8baa2f48",
+    "src/contextforge/config.py": "95f1192e9099d71f9ccc6cd9620bd51f98d214e29c0a4a42c4bc81810819c9da",
+    "src/contextforge/errors.py": "e044fe2bb586ffe0707c74eb5902ce6e3e9df5426bafdb79de2d846c80b30ecd",
+    "src/contextforge/models.py": "0d303968b81f493c36e6fa3b90591d2ec9733b72ded6a7d49079565ec67ef8fc",
+    "src/contextforge/output.py": "386555812784f6b2bb97082cbd1f48e675278ca8a9c968a3739eb4a56262dbc5",
+    "src/contextforge/paths.py": "fef7d0f1ee10809640150c0e84453b972c3dcadccda599c892a0a86b70d693b7",
+    "src/contextforge/py.typed": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "src/contextforge/readers.py": "11ac611268d085c80f41e0dc76396a8b9f9c1bd143328be75eb3cdd2c5f7547f",
+    "src/contextforge/render.py": "5bf2623ac4b46e72f38737a2d59b820d80ab84441489ba0c65e9eed00f30e540",
+    "src/contextforge/report.py": "3dc23395ac692c9791bfc855ef1c7cbd6b5e24d2b3e27e176099ceacfcd901e7",
+    "src/contextforge/scope.py": "b7779e752e82d335182696d348190bfe39dc508f474f03a5bc68e157941f6df9",
+    "src/contextforge/selector.py": "25784d4f8e2e1d85a4deff879529c74d7dc627724d89a6172588b806b33c04f3",
+    "src/contextforge/service.py": "7fdd6e7483e73a2deae51485a03325a5282c70c246c562547ab95f2f9739a18f",
+    "src/contextforge/verify.py": "2c65463671d995b40d27c6b97bef735536eef8c709d91fe4d435df044a449ef7",
+    "examples/login_demo/.contextforge.toml": "4d6ef975598d2a7580e6f90cd19d6455c12edf2a54588901bb7fc402ec3b0674",
+    "examples/login_demo/.github/instructions/python.instructions.md": "a9914775f926af768d3df18d19fea9c36702fe020c508662086380353343e702",
+    "examples/login_demo/AGENTS.md": "95534e952836a68d2fb4fe5ddb338fb1a6db9c768d8d8d92ea04755900d3cdf8",
+    "examples/login_demo/docs/testing.md": "ba5f7a007d009061457e050687208218ccef456b42011789e6650d2c83baf794",
+    "examples/login_demo/src/auth/AGENTS.md": "f4b3d2918de71bfc9a88eb2467be19796e9ecbbaa114db0aa601b5a8ba25c102",
+    "examples/login_demo/src/auth/login.py": "690700592f88ff9bdc0939aaea271959460297dbf5e4bed2560ac5b4acabda48"
+  },
+  "tamper_operation": {
+    "description": "Copy the original bundle; replace the first Source: with SOURCE: (same byte length).",
+    "original_untouched": true,
+    "same_length": true,
+    "changed_bytes": 5
+  },
+  "passed": true
+}

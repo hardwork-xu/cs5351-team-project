@@ -1,0 +1,424 @@
+{
+  "artifacts": {
+    "cases.md": "ed1e23a9f0205056320ee3270b504f36e591fe84e43c456380843b75e1fd9ba7",
+    "response-template.md": "b1066fde41471fb53d6acce1bf4d46e170eaeeab6a9abc3ed67cedced8e7bb86"
+  },
+  "cases": [
+    {
+      "blocks": [
+        {
+          "block": "B01",
+          "end_line": 6,
+          "path": "AGENTS.md",
+          "rule_id": "60663fdd9f29c4bf737883d161545833195c588c3ec82003dbcc13f5cbcf69cb",
+          "start_line": 1,
+          "text_sha256": "75eabb398516ade3b8ec4cb04f4ae5fff724c5e840ac473b982f03d197abeb3f"
+        },
+        {
+          "block": "B02",
+          "end_line": 15,
+          "path": "AGENTS.md",
+          "rule_id": "a934bb94ca0c96d94511861b537039cf203475d9f627227925f65569c5c21b30",
+          "start_line": 7,
+          "text_sha256": "a440a7d86e3a985f1fe1cc534c64dfe027684b37cf9dc6d43235482380353817"
+        },
+        {
+          "block": "B03",
+          "end_line": 19,
+          "path": "AGENTS.md",
+          "rule_id": "c92ca2693aa1e5b039f0b6b395af5399cac1f1b9d7587a3af3e485b42c8b43d7",
+          "start_line": 16,
+          "text_sha256": "603e2c345d4f916c7c9099a3616ef6959d5c46e614500bcb2b2c9e55656c8b74"
+        },
+        {
+          "block": "B04",
+          "end_line": 26,
+          "path": "AGENTS.md",
+          "rule_id": "a0b8226516c3de14ab4894d8667caea0e8d2bc2ecf992dff15b2fc6d23637229",
+          "start_line": 20,
+          "text_sha256": "6f5616bc86cb3c6a393cd473280d04fb170c6d36078cd371fa6f251e3f68c755"
+        },
+        {
+          "block": "B05",
+          "end_line": 37,
+          "path": "AGENTS.md",
+          "rule_id": "7b64c7e9308cc3cfa2ce7ea47494e1b0a17155bf136891175f47b51908afc91c",
+          "start_line": 27,
+          "text_sha256": "acb111b492b2c0a493987d3212294fc871553912dad317887ce986521fc8864a"
+        },
+        {
+          "block": "B06",
+          "end_line": 47,
+          "path": "AGENTS.md",
+          "rule_id": "2dc2043c5724fdc480591beac6fec5e46d2656ffe3c74f45c6e7c872bde268a7",
+          "start_line": 38,
+          "text_sha256": "9d9abd4032b04cf9a75335ad5032c5b182d7486fd0eb4511be8782ad2ab01a38"
+        },
+        {
+          "block": "B07",
+          "end_line": 52,
+          "path": "AGENTS.md",
+          "rule_id": "6e3fa216425865a452d37bcdb08e687dff106ed95bcac287d89dbba937b82c0f",
+          "start_line": 48,
+          "text_sha256": "c0208da445ed55c93ab6f7f698e375e9754279c3e4a47c9e89b9f8a891d9e64c"
+        },
+        {
+          "block": "B08",
+          "end_line": 63,
+          "path": "AGENTS.md",
+          "rule_id": "1729ba105eadc595b276effe8db36e0594de4d064c68d6b90d086cc441cff0a2",
+          "start_line": 53,
+          "text_sha256": "20cfc87e14dc8c6d6e5c2c069dbf35e9b1197a68f001e49d8e41c8b26f012d4c"
+        },
+        {
+          "block": "B09",
+          "end_line": 74,
+          "path": "AGENTS.md",
+          "rule_id": "aec0aed43039da3a399a6b5045ec3f7fd9bf3ab685ec397cb2d7838c6ec4539c",
+          "start_line": 64,
+          "text_sha256": "e31c4be375a4c24ee059235329500998b40cb0d9d2be685ec4399b0a369c96b7"
+        },
+        {
+          "block": "B10",
+          "end_line": 83,
+          "path": "AGENTS.md",
+          "rule_id": "03973fc2c6490ca2366fcf7ad7d9c21e54f3dc8938edd2188c156cc6c4a15f20",
+          "start_line": 75,
+          "text_sha256": "c16e43d0faa2b2e8db4149fef824a3be2425f14e866ee35414a717a1087c2431"
+        },
+        {
+          "block": "B11",
+          "end_line": 87,
+          "path": "AGENTS.md",
+          "rule_id": "55253c3e5b4d3f269afbc5de261f8e2135055f2bbef9e5d2892ce21ac04864aa",
+          "start_line": 84,
+          "text_sha256": "3bd0f008c0e1ccbc521d30aeaa43086266c009395c6c86afb716be1be14c11b6"
+        },
+        {
+          "block": "B12",
+          "end_line": 94,
+          "path": "AGENTS.md",
+          "rule_id": "86ad78f1073fab04903e60efa4a765355aec0a0cfb53cda8edfabeb4276af94e",
+          "start_line": 88,
+          "text_sha256": "519c6dfb68d5ecf37bb080bdd09c17ab5589ca6fbe5752752f97b16e8590404e"
+        },
+        {
+          "block": "B13",
+          "end_line": 105,
+          "path": "AGENTS.md",
+          "rule_id": "4700ff805629b01e39ea317b6ea0c7dc4b0276ed4a5d6106e2860aa7456b302d",
+          "start_line": 95,
+          "text_sha256": "4cb07b52f3e4a66219692ff0198eff743aaab34fc73ee4aa03b1393ba597818d"
+        },
+        {
+          "block": "B14",
+          "end_line": 110,
+          "path": "AGENTS.md",
+          "rule_id": "9e24eda9c82ca6563957075393ca494dd79d1ba016044ca6828cf8847153b1f3",
+          "start_line": 106,
+          "text_sha256": "49928b18aa527add5568397aa9b5d8e2dbf5fc2d44b40caa71f116644cb2efa1"
+        },
+        {
+          "block": "B15",
+          "end_line": 4,
+          "path": "internal/storage/elasticsearch/AGENTS.md",
+          "rule_id": "5662dc1d91930febebf348ff1ca224e3e503a8f79b8b6d8400a8c2027a8c0691",
+          "start_line": 1,
+          "text_sha256": "f28ba720ea625a22623ed8afd3bd2cda638a6429521d75ab23720afbad946198"
+        },
+        {
+          "block": "B16",
+          "end_line": 22,
+          "path": "internal/storage/elasticsearch/AGENTS.md",
+          "rule_id": "b27051cbbe43b61497f19935f2761fcd3c847c87b910d2d26d7d3cfcd911aaef",
+          "start_line": 5,
+          "text_sha256": "004d83e9e822578f570f2996d0846533285b3eb2bebda2aa28ae11de04a98d22"
+        }
+      ],
+      "changed_files": [
+        "internal/storage/metricstore/prometheus/metricstore/reader.go"
+      ],
+      "id": "jg01-fix-promql-escape",
+      "instruction_pin": "e4fd10c97f100cfcdee52fa7815bbd546a36c8e5",
+      "repo_url": "https://github.com/jaegertracing/jaeger",
+      "source_files": [
+        {
+          "bytes": 8897,
+          "path": "AGENTS.md",
+          "sha256": "ae58c4a80cedab532bdc712f49e6cdb50241d954425c27e5b774a4576911fe23"
+        },
+        {
+          "bytes": 1559,
+          "path": "internal/storage/elasticsearch/AGENTS.md",
+          "sha256": "99ef55be60eb4f2829f1f92851d4c285aba705faa3e4d90d52376434c901b839"
+        },
+        {
+          "bytes": 16247,
+          "path": "CONTRIBUTING.md",
+          "sha256": "46a51d270ae3c01fdf57c758e3256f542308d4d0f223a150645a7fc4845230c2"
+        },
+        {
+          "bytes": 6113,
+          "path": "AI_POLICY.md",
+          "sha256": "7f149e45c2ebacd9e16fb5c0e966ed795e20c3994d1955a36d39c06657d5d214"
+        },
+        {
+          "bytes": 9988,
+          "path": "CONTRIBUTING_GUIDELINES.md",
+          "sha256": "0d41776cf42e05789708a2e5c1dc81938dc76de889fb0e0dde1c30bed44af05a"
+        },
+        {
+          "bytes": 6553,
+          "path": "cmd/jaeger/internal/integration/README.md",
+          "sha256": "824c6a4f88885b65ac36bf86a58a1af28e15adaf099c134601eb85fe4013a17d"
+        },
+        {
+          "bytes": 13443,
+          "path": "docs/adr/004-migrating-coverage-gating-to-github-actions.md",
+          "sha256": "81bdfbbbd3c91835b8239c59282d7991b73579cedd556599b568054c7a578ec6"
+        },
+        {
+          "bytes": 7625,
+          "path": "docs/adr/012-unified-elasticsearch-client.md",
+          "sha256": "57ea69b51263a84a5c997dd244e378cd1f453590eab1b08f1975ffbc65afb8b1"
+        },
+        {
+          "bytes": 21519,
+          "path": "internal/storage/elasticsearch/snapshottest/snapshottest.go",
+          "sha256": "2a43a36ff1eff4bf4a1193770dabbfbf555e764bf9b0e9f67053d1ac1423b252"
+        }
+      ],
+      "task": "fix",
+      "task_commit": "19870d188ea8ff5d040943a89491fba680ecbbd3"
+    },
+    {
+      "blocks": [
+        {
+          "block": "B01",
+          "end_line": 6,
+          "path": "AGENTS.md",
+          "rule_id": "60663fdd9f29c4bf737883d161545833195c588c3ec82003dbcc13f5cbcf69cb",
+          "start_line": 1,
+          "text_sha256": "75eabb398516ade3b8ec4cb04f4ae5fff724c5e840ac473b982f03d197abeb3f"
+        },
+        {
+          "block": "B02",
+          "end_line": 15,
+          "path": "AGENTS.md",
+          "rule_id": "a934bb94ca0c96d94511861b537039cf203475d9f627227925f65569c5c21b30",
+          "start_line": 7,
+          "text_sha256": "a440a7d86e3a985f1fe1cc534c64dfe027684b37cf9dc6d43235482380353817"
+        },
+        {
+          "block": "B03",
+          "end_line": 19,
+          "path": "AGENTS.md",
+          "rule_id": "c92ca2693aa1e5b039f0b6b395af5399cac1f1b9d7587a3af3e485b42c8b43d7",
+          "start_line": 16,
+          "text_sha256": "603e2c345d4f916c7c9099a3616ef6959d5c46e614500bcb2b2c9e55656c8b74"
+        },
+        {
+          "block": "B04",
+          "end_line": 26,
+          "path": "AGENTS.md",
+          "rule_id": "a0b8226516c3de14ab4894d8667caea0e8d2bc2ecf992dff15b2fc6d23637229",
+          "start_line": 20,
+          "text_sha256": "6f5616bc86cb3c6a393cd473280d04fb170c6d36078cd371fa6f251e3f68c755"
+        },
+        {
+          "block": "B05",
+          "end_line": 37,
+          "path": "AGENTS.md",
+          "rule_id": "7b64c7e9308cc3cfa2ce7ea47494e1b0a17155bf136891175f47b51908afc91c",
+          "start_line": 27,
+          "text_sha256": "acb111b492b2c0a493987d3212294fc871553912dad317887ce986521fc8864a"
+        },
+        {
+          "block": "B06",
+          "end_line": 47,
+          "path": "AGENTS.md",
+          "rule_id": "2dc2043c5724fdc480591beac6fec5e46d2656ffe3c74f45c6e7c872bde268a7",
+          "start_line": 38,
+          "text_sha256": "9d9abd4032b04cf9a75335ad5032c5b182d7486fd0eb4511be8782ad2ab01a38"
+        },
+        {
+          "block": "B07",
+          "end_line": 52,
+          "path": "AGENTS.md",
+          "rule_id": "6e3fa216425865a452d37bcdb08e687dff106ed95bcac287d89dbba937b82c0f",
+          "start_line": 48,
+          "text_sha256": "c0208da445ed55c93ab6f7f698e375e9754279c3e4a47c9e89b9f8a891d9e64c"
+        },
+        {
+          "block": "B08",
+          "end_line": 63,
+          "path": "AGENTS.md",
+          "rule_id": "1729ba105eadc595b276effe8db36e0594de4d064c68d6b90d086cc441cff0a2",
+          "start_line": 53,
+          "text_sha256": "20cfc87e14dc8c6d6e5c2c069dbf35e9b1197a68f001e49d8e41c8b26f012d4c"
+        },
+        {
+          "block": "B09",
+          "end_line": 74,
+          "path": "AGENTS.md",
+          "rule_id": "aec0aed43039da3a399a6b5045ec3f7fd9bf3ab685ec397cb2d7838c6ec4539c",
+          "start_line": 64,
+          "text_sha256": "e31c4be375a4c24ee059235329500998b40cb0d9d2be685ec4399b0a369c96b7"
+        },
+        {
+          "block": "B10",
+          "end_line": 83,
+          "path": "AGENTS.md",
+          "rule_id": "03973fc2c6490ca2366fcf7ad7d9c21e54f3dc8938edd2188c156cc6c4a15f20",
+          "start_line": 75,
+          "text_sha256": "c16e43d0faa2b2e8db4149fef824a3be2425f14e866ee35414a717a1087c2431"
+        },
+        {
+          "block": "B11",
+          "end_line": 87,
+          "path": "AGENTS.md",
+          "rule_id": "55253c3e5b4d3f269afbc5de261f8e2135055f2bbef9e5d2892ce21ac04864aa",
+          "start_line": 84,
+          "text_sha256": "3bd0f008c0e1ccbc521d30aeaa43086266c009395c6c86afb716be1be14c11b6"
+        },
+        {
+          "block": "B12",
+          "end_line": 94,
+          "path": "AGENTS.md",
+          "rule_id": "86ad78f1073fab04903e60efa4a765355aec0a0cfb53cda8edfabeb4276af94e",
+          "start_line": 88,
+          "text_sha256": "519c6dfb68d5ecf37bb080bdd09c17ab5589ca6fbe5752752f97b16e8590404e"
+        },
+        {
+          "block": "B13",
+          "end_line": 105,
+          "path": "AGENTS.md",
+          "rule_id": "4700ff805629b01e39ea317b6ea0c7dc4b0276ed4a5d6106e2860aa7456b302d",
+          "start_line": 95,
+          "text_sha256": "4cb07b52f3e4a66219692ff0198eff743aaab34fc73ee4aa03b1393ba597818d"
+        },
+        {
+          "block": "B14",
+          "end_line": 110,
+          "path": "AGENTS.md",
+          "rule_id": "9e24eda9c82ca6563957075393ca494dd79d1ba016044ca6828cf8847153b1f3",
+          "start_line": 106,
+          "text_sha256": "49928b18aa527add5568397aa9b5d8e2dbf5fc2d44b40caa71f116644cb2efa1"
+        },
+        {
+          "block": "B15",
+          "end_line": 4,
+          "path": "internal/storage/elasticsearch/AGENTS.md",
+          "rule_id": "5662dc1d91930febebf348ff1ca224e3e503a8f79b8b6d8400a8c2027a8c0691",
+          "start_line": 1,
+          "text_sha256": "f28ba720ea625a22623ed8afd3bd2cda638a6429521d75ab23720afbad946198"
+        },
+        {
+          "block": "B16",
+          "end_line": 22,
+          "path": "internal/storage/elasticsearch/AGENTS.md",
+          "rule_id": "b27051cbbe43b61497f19935f2761fcd3c847c87b910d2d26d7d3cfcd911aaef",
+          "start_line": 5,
+          "text_sha256": "004d83e9e822578f570f2996d0846533285b3eb2bebda2aa28ae11de04a98d22"
+        }
+      ],
+      "changed_files": [
+        "internal/storage/elasticsearch/config/config.go"
+      ],
+      "id": "jg03-refactor-span-options",
+      "instruction_pin": "e4fd10c97f100cfcdee52fa7815bbd546a36c8e5",
+      "repo_url": "https://github.com/jaegertracing/jaeger",
+      "source_files": [
+        {
+          "bytes": 8897,
+          "path": "AGENTS.md",
+          "sha256": "ae58c4a80cedab532bdc712f49e6cdb50241d954425c27e5b774a4576911fe23"
+        },
+        {
+          "bytes": 1559,
+          "path": "internal/storage/elasticsearch/AGENTS.md",
+          "sha256": "99ef55be60eb4f2829f1f92851d4c285aba705faa3e4d90d52376434c901b839"
+        },
+        {
+          "bytes": 16247,
+          "path": "CONTRIBUTING.md",
+          "sha256": "46a51d270ae3c01fdf57c758e3256f542308d4d0f223a150645a7fc4845230c2"
+        },
+        {
+          "bytes": 6113,
+          "path": "AI_POLICY.md",
+          "sha256": "7f149e45c2ebacd9e16fb5c0e966ed795e20c3994d1955a36d39c06657d5d214"
+        },
+        {
+          "bytes": 9988,
+          "path": "CONTRIBUTING_GUIDELINES.md",
+          "sha256": "0d41776cf42e05789708a2e5c1dc81938dc76de889fb0e0dde1c30bed44af05a"
+        },
+        {
+          "bytes": 6553,
+          "path": "cmd/jaeger/internal/integration/README.md",
+          "sha256": "824c6a4f88885b65ac36bf86a58a1af28e15adaf099c134601eb85fe4013a17d"
+        },
+        {
+          "bytes": 13443,
+          "path": "docs/adr/004-migrating-coverage-gating-to-github-actions.md",
+          "sha256": "81bdfbbbd3c91835b8239c59282d7991b73579cedd556599b568054c7a578ec6"
+        },
+        {
+          "bytes": 7625,
+          "path": "docs/adr/012-unified-elasticsearch-client.md",
+          "sha256": "57ea69b51263a84a5c997dd244e378cd1f453590eab1b08f1975ffbc65afb8b1"
+        },
+        {
+          "bytes": 21519,
+          "path": "internal/storage/elasticsearch/snapshottest/snapshottest.go",
+          "sha256": "2a43a36ff1eff4bf4a1193770dabbfbf555e764bf9b0e9f67053d1ac1423b252"
+        }
+      ],
+      "task": "refactor",
+      "task_commit": "6190dc763169ac2e912005c3a365547b0eca2b66"
+    },
+    {
+      "blocks": [
+        {
+          "block": "B01",
+          "end_line": 33,
+          "path": "AGENTS.md",
+          "rule_id": "0d7c63b78d170c8f311658bcded3f2195ea07feaaa5f5fefa30292a44717410b",
+          "start_line": 1,
+          "text_sha256": "895e488bfdb631f6fd33f70ee75a3c45229a676aa9da953fadf109ec940886b2"
+        }
+      ],
+      "changed_files": [
+        "crates/uv-distribution-filename/src/wheel_tag.rs"
+      ],
+      "id": "uv01-fix-wheel-tags",
+      "instruction_pin": "d95987463e77ab664ca3734e99bb05e8028c8452",
+      "repo_url": "https://github.com/astral-sh/uv",
+      "source_files": [
+        {
+          "bytes": 2432,
+          "path": "AGENTS.md",
+          "sha256": "895e488bfdb631f6fd33f70ee75a3c45229a676aa9da953fadf109ec940886b2"
+        }
+      ],
+      "task": "fix",
+      "task_commit": "2003533e14fe76022796ea2373f0f7413fecfabd"
+    }
+  ],
+  "human_labels_collected": false,
+  "implementation": {
+    "src/contextforge/models.py": "3d861a8c4636f1c7640a8a0274d2a5aa6a8ca28671f344ae729cda631b91d0b8",
+    "src/contextforge/paths.py": "a9d77cdb9286744badaeaffe96b097ae4dc617a7a04f0597cc5c2357f8e76038",
+    "src/contextforge/readers.py": "503af15ef0e410083e81f453183258fe715bbaff3e088ff97ae7eca12b9bb1cd",
+    "tools/prepare_human_review.py": "5e6d678a82251586ef67df32b3f3fafccfa9434ed4a04f83c9a74d484c63c3fa"
+  },
+  "inputs": {
+    "provenance.json": "002d95f12356cb28dcd2db133a05a12047f05cbea4cd6f2b1c78efdd96509608",
+    "real_cases.cases.json": "f052f02361e94fd88fbb402812e46451870fbcf9e56dc8777f19f3ba403807f5"
+  },
+  "packet_sha256": "ed1e23a9f0205056320ee3270b504f36e591fe84e43c456380843b75e1fd9ba7",
+  "repository_text_hashes": "UTF-8 with LF line endings; embedded source hashes use exact bytes",
+  "schema_version": 1,
+  "status": "prepared_not_run"
+}

@@ -210,3 +210,46 @@ all six jobs passed, including both evaluations and the clean-wheel demo on
 Ubuntu, Windows and macOS. It verifies code commit `2722e5c8cb7e7a1db812f616362555cf45cb3b9d`.
 The earlier performance number and 14-check acceptance are historical runs,
 not new measurements made during this remediation. Product `src/` is unchanged.
+
+## Post-merge human-review preparation (2026-10-23, Asia/Shanghai)
+
+Base: merged PR #7, commit `6dc003e93c40db9d2185090da7a660898f9f131b`,
+including the teammate's real-case/CI work. This continuation changes preparation
+tooling, tests and documentation only; production `src/` and the frozen real-case
+corpus remain unchanged. The [pilot entrypoint](../evaluation/human_review/README.md)
+contains three tasks, all 33 case-rule blocks, a blank response form and a
+hash/ID manifest. No human study, meeting or teammate test is claimed as completed.
+
+Fresh local checks on macOS 26.6.2 / arm64, Python 3.12.2:
+
+| Check | Observed result |
+| --- | --- |
+| `python -m pytest -q` | **379 passed, 1 skipped**, 5.76 seconds; the skip is the Windows-only junction test. Includes 20 new packet tests. |
+| Synthetic evaluation, 18 cases | Exit 0; zero assertion failures. |
+| Frozen real-repository evaluation, 12 cases | Exit 0; zero assertion failures. Human metrics remain null / `not_collected`. |
+| Packet regeneration | Byte-identical generated files, source-hash/rule-ID traceability and 33 blank responses checked by tests. |
+| `python -m build --wheel` | Passed using the declared isolated setuptools build environment. |
+
+Commands (run inside `XuYixian/`, with the package and dev dependencies installed):
+
+```bash
+python -m pytest -q
+python -m evaluation.run --cases evaluation/cases.json --output .contextforge-output/pilot-synthetic-01
+python -m evaluation.run --cases evaluation/real_cases/real_cases.cases.json --output .contextforge-output/pilot-real-01
+python tools/prepare_human_review.py --output .contextforge-output/human-review-final
+python -m build --wheel
+```
+
+Use new output names when repeating runs. During preparation, independent review
+found a symlink-plus-parent-traversal output-path bypass in the new packet tool.
+It was fixed before publication, with read/write traversal regressions. An initial
+`build --wheel --no-isolation` attempt failed because the clean dev environment did
+not contain setuptools; the standard isolated build above succeeded. No package
+dependency or production safety policy was weakened to obtain a pass.
+
+This is software/preparation evidence only. It is not a new performance measurement,
+browser usability result or human relevance score. The existing path baseline and
+ContextForge coincide on these no-optional-config cases; do not turn this pilot
+into a claim of budget-selector superiority or better downstream model output.
+CI status for this continuation must be checked on its PR, separately from this
+local result and the older successful CI runs above.

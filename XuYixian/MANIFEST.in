@@ -1,6 +1,6 @@
 include README.md requirements-dev.lock
 recursive-include examples *.md *.toml *.py
-recursive-include evaluation *.py *.json *.md
+recursive-include evaluation *.py *.json *.md *.txt
 recursive-include tests *.py
 recursive-include tools *.py *.html *.md
 recursive-include docs *.md
