@@ -22,7 +22,7 @@ Read → scope → check → protect/select → render/report → verify. NFR 1:
 
 ## Slide 4 - Normal end-to-end demonstration (2:10-3:10)
 
-**Fix an authentication function.** Supply task type, changed path, and a 4096-byte budget. Inspect `bundle.md` and `report.json`, then verify the saved pair. Run inside `72610767/`.
+**Fix an authentication function.** Supply task type, changed path, and a 4096-byte budget. Inspect `bundle.md` and `report.json`, then verify the saved pair. Run inside `contextforge/`.
 
 ```bash
 python -m contextforge build --repo examples/login_demo --task fix --changed src/auth/login.py --budget 4096 --out-dir .contextforge-output/presentation-normal

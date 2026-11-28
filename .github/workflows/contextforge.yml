@@ -1,5 +1,5 @@
-# Active CI for the ContextForge implementation in 72610767/.
-# Adapted from 72610767/ci/verify.yml.example (kept as the design template).
+# Active CI for the ContextForge implementation in contextforge/.
+# Adapted from contextforge/ci/verify.yml.example (kept as the design template).
 #
 # Scope split required by the follow-up plan:
 # - Compatibility jobs run functional checks only: pytest, synthetic and
@@ -9,7 +9,7 @@
 #   are not a reference measurement environment.
 # - The full NFR 1 performance contract is accepted only in the
 #   pre-designated reference environment recorded in
-#   72610767/docs/VALIDATION.md (tools/validate.py). If this workflow is
+#   contextforge/docs/VALIDATION.md (tools/validate.py). If this workflow is
 #   ever extended to measure performance, its results must be archived as
 #   environment-specific data, not as the acceptance gate.
 name: ContextForge verification
@@ -17,11 +17,11 @@ name: ContextForge verification
 on:
   pull_request:
     paths:
-      - "72610767/**"
+      - "contextforge/**"
       - ".github/workflows/contextforge.yml"
   push:
     paths:
-      - "72610767/**"
+      - "contextforge/**"
       - ".github/workflows/contextforge.yml"
   workflow_dispatch:
 
@@ -38,7 +38,7 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     defaults:
       run:
-        working-directory: "72610767"
+        working-directory: contextforge
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,7 +63,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     defaults:
       run:
-        working-directory: "72610767"
+        working-directory: contextforge
         shell: bash
     steps:
       - uses: actions/checkout@v4
@@ -98,7 +98,7 @@ jobs:
           "$WPY" -m pip install --disable-pip-version-check "$WHEEL"
           "$WPY" -m contextforge --version
           # The clean venv has no source checkout on its import path, so this
-          # exercises the installed wheel; --repo resolves against 72610767/.
+          # exercises the installed wheel; --repo resolves against contextforge/.
           "$WPY" -m contextforge build \
             --repo examples/login_demo --task fix \
             --changed src/auth/login.py --budget 4096 \
@@ -111,7 +111,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: contextforge-outputs-${{ matrix.os }}
-          path: 72610767/.contextforge-output/
+          path: contextforge/.contextforge-output/
           include-hidden-files: true
           if-no-files-found: warn
       - name: Preserve pytest temp on failure
@@ -119,6 +119,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pytest-tmp-${{ matrix.os }}
-          path: 72610767/.pytest-ci-tmp/
+          path: contextforge/.pytest-ci-tmp/
           include-hidden-files: true
           if-no-files-found: ignore

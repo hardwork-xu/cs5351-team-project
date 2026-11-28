@@ -39,7 +39,7 @@ Research documents and their submission history are available. Product code and 
 
 > Appended by 72610903 without altering the original text above; the September 22 meeting remains unrecorded because it has not been documented as held / 由72610903追加，未改动上文；9 月 22 日组会未见召开记录，不补写。
 
-Solo engineering follow-up completed and recorded in [`72610767/docs/VALIDATION.md`](../../72610767/docs/VALIDATION.md) and [`docs/solo-progress.md`](../solo-progress.md) / 单人技术续作，证据见验证记录与个人进度文件：
+Solo engineering follow-up completed and recorded in [`contextforge/docs/VALIDATION.md`](../../contextforge/docs/VALIDATION.md) and [`docs/solo-progress.md`](../solo-progress.md) / 单人技术续作，证据见验证记录与个人进度文件：
 
 - Windows 11 full acceptance run: 14/14 checks, 346 passed / 6 skipped (reasons recorded), p95 722.018 ms / Windows 完整验收通过。
 - 12 frozen real-repository evaluation cases (next.js, jaeger, uv; pinned commits, licenses and hashes recorded) / 12 个真实仓库冻结评估案例。

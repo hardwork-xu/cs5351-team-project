@@ -24,19 +24,19 @@ class SubmissionPackageTests(unittest.TestCase):
         self.root = Path(self.temporary.name).resolve()
         self.repo = self.root / "repository"
         for relative in (
-            "README.md", "72610767/README.md", "72610767/pyproject.toml",
-            "72610767/MANIFEST.in", "72610767/requirements-dev.lock",
-            "72610767/src/contextforge/__init__.py",
-            "72610767/src/contextforge/__main__.py", "72610767/src/contextforge/py.typed",
-            "72610767/tests/test_example.py", "72610767/evaluation/cases.json",
-            "72610767/evaluation/human_review/response-template.md",
-            "72610767/evaluation/real_cases/third_party/jaeger/LICENSE-APACHE.txt",
-            "72610767/evaluation/real_cases/third_party/jaeger/NOTICE.txt",
-            "72610767/tools/prepare_human_review.py",
-            "72610767/examples/login_demo/AGENTS.md",
-            "72610767/examples/login_demo/.contextforge.toml",
-            "72610767/examples/login_demo/.github/instructions/python.instructions.md",
-            "72610767/docs/ARCHITECTURE.md", "72610767/evidence/summary.json", "docs/final/REPORT.md",
+            "README.md", "contextforge/README.md", "contextforge/pyproject.toml",
+            "contextforge/MANIFEST.in", "contextforge/requirements-dev.lock",
+            "contextforge/src/contextforge/__init__.py",
+            "contextforge/src/contextforge/__main__.py", "contextforge/src/contextforge/py.typed",
+            "contextforge/tests/test_example.py", "contextforge/evaluation/cases.json",
+            "contextforge/evaluation/human_review/response-template.md",
+            "contextforge/evaluation/real_cases/third_party/jaeger/LICENSE-APACHE.txt",
+            "contextforge/evaluation/real_cases/third_party/jaeger/NOTICE.txt",
+            "contextforge/tools/prepare_human_review.py",
+            "contextforge/examples/login_demo/AGENTS.md",
+            "contextforge/examples/login_demo/.contextforge.toml",
+            "contextforge/examples/login_demo/.github/instructions/python.instructions.md",
+            "contextforge/docs/ARCHITECTURE.md", "contextforge/evidence/summary.json", "docs/final/REPORT.md",
             "docs/weekly/week-04.md", "docs/burndown/sprint-1-burndown.csv",
         ):
             self.write(relative, (relative + "\n").encode())
@@ -58,13 +58,13 @@ class SubmissionPackageTests(unittest.TestCase):
             names = set(archive.namelist())
             prefix = self.tool.PREFIX + "/"
             for relative in (
-                "72610767/src/contextforge/py.typed",
-                "72610767/evaluation/human_review/response-template.md",
-                "72610767/evaluation/real_cases/third_party/jaeger/LICENSE-APACHE.txt",
-                "72610767/evaluation/real_cases/third_party/jaeger/NOTICE.txt",
-                "72610767/examples/login_demo/.contextforge.toml",
-                "72610767/examples/login_demo/.github/instructions/python.instructions.md",
-                "72610767/evidence/summary.json", "docs/final/REPORT.md", "docs/weekly/week-04.md",
+                "contextforge/src/contextforge/py.typed",
+                "contextforge/evaluation/human_review/response-template.md",
+                "contextforge/evaluation/real_cases/third_party/jaeger/LICENSE-APACHE.txt",
+                "contextforge/evaluation/real_cases/third_party/jaeger/NOTICE.txt",
+                "contextforge/examples/login_demo/.contextforge.toml",
+                "contextforge/examples/login_demo/.github/instructions/python.instructions.md",
+                "contextforge/evidence/summary.json", "docs/final/REPORT.md", "docs/weekly/week-04.md",
             ):
                 self.assertIn(prefix + relative, names)
                 self.assertEqual(archive.read(prefix + relative), (self.repo / relative).read_bytes())
@@ -96,11 +96,11 @@ class SubmissionPackageTests(unittest.TestCase):
 
     def test_only_allowlisted_material_is_packaged(self):
         excluded = (
-            "72610767/.venv/lib/private.py", "72610767/.contextforge-output/run/secret.json",
-            "72610767/tools/__pycache__/cached.pyc", "72610767/tools/.env",
-            "72610767/tools/private.key", "72610767/tools/credentials.json",
-            "72610767/src/contextforge.egg-info/SOURCES.txt",
-            "72610767/docs/.codex/state.json", "72610767/docs/superpowers/plans/plan.md",
+            "contextforge/.venv/lib/private.py", "contextforge/.contextforge-output/run/secret.json",
+            "contextforge/tools/__pycache__/cached.pyc", "contextforge/tools/.env",
+            "contextforge/tools/private.key", "contextforge/tools/credentials.json",
+            "contextforge/src/contextforge.egg-info/SOURCES.txt",
+            "contextforge/docs/.codex/state.json", "contextforge/docs/superpowers/plans/plan.md",
             "docs/final/.env.example", "docs/final/private.pem", "docs/final/backup.zip",
             ".git/config", "week4_初版方案/src/private.py", "random.py",
         )
@@ -117,7 +117,7 @@ class SubmissionPackageTests(unittest.TestCase):
             "docs/final/cover.PRIVATE.pdf",
             "docs/final/contact.private.json",
             "docs/final/notes.private.folder/reflections.md",
-            "72610767/docs/review.private.md",
+            "contextforge/docs/review.private.md",
         )
         for relative in private:
             self.write(relative, b"SYNTHETIC PRIVATE MATERIAL - DO NOT PACKAGE")
@@ -163,7 +163,7 @@ class SubmissionPackageTests(unittest.TestCase):
         self.assertEqual((output / "keep").read_bytes(), b"untouched")
 
     def test_missing_required_input_publishes_nothing(self):
-        (self.repo / "72610767/pyproject.toml").unlink()
+        (self.repo / "contextforge/pyproject.toml").unlink()
         output = self.root / "missing"
         with self.assertRaises(self.tool.PackageError):
             self.tool.package_submission(self.repo, output)
@@ -180,7 +180,7 @@ class SubmissionPackageTests(unittest.TestCase):
                 self.assertFalse((self.root / "packet").exists())
 
     def test_output_cannot_pollute_selected_source_tree(self):
-        output = self.repo / "72610767/docs/submission"
+        output = self.repo / "contextforge/docs/submission"
         with self.assertRaises(self.tool.PackageError):
             self.tool.package_submission(self.repo, output)
         self.assertFalse(output.exists())
@@ -188,7 +188,7 @@ class SubmissionPackageTests(unittest.TestCase):
     def test_symlink_file_is_rejected_without_reading_target(self):
         target = self.root / "private.md"
         target.write_bytes(b"PRIVATE")
-        link = self.repo / "72610767/docs/link.md"
+        link = self.repo / "contextforge/docs/link.md"
         try:
             link.symlink_to(target)
         except (OSError, NotImplementedError):
@@ -205,7 +205,7 @@ class SubmissionPackageTests(unittest.TestCase):
             self.tool.verify_submission(out)
 
     def test_nested_source_manifest_is_an_ordinary_input_file(self):
-        self.write("72610767/docs/source-manifest.json", b'{"scope":"historical"}\n')
+        self.write("contextforge/docs/source-manifest.json", b'{"scope":"historical"}\n')
         out = self.package()
         self.assertTrue(self.tool.verify_submission(out)["verified"])
 

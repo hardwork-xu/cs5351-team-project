@@ -25,7 +25,7 @@ The original upload's README explicitly excluded some generated material and AGE
 
 Current-run evidence is in [`VALIDATION.md`](VALIDATION.md). `evidence/source-manifest.json` fingerprints executable/test inputs at validation time. Machine-generated timestamps describe this actual run; they are not fabricated historical commits or meetings. The personal implementation burndown is not a whole-team sprint chart.
 
-All published file additions are confined to `72610767/`. The original prototype, member notes, archived topics, shared weekly records and root-level configuration are not changed by this delivery. GitHub Actions is supplied only as an inactive template because activating it would require a file outside the authorized folder.
+All published file additions are confined to `contextforge/`. The original prototype, member notes, archived topics, shared weekly records and root-level configuration are not changed by this delivery. GitHub Actions is supplied only as an inactive template because activating it would require a file outside the authorized folder.
 
 ## Follow-up changes (2026-10-06, branch `feature/cloudwallker-contextforge-followup`)
 

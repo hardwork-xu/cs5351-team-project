@@ -4,7 +4,7 @@
 
 **Team members:** 72610767, 72610903, 72610270, 72610374, 72610560, and 72610640. The repository identifies 72610767 as team leader. The repository uses the six approved student IDs. The private course cover also needs official names and the confirmed team name. This manuscript consolidates technical material and documented repository evidence. Individual biographies, reflections, contribution weights, and missing meeting records remain participant-owned material; their absence is recorded in [TEAM_INPUTS.md](TEAM_INPUTS.md).
 
-**Evidence boundary:** historical measurements below retain their dates and environments. The final integration rerun is recorded separately in [FINAL_VALIDATION.md](../../72610767/docs/FINAL_VALIDATION.md). A prepared protocol is not an executed human study, a repository contribution is not evidence of every planned activity, and this manuscript does not invent either.
+**Evidence boundary:** historical measurements below retain their dates and environments. The final integration rerun is recorded separately in [FINAL_VALIDATION.md](../../contextforge/docs/FINAL_VALIDATION.md). A prepared protocol is not an executed human study, a repository contribution is not evidence of every planned activity, and this manuscript does not invent either.
 
 ## Abstract
 
@@ -62,7 +62,7 @@ Using shared parsing controls one source of experimental variation. If each meth
 
 ### 2.4 Reuse and attribution
 
-The active implementation under `72610767/` extends the team's earlier `week4_初版方案/` prototype. The provenance record identifies the earlier repository commit and describes which modules and tests were inherited. Parser, scope model, conservative selector, and viewer foundations were reused; later work hardened input handling, optimized selection accounting, restored complete demo inputs, bound report and bundle integrity, and improved evaluation evidence. The project therefore presents an evolution of a team artifact, not an independent implementation by one student.
+The active implementation under `contextforge/` extends the team's earlier `week4_初版方案/` prototype. The provenance record identifies the earlier repository commit and describes which modules and tests were inherited. Parser, scope model, conservative selector, and viewer foundations were reused; later work hardened input handling, optimized selection accounting, restored complete demo inputs, bound report and bundle integrity, and improved evaluation evidence. The project therefore presents an evolution of a team artifact, not an independent implementation by one student.
 
 Third-party real-case instruction text is also reused material. The frozen corpus includes sources from Next.js, Jaeger, and uv, with pinned commits, file hashes, license copies, and the applicable NOTICE file. Those upstream maintainers are not course-team contributors, and the team does not claim authorship of their instructions. Including provenance and license material is part of making the benchmark reproducible. It allows a reader to distinguish synthetic policy examples created for this project from verbatim external instructions used to explore realistic source scope.
 
@@ -260,7 +260,7 @@ Available weekly records do not provide complete measured sprint estimates or a 
 
 ### 7.3 Sprint 2 evidence: quality and integration
 
-The ContextForge 0.2 work under `72610767/` adds a self-contained installable implementation and reproducible technical evidence. Issue 6 and PR 7 describe the delivery scope. The validation record captures both successful checks and failures encountered during the work. Missing demo inputs, platform-specific temporary-path handling, and localized Windows subprocess output each produced concrete remediation. Recording such failures provides stronger evidence of engineering practice than presenting only the final green test count.
+The ContextForge 0.2 work under `contextforge/` adds a self-contained installable implementation and reproducible technical evidence. Issue 6 and PR 7 describe the delivery scope. The validation record captures both successful checks and failures encountered during the work. Missing demo inputs, platform-specific temporary-path handling, and localized Windows subprocess output each produced concrete remediation. Recording such failures provides stronger evidence of engineering practice than presenting only the final green test count.
 
 72610903's follow-up adds Windows validation, compatibility CI, twelve pinned real-repository cases, byte-exact source validation, complete excluded-source assertions, and license material. The Windows test-helper fix captures command output as bytes where only the exit code is needed, avoiding an incorrect text-decoding assumption. This is a targeted repair to test infrastructure rather than a change to product semantics. The distinction matters because an environment-specific test warning should not be used as an excuse to weaken the compiler's filesystem safety policy.
 
@@ -380,7 +380,7 @@ A preceding normal-execution run measured a mean of 1159.182 ms and p95 of 1299.
 
 Current real-case totals remain 216,004 bytes for the all-source baseline and 186,870 bytes for both path-only and ContextForge. The neutral comparison and lack of human relevance labels therefore remain unchanged. A separate actual demonstration records exit codes zero, zero, one, zero, two and zero for normal build, normal verification, overflow build, intact-overflow verification, tampered-copy rejection and original-pair re-verification. Its silent video explicitly identifies itself as an actual-output replay. A real viewer screenshot and an evidence-based process-improvement segment accompany the demonstration. These artifacts support reproducibility of the shown behavior; they do not establish a completed human study or authentic sprint attendance.
 
-The prepared delivery includes this manuscript in editable Markdown and LaTeX, an IEEEtran Computer Society journal-layout PDF, eight offline HTML slides with a seven-minute speaking script, a demonstration video, a deterministic source ZIP and per-file integrity hashes. Independent review responses, genuine sprint and meeting records, whole-team burndown, contribution agreements, reflections, biographies and the private team cover remain outstanding participant inputs. The final integration record is available at [Final validation](../../72610767/docs/FINAL_VALIDATION.md).
+The prepared delivery includes this manuscript in editable Markdown and LaTeX, an IEEEtran Computer Society journal-layout PDF, eight offline HTML slides with a seven-minute speaking script, a demonstration video, a deterministic source ZIP and per-file integrity hashes. Independent review responses, genuine sprint and meeting records, whole-team burndown, contribution agreements, reflections, biographies and the private team cover remain outstanding participant inputs. The final integration record is available at [Final validation](../../contextforge/docs/FINAL_VALIDATION.md).
 
 ## 10. Threats to Validity and Limitations
 
@@ -412,7 +412,7 @@ Filesystem checks are conservative but are not a full sandbox. A hostile process
 
 ### 11.1 Reproducing a build
 
-A reviewer should begin with the active `72610767/` implementation, create a fresh Python environment, and install the package and declared development dependencies. Python 3.11 or newer is required. The supplied login demo offers a short deterministic task with explicit changed-file metadata. Each run uses a new output directory. The reviewer can inspect source lines in the report, compare included blocks with the bundle, and then invoke the read-only verifier on the saved pair.
+A reviewer should begin with the active `contextforge/` implementation, create a fresh Python environment, and install the package and declared development dependencies. Python 3.11 or newer is required. The supplied login demo offers a short deterministic task with explicit changed-file metadata. Each run uses a new output directory. The reviewer can inspect source lines in the report, compare included blocks with the bundle, and then invoke the read-only verifier on the saved pair.
 
 The normal demonstration should be followed by two negative demonstrations. With a tiny budget, the build returns a review/overflow outcome while retaining protected content. The intact pair still verifies, and its compilation status remains overflow. In a separate copy, a same-length change to the bundle should cause verification failure. Rechecking the original pair demonstrates that the tamper test did not destroy the baseline evidence. These steps communicate the contract more clearly than an unexplained successful command.
 
@@ -448,11 +448,11 @@ The project also illustrates software-engineering practice through bounded requi
 2. AGENTS.md, [official format documentation](https://agents.md/), accessed 2026-11-13.
 3. GitHub, [Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions), accessed 2026-11-13.
 4. H. Jiang, Q. Wu, C.-Y. Lin, Y. Yang, and L. Qiu, [LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](https://arxiv.org/abs/2310.05736), EMNLP 2023, arXiv:2310.05736.
-5. ContextForge team, [Architecture and requirements](../../72610767/docs/ARCHITECTURE.md), implementation contract.
-6. ContextForge team, [Provenance](../../72610767/docs/PROVENANCE.md), inherited implementation and changes.
-7. ContextForge team, [Validation](../../72610767/docs/VALIDATION.md), dated commands, results, environments, and limitations.
-8. ContextForge team, [Frozen real-case sources](../../72610767/evaluation/real_cases/SOURCES.md), corpus selection, provenance, and licenses.
-9. ContextForge team, [Human-review pilot](../../72610767/evaluation/human_review/README.md), prepared collection protocol.
+5. ContextForge team, [Architecture and requirements](../../contextforge/docs/ARCHITECTURE.md), implementation contract.
+6. ContextForge team, [Provenance](../../contextforge/docs/PROVENANCE.md), inherited implementation and changes.
+7. ContextForge team, [Validation](../../contextforge/docs/VALIDATION.md), dated commands, results, environments, and limitations.
+8. ContextForge team, [Frozen real-case sources](../../contextforge/evaluation/real_cases/SOURCES.md), corpus selection, provenance, and licenses.
+9. ContextForge team, [Human-review pilot](../../contextforge/evaluation/human_review/README.md), prepared collection protocol.
 10. ContextForge team, [GitHub collaboration guide](../../GITHUB-GUIDE.md), review and privacy requirements.
 11. ContextForge team, [Weekly records](../weekly/README.md) and [personal follow-up evidence](../solo-progress.md), repository process evidence.
 12. IEEE, [Publication template selector](https://template-selector.ieee.org/secure/templateSelector/publicationType), select Transactions, IEEE Transactions on Software Engineering, Original Research, then Word or LaTeX as directed by the course.
@@ -461,14 +461,14 @@ The project also illustrates software-engineering practice through bounded requi
 
 | Claim | Inspectable evidence | Interpretation boundary |
 | --- | --- | --- |
-| Selection contract | `72610767/src/contextforge/` and tests | Explicit supported behavior, not universal semantics |
-| Historical acceptance | `72610767/evidence/summary.json`, `commands.json` | Dated source/environment only |
+| Selection contract | `contextforge/src/contextforge/` and tests | Explicit supported behavior, not universal semantics |
+| Historical acceptance | `contextforge/evidence/summary.json`, `commands.json` | Dated source/environment only |
 | Performance | `performance.json`, `perf-durations.json` | Fixed workload, machine-specific |
 | Kernel optimization | `selector-benchmark.json` | Kernel timing, same policy |
 | Real cases | `evaluation/real_cases/` | Pinned selected inputs, no human ground truth |
 | Human pilot | `evaluation/human_review/` | Prepared packet, no inferred responses |
 | Historical CI | [Run 37505404589](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) | Associated code commit only |
-| Current integration | [Final validation](../../72610767/docs/FINAL_VALIDATION.md) | Actual rerun results and source state |
+| Current integration | [Final validation](../../contextforge/docs/FINAL_VALIDATION.md) | Actual rerun results and source state |
 | Participant evidence | [Team inputs](TEAM_INPUTS.md) | Genuine records required |
 
 ## Appendix B. Attribution and AI assistance

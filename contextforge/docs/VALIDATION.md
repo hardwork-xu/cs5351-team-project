@@ -12,7 +12,7 @@ The final local acceptance run **passed all 14 checks**. It started at **2026-10
 
 Evidence: [summary](../evidence/summary.json), [actual commands and sanitized output](../evidence/commands.json), [source SHA-256 manifest](../evidence/source-manifest.json), [synthetic assertions](../evidence/assertions.json). Source hashes apply to source, tests, fixtures and executable tools, not later narrative documentation or generated evidence.
 
-Run from `72610767/`:
+Run from `contextforge/`:
 
 ```bash
 python -m pip install -r requirements-dev.lock
@@ -230,7 +230,7 @@ Fresh local checks on macOS 26.6.2 / arm64, Python 3.12.2:
 | Packet regeneration | Byte-identical generated files, source-hash/rule-ID traceability and 33 blank responses checked by tests. |
 | `python -m build --wheel` | Passed using the declared isolated setuptools build environment. |
 
-Commands (run inside `72610767/`, with the package and dev dependencies installed):
+Commands (run inside `contextforge/`, with the package and dev dependencies installed):
 
 ```bash
 python -m pytest -q

@@ -9,7 +9,7 @@ Every changed_files entry must appear in the recorded changed-path list of the
 case's source commit; the builder refuses otherwise. Cached bytes, snapshot
 pins and case provenance must match the committed frozen manifest. Only a recorded subset of
 each snapshot is carried into the case files, plus every local link target the
-instruction files reference. Run from 72610767/ with the snapshot cache
+instruction files reference. Run from contextforge/ with the snapshot cache
 directory as the argument. One-off builder, not part of the product.
 """
 from __future__ import annotations

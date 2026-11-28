@@ -14,16 +14,16 @@ Actual local viewer output; synthetic demonstration data.
 
 ## Run and submit
 
-The active package is **72610767/**. Use Python 3.11+:
+The active package is **contextforge/**. Use Python 3.11+:
 
 ```bash
-cd 72610767
+cd contextforge
 python -m pip install -e ".[dev]"
 python -m contextforge build --repo examples/login_demo --task fix --changed src/auth/login.py --budget 4096 --out-dir .contextforge-output/quickstart
 python -m contextforge verify --report .contextforge-output/quickstart/report.json --bundle .contextforge-output/quickstart/bundle.md
 ```
 
-Open the [offline viewer](72610767/tools/report_viewer/index.html) and select both generated files. Existing output directories are refused.
+Open the [offline viewer](contextforge/tools/report_viewer/index.html) and select both generated files. Existing output directories are refused.
 
 ```mermaid
 flowchart LR
@@ -39,8 +39,8 @@ flowchart LR
 - [Actual demonstration video and evidence](docs/final/DEMO_VIDEO.md)
 - [Submission instructions](docs/SUBMISSION.md) and [Chinese course checklist](docs/final/SUBMISSION_ZH.md)
 - [Local tests and CI scope](tests/README.md)
-- [Final integration verification](72610767/docs/FINAL_VALIDATION.md)
-- [Human-review forms and result collection](72610767/evaluation/human_review/README.md)
+- [Final integration verification](contextforge/docs/FINAL_VALIDATION.md)
+- [Human-review forms and result collection](contextforge/evaluation/human_review/README.md)
 - [Team inputs still required](docs/final/TEAM_INPUTS.md) and [record corrections](docs/final/RECORD_CORRECTIONS.md)
 
 The integration completes submission tooling and technical materials. Genuine sprint records, independent human responses, contribution agreement, individual reflections and final human approval remain separate course requirements. No absent results are represented as collected.
@@ -50,7 +50,7 @@ Current local verification: **442 tests pass; 14/15 acceptance checks pass**. Th
 ## Historical progress / 历史进展
 
 - Topic confirmed in Week 3 / 第三周已确认选题。
-- **72610903 week6 — 2026-10-07 / 72610903, Week 6.** The personal follow-up extends [PR #7](https://github.com/hardwork-xu/cs5351-team-project/pull/7), retaining the team's implementation and attribution. [`72610767/`](72610767/README.md) is the **single active code entry**. The follow-up adds the Windows test fix, compatibility CI, 12 frozen real-repository cases, byte-exact source validation, complete scope exclusions, and upstream license/NOTICE copies. [GitHub CI](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) passes all six jobs, including real cases on Ubuntu, Windows and macOS with Python 3.12. See [Week 6 contribution](docs/members/week-06-72610903.md), [validation](72610767/docs/VALIDATION.md), and [progress](docs/solo-progress.md) / 个人续作继承团队实现及署名，补齐 Windows 测试修复、跨平台 CI、真实案例及来源校验、许可材料。六个 CI jobs 已真实运行通过，包含三系统真实案例评估；人工评审及真实团队活动仍待完成。
+- **72610903 week6 — 2026-10-07 / 72610903, Week 6.** The personal follow-up extends [PR #7](https://github.com/hardwork-xu/cs5351-team-project/pull/7), retaining the team's implementation and attribution. [`contextforge/`](contextforge/README.md) is the **single active code entry**. The follow-up adds the Windows test fix, compatibility CI, 12 frozen real-repository cases, byte-exact source validation, complete scope exclusions, and upstream license/NOTICE copies. [GitHub CI](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) passes all six jobs, including real cases on Ubuntu, Windows and macOS with Python 3.12. See [Week 6 contribution](docs/members/week-06-72610903.md), [validation](contextforge/docs/VALIDATION.md), and [progress](docs/solo-progress.md) / 个人续作继承团队实现及署名，补齐 Windows 测试修复、跨平台 CI、真实案例及来源校验、许可材料。六个 CI jobs 已真实运行通过，包含三系统真实案例评估；人工评审及真实团队活动仍待完成。
 
 ### Historical snapshot / 历史快照
 
@@ -70,10 +70,10 @@ The three lines above describe the September 21 snapshot. A subsequent meeting r
 
 ## Repository Layout / 仓库结构
 
-Member records and paths in this version use student IDs. Earlier commits retain the paths used at the time. 本版用学号标识成员及其材料，历史提交保留当时的路径。
+Member records use student IDs. The active package lives in `contextforge/`. 成员材料按学号标识，项目源码位于 `contextforge/`。
 
 ```text
-72610767/          Active ContextForge implementation and tests / 活跃实现与测试
+contextforge/          Active ContextForge implementation and tests / 活跃实现与测试
 src/               Pointer to the active implementation / 实现入口指引
 tests/             Pointer to the active tests / 测试入口指引
 docs/

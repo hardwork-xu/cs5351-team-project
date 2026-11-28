@@ -1,0 +1,272 @@
+[
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-c",
+      "import contextforge; print(contextforge.__version__); print(contextforge.__file__)"
+    ],
+    "elapsed_seconds": 0.07229,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "source_import",
+    "passed": true,
+    "stderr": "",
+    "stdout": "0.2.0\nF:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\src\\contextforge\\__init__.py\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--basetemp",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\pytest-temp"
+    ],
+    "elapsed_seconds": 58.04039,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "unit_and_integration_tests",
+    "passed": true,
+    "stderr": "",
+    "stdout": "........................................................................ [ 16%]\n........................................................................ [ 32%]\n.................sss....ss.............................................. [ 48%]\n........................................................................ [ 64%]\n........................................................................ [ 80%]\n.............................................................s.......... [ 96%]\n................                                                       [100%]\n=========================== short test summary info ===========================\nSKIPPED [3] tests\\test_hardening.py:68: POSIX named-pipe fixture required\nSKIPPED [1] tests\\test_hardening.py:120: POSIX symlink fixture required\nSKIPPED [1] tests\\test_hardening.py:128: POSIX symlink fixture required\nSKIPPED [1] tests\\test_security.py:58: symlink creation needs privileges/POSIX here\n442 passed, 6 skipped, 2 subtests passed in 57.06s\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "elapsed_seconds": 1.284355,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "dependency_consistency",
+    "passed": true,
+    "stderr": "",
+    "stdout": "No broken requirements found.\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "evaluation.run",
+      "--cases",
+      "evaluation/cases.json",
+      "--performance",
+      "evaluation/performance_case.json",
+      "--output",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\evaluation"
+    ],
+    "elapsed_seconds": 34.953582,
+    "exit_code": 1,
+    "expected_exit_code": 0,
+    "name": "synthetic_evaluation_and_nfr",
+    "passed": false,
+    "stderr": "ASSERTION FAILURES: see F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\evaluation\\assertions.json\n",
+    "stdout": "evaluated 18 cases -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\evaluation\\metrics.json\nhuman ground-truth metrics remain null: no labels collected (status not_collected)\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "evaluation.run",
+      "--cases",
+      "evaluation/real_cases/real_cases.cases.json",
+      "--output",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\real-evaluation"
+    ],
+    "elapsed_seconds": 1.490507,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "frozen_real_repository_evaluation",
+    "passed": true,
+    "stderr": "",
+    "stdout": "evaluated 12 cases -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\real-evaluation\\metrics.json\nhuman ground-truth metrics remain null: no labels collected (status not_collected)\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "tools/selector_benchmark.py",
+      "--output",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\selector.json"
+    ],
+    "elapsed_seconds": 5.011768,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "selector_equivalence_benchmark",
+    "passed": true,
+    "stderr": "",
+    "stdout": "Saved selector microbenchmark to F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\selector.json\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "tools/report_viewer/generate_examples.py",
+      "--out-dir",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\demos"
+    ],
+    "elapsed_seconds": 4.578971,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "ten_cli_demo_scenarios",
+    "passed": true,
+    "stderr": "",
+    "stdout": "01_login_ok: exit 0 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\01_login_ok\n02_missing_reference: exit 1 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\02_missing_reference\n03_overflow_1byte: exit 1 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\03_overflow_1byte\n04_unknown_glob: exit 1 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\04_unknown_glob\n05_empty_changed: exit 1 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\05_empty_changed\n06_conflict_two_keys: exit 1 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\06_conflict_two_keys\n07_chinese_bom_crlf: exit 0 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\07_chinese_bom_crlf\n08_reference_style: exit 1 -> F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\results\\08_reference_style\n09_illegal_config_glob: exit 2 (expect 2, no artifacts)\n10_existing_output: exit 2 (expect 2, existing bytes preserved)\nwrote F:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\demos\\runs.json (0 failing assertions)\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "contextforge",
+      "build",
+      "--repo",
+      "examples/login_demo",
+      "--task",
+      "fix",
+      "--changed",
+      "src/auth/login.py",
+      "--budget",
+      "4096",
+      "--out-dir",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\login"
+    ],
+    "elapsed_seconds": 0.485748,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "documented_quickstart",
+    "passed": true,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "contextforge",
+      "verify",
+      "--report",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\login\\report.json",
+      "--bundle",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\login\\bundle.md"
+    ],
+    "elapsed_seconds": 0.2788,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "verify_quickstart_pair",
+    "passed": true,
+    "stderr": "",
+    "stdout": "{\"authenticated\": false, \"bundle_bytes\": 1234, \"bundle_sha256\": \"b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685\", \"compilation_status\": \"ok\", \"verified\": true}\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "build",
+      "--outdir",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\dist"
+    ],
+    "elapsed_seconds": 17.044619,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "build_wheel_and_sdist",
+    "passed": true,
+    "stderr": "* Creating isolated environment: venv+pip...\n* Installing packages in isolated environment:\n  - setuptools>=68\n* Getting build dependencies for sdist...\nwarning: no previously-included files matching '__pycache__' found anywhere in distribution\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n* Installed build dependency versions:\n  - setuptools==84.2.1\n* Building sdist...\nwarning: no previously-included files matching '__pycache__' found anywhere in distribution\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n* Building wheel from sdist\n* Creating isolated environment: venv+pip...\n* Installing packages in isolated environment:\n  - setuptools>=68\n* Getting build dependencies for wheel...\nwarning: no previously-included files matching '__pycache__' found anywhere in distribution\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n* Installed build dependency versions:\n  - setuptools==84.2.1\n* Building wheel...\nwarning: no previously-included files matching '__pycache__' found anywhere in distribution\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n",
+    "stdout": "running egg_info\nwriting src\\contextforge.egg-info\\PKG-INFO\nwriting dependency_links to src\\contextforge.egg-info\\dependency_links.txt\nwriting entry points to src\\contextforge.egg-info\\entry_points.txt\nwriting requirements to src\\contextforge.egg-info\\requires.txt\nwriting top-level names to src\\contextforge.egg-info\\top_level.txt\nreading manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nrunning sdist\nrunning egg_info\nwriting src\\contextforge.egg-info\\PKG-INFO\nwriting dependency_links to src\\contextforge.egg-info\\dependency_links.txt\nwriting entry points to src\\contextforge.egg-info\\entry_points.txt\nwriting requirements to src\\contextforge.egg-info\\requires.txt\nwriting top-level names to src\\contextforge.egg-info\\top_level.txt\nreading manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nrunning check\ncreating contextforge-0.2.0\ncreating contextforge-0.2.0\\ci\ncreating contextforge-0.2.0\\docs\ncreating contextforge-0.2.0\\evaluation\ncreating contextforge-0.2.0\\evaluation\\human_review\ncreating contextforge-0.2.0\\evaluation\\real_cases\ncreating contextforge-0.2.0\\evaluation\\real_cases\\third_party\ncreating contextforge-0.2.0\\evaluation\\real_cases\\third_party\\jaeger\ncreating contextforge-0.2.0\\evaluation\\real_cases\\third_party\\nextjs\ncreating contextforge-0.2.0\\evaluation\\real_cases\\third_party\\uv\ncreating contextforge-0.2.0\\examples\\login_demo\ncreating contextforge-0.2.0\\examples\\login_demo\\.github\\instructions\ncreating contextforge-0.2.0\\examples\\login_demo\\docs\ncreating contextforge-0.2.0\\examples\\login_demo\\src\\auth\ncreating contextforge-0.2.0\\src\\contextforge\ncreating contextforge-0.2.0\\src\\contextforge.egg-info\ncreating contextforge-0.2.0\\tests\ncreating contextforge-0.2.0\\tools\ncreating contextforge-0.2.0\\tools\\report_viewer\ncopying files to contextforge-0.2.0...\ncopying MANIFEST.in -> contextforge-0.2.0\ncopying README.md -> contextforge-0.2.0\ncopying pyproject.toml -> contextforge-0.2.0\ncopying requirements-dev.lock -> contextforge-0.2.0\ncopying ci\\verify.yml.example -> contextforge-0.2.0\\ci\ncopying docs\\ARCHITECTURE.md -> contextforge-0.2.0\\docs\ncopying docs\\COURSE_PROGRESS.md -> contextforge-0.2.0\\docs\ncopying docs\\DEMO.md -> contextforge-0.2.0\\docs\ncopying docs\\PROVENANCE.md -> contextforge-0.2.0\\docs\ncopying docs\\TECHNICAL_REPORT.md -> contextforge-0.2.0\\docs\ncopying docs\\VALIDATION.md -> contextforge-0.2.0\\docs\ncopying evaluation\\README.md -> contextforge-0.2.0\\evaluation\ncopying evaluation\\__init__.py -> contextforge-0.2.0\\evaluation\ncopying evaluation\\baselines.py -> contextforge-0.2.0\\evaluation\ncopying evaluation\\cases.json -> contextforge-0.2.0\\evaluation\ncopying evaluation\\labels.schema.json -> contextforge-0.2.0\\evaluation\ncopying evaluation\\performance_case.json -> contextforge-0.2.0\\evaluation\ncopying evaluation\\run.py -> contextforge-0.2.0\\evaluation\ncopying evaluation\\human_review\\README.md -> contextforge-0.2.0\\evaluation\\human_review\ncopying evaluation\\human_review\\cases.md -> contextforge-0.2.0\\evaluation\\human_review\ncopying evaluation\\human_review\\manifest.json -> contextforge-0.2.0\\evaluation\\human_review\ncopying evaluation\\human_review\\response-template.md -> contextforge-0.2.0\\evaluation\\human_review\ncopying evaluation\\real_cases\\SOURCES.md -> contextforge-0.2.0\\evaluation\\real_cases\ncopying evaluation\\real_cases\\provenance.json -> contextforge-0.2.0\\evaluation\\real_cases\ncopying evaluation\\real_cases\\real_cases.cases.json -> contextforge-0.2.0\\evaluation\\real_cases\ncopying evaluation\\real_cases\\third_party\\README.md -> contextforge-0.2.0\\evaluation\\real_cases\\third_party\ncopying evaluation\\real_cases\\third_party\\sources.json -> contextforge-0.2.0\\evaluation\\real_cases\\third_party\ncopying evaluation\\real_cases\\third_party\\jaeger\\LICENSE-APACHE.txt -> contextforge-0.2.0\\evaluation\\real_cases\\third_party\\jaeger\ncopying evaluation\\real_cases\\third_party\\jaeger\\NOTICE.txt -> contextforge-0.2.0\\evaluation\\real_cases\\third_party\\jaeger\ncopying evaluation\\real_cases\\third_party\\nextjs\\LICENSE-MIT.txt -> contextforge-0.2.0\\evaluation\\real_cases\\third_party\\nextjs\ncopying evaluation\\real_cases\\third_party\\uv\\LICENSE-APACHE.txt -> contextforge-0.2.0\\evaluation\\real_cases\\third_party\\uv\ncopying examples\\login_demo\\.contextforge.toml -> contextforge-0.2.0\\examples\\login_demo\ncopying examples\\login_demo\\AGENTS.md -> contextforge-0.2.0\\examples\\login_demo\ncopying examples\\login_demo\\.github\\instructions\\python.instructions.md -> contextforge-0.2.0\\examples\\login_demo\\.github\\instructions\ncopying examples\\login_demo\\docs\\testing.md -> contextforge-0.2.0\\examples\\login_demo\\docs\ncopying examples\\login_demo\\src\\auth\\AGENTS.md -> contextforge-0.2.0\\examples\\login_demo\\src\\auth\ncopying examples\\login_demo\\src\\auth\\login.py -> contextforge-0.2.0\\examples\\login_demo\\src\\auth\ncopying src\\contextforge\\__init__.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\__main__.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\checks.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\cli.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\cli_inputs.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\config.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\errors.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\models.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\output.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\paths.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\py.typed -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\readers.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\render.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\report.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\scope.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\selector.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\service.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge\\verify.py -> contextforge-0.2.0\\src\\contextforge\ncopying src\\contextforge.egg-info\\PKG-INFO -> contextforge-0.2.0\\src\\contextforge.egg-info\ncopying src\\contextforge.egg-info\\SOURCES.txt -> contextforge-0.2.0\\src\\contextforge.egg-info\ncopying src\\contextforge.egg-info\\dependency_links.txt -> contextforge-0.2.0\\src\\contextforge.egg-info\ncopying src\\contextforge.egg-info\\entry_points.txt -> contextforge-0.2.0\\src\\contextforge.egg-info\ncopying src\\contextforge.egg-info\\requires.txt -> contextforge-0.2.0\\src\\contextforge.egg-info\ncopying src\\contextforge.egg-info\\top_level.txt -> contextforge-0.2.0\\src\\contextforge.egg-info\ncopying tests\\test_checks.py -> contextforge-0.2.0\\tests\ncopying tests\\test_cli.py -> contextforge-0.2.0\\tests\ncopying tests\\test_collect_human_review.py -> contextforge-0.2.0\\tests\ncopying tests\\test_config.py -> contextforge-0.2.0\\tests\ncopying tests\\test_demo_artifacts.py -> contextforge-0.2.0\\tests\ncopying tests\\test_evaluation.py -> contextforge-0.2.0\\tests\ncopying tests\\test_evaluation_safety.py -> contextforge-0.2.0\\tests\ncopying tests\\test_final_audit.py -> contextforge-0.2.0\\tests\ncopying tests\\test_hardening.py -> contextforge-0.2.0\\tests\ncopying tests\\test_human_review.py -> contextforge-0.2.0\\tests\ncopying tests\\test_independent_contract.py -> contextforge-0.2.0\\tests\ncopying tests\\test_integrity.py -> contextforge-0.2.0\\tests\ncopying tests\\test_paths.py -> contextforge-0.2.0\\tests\ncopying tests\\test_reader_parse_efficiency.py -> contextforge-0.2.0\\tests\ncopying tests\\test_readers.py -> contextforge-0.2.0\\tests\ncopying tests\\test_real_case_builder.py -> contextforge-0.2.0\\tests\ncopying tests\\test_remediation_r1.py -> contextforge-0.2.0\\tests\ncopying tests\\test_remediation_r2.py -> contextforge-0.2.0\\tests\ncopying tests\\test_remediation_r3_r4.py -> contextforge-0.2.0\\tests\ncopying tests\\test_remediation_r7_matrix.py -> contextforge-0.2.0\\tests\ncopying tests\\test_report.py -> contextforge-0.2.0\\tests\ncopying tests\\test_reproducibility.py -> contextforge-0.2.0\\tests\ncopying tests\\test_scope.py -> contextforge-0.2.0\\tests\ncopying tests\\test_security.py -> contextforge-0.2.0\\tests\ncopying tests\\test_selector.py -> contextforge-0.2.0\\tests\ncopying tests\\test_submission_package.py -> contextforge-0.2.0\\tests\ncopying tools\\build_course_materials.py -> contextforge-0.2.0\\tools\ncopying tools\\build_real_cases.py -> contextforge-0.2.0\\tools\ncopying tools\\collect_human_review.py -> contextforge-0.2.0\\tools\ncopying tools\\package_submission.py -> contextforge-0.2.0\\tools\ncopying tools\\prepare_human_review.py -> contextforge-0.2.0\\tools\ncopying tools\\record_demo.py -> contextforge-0.2.0\\tools\ncopying tools\\selector_benchmark.py -> contextforge-0.2.0\\tools\ncopying tools\\validate.py -> contextforge-0.2.0\\tools\ncopying tools\\report_viewer\\README.md -> contextforge-0.2.0\\tools\\report_viewer\ncopying tools\\report_viewer\\generate_examples.py -> contextforge-0.2.0\\tools\\report_viewer\ncopying tools\\report_viewer\\index.html -> contextforge-0.2.0\\tools\\report_viewer\nWriting contextforge-0.2.0\\setup.cfg\nCreating tar archive\nremoving 'contextforge-0.2.0' (and everything under it)\nrunning egg_info\nwriting src\\contextforge.egg-info\\PKG-INFO\nwriting dependency_links to src\\contextforge.egg-info\\dependency_links.txt\nwriting entry points to src\\contextforge.egg-info\\entry_points.txt\nwriting requirements to src\\contextforge.egg-info\\requires.txt\nwriting top-level names to src\\contextforge.egg-info\\top_level.txt\nreading manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nrunning bdist_wheel\nrunning build\nrunning build_py\ncreating build\\lib\\contextforge\ncopying src\\contextforge\\checks.py -> build\\lib\\contextforge\ncopying src\\contextforge\\cli.py -> build\\lib\\contextforge\ncopying src\\contextforge\\cli_inputs.py -> build\\lib\\contextforge\ncopying src\\contextforge\\config.py -> build\\lib\\contextforge\ncopying src\\contextforge\\errors.py -> build\\lib\\contextforge\ncopying src\\contextforge\\models.py -> build\\lib\\contextforge\ncopying src\\contextforge\\output.py -> build\\lib\\contextforge\ncopying src\\contextforge\\paths.py -> build\\lib\\contextforge\ncopying src\\contextforge\\readers.py -> build\\lib\\contextforge\ncopying src\\contextforge\\render.py -> build\\lib\\contextforge\ncopying src\\contextforge\\report.py -> build\\lib\\contextforge\ncopying src\\contextforge\\scope.py -> build\\lib\\contextforge\ncopying src\\contextforge\\selector.py -> build\\lib\\contextforge\ncopying src\\contextforge\\service.py -> build\\lib\\contextforge\ncopying src\\contextforge\\verify.py -> build\\lib\\contextforge\ncopying src\\contextforge\\__init__.py -> build\\lib\\contextforge\ncopying src\\contextforge\\__main__.py -> build\\lib\\contextforge\nrunning egg_info\nwriting src\\contextforge.egg-info\\PKG-INFO\nwriting dependency_links to src\\contextforge.egg-info\\dependency_links.txt\nwriting entry points to src\\contextforge.egg-info\\entry_points.txt\nwriting requirements to src\\contextforge.egg-info\\requires.txt\nwriting top-level names to src\\contextforge.egg-info\\top_level.txt\nreading manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\contextforge.egg-info\\SOURCES.txt'\ncopying src\\contextforge\\py.typed -> build\\lib\\contextforge\ninstalling to build\\bdist.win-amd64\\wheel\nrunning install\nrunning install_lib\ncreating build\\bdist.win-amd64\\wheel\ncreating build\\bdist.win-amd64\\wheel\\contextforge\ncopying build\\lib\\contextforge\\checks.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\cli.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\cli_inputs.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\config.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\errors.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\models.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\output.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\paths.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\py.typed -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\readers.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\render.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\report.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\scope.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\selector.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\service.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\verify.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\__init__.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\ncopying build\\lib\\contextforge\\__main__.py -> build\\bdist.win-amd64\\wheel\\.\\contextforge\nrunning install_egg_info\nCopying src\\contextforge.egg-info to build\\bdist.win-amd64\\wheel\\.\\contextforge-0.2.0-py3.12.egg-info\nrunning install_scripts\ncreating build\\bdist.win-amd64\\wheel\\contextforge-0.2.0.dist-info\\WHEEL\ncreating 'F:\\\\codex��Ŀ\\\\�о���\\\\cs5351-team-project\\\\contextforge\\\\.contextforge-output\\\\final-optimized\\\\dist\\\\.tmp-494yqhew\\\\contextforge-0.2.0-py3-none-any.whl' and adding 'build\\\\bdist.win-amd64\\\\wheel' to it\nadding 'contextforge/__init__.py'\nadding 'contextforge/__main__.py'\nadding 'contextforge/checks.py'\nadding 'contextforge/cli.py'\nadding 'contextforge/cli_inputs.py'\nadding 'contextforge/config.py'\nadding 'contextforge/errors.py'\nadding 'contextforge/models.py'\nadding 'contextforge/output.py'\nadding 'contextforge/paths.py'\nadding 'contextforge/py.typed'\nadding 'contextforge/readers.py'\nadding 'contextforge/render.py'\nadding 'contextforge/report.py'\nadding 'contextforge/scope.py'\nadding 'contextforge/selector.py'\nadding 'contextforge/service.py'\nadding 'contextforge/verify.py'\nadding 'contextforge-0.2.0.dist-info/METADATA'\nadding 'contextforge-0.2.0.dist-info/WHEEL'\nadding 'contextforge-0.2.0.dist-info/entry_points.txt'\nadding 'contextforge-0.2.0.dist-info/top_level.txt'\nadding 'contextforge-0.2.0.dist-info/RECORD'\nremoving build\\bdist.win-amd64\\wheel\nSuccessfully built contextforge-0.2.0.tar.gz and contextforge-0.2.0-py3-none-any.whl\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.venv\\Scripts\\python.exe",
+      "-m",
+      "venv",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\clean-env"
+    ],
+    "elapsed_seconds": 10.404469,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "create_clean_environment",
+    "passed": true,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "command": [
+      "<PROJECT>\\.contextforge-output\\final-optimized\\clean-env\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "--isolated",
+      "install",
+      "--disable-pip-version-check",
+      "--timeout",
+      "15",
+      "--retries",
+      "1",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\dist\\contextforge-0.2.0-py3-none-any.whl"
+    ],
+    "elapsed_seconds": 5.346551,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "install_built_wheel",
+    "passed": true,
+    "stderr": "",
+    "stdout": "Processing f:\\codex��Ŀ\\�о���\\cs5351-team-project\\contextforge\\.contextforge-output\\final-optimized\\dist\\contextforge-0.2.0-py3-none-any.whl\nCollecting markdown-it-py<5,>=4.2 (from contextforge==0.2.0)\n  Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)\nCollecting PyYAML<7,>=6.0.3 (from contextforge==0.2.0)\n  Using cached pyyaml-6.0.3-cp312-cp312-win_amd64.whl.metadata (2.4 kB)\nCollecting mdurl~=0.1 (from markdown-it-py<5,>=4.2->contextforge==0.2.0)\n  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)\nUsing cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)\nUsing cached pyyaml-6.0.3-cp312-cp312-win_amd64.whl (154 kB)\nUsing cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)\nInstalling collected packages: PyYAML, mdurl, markdown-it-py, contextforge\nSuccessfully installed PyYAML-6.0.3 contextforge-0.2.0 markdown-it-py-4.3.0 mdurl-0.1.2\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.contextforge-output\\final-optimized\\clean-env\\Scripts\\python.exe",
+      "-m",
+      "contextforge",
+      "--version"
+    ],
+    "elapsed_seconds": 0.255539,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "installed_wheel_version",
+    "passed": true,
+    "stderr": "",
+    "stdout": "contextforge 0.2.0\n"
+  },
+  {
+    "command": [
+      "<PROJECT>\\.contextforge-output\\final-optimized\\clean-env\\Scripts\\python.exe",
+      "-m",
+      "contextforge",
+      "build",
+      "--repo",
+      "<PROJECT>\\examples\\login_demo",
+      "--task",
+      "fix",
+      "--changed",
+      "src/auth/login.py",
+      "--budget",
+      "4096",
+      "--out-dir",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\wheel-login"
+    ],
+    "elapsed_seconds": 0.521074,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "installed_wheel_compile",
+    "passed": true,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "command": [
+      "<PROJECT>\\.contextforge-output\\final-optimized\\clean-env\\Scripts\\python.exe",
+      "-m",
+      "contextforge",
+      "verify",
+      "--report",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\wheel-login\\report.json",
+      "--bundle",
+      "<PROJECT>\\.contextforge-output\\final-optimized\\wheel-login\\bundle.md"
+    ],
+    "elapsed_seconds": 0.295004,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "installed_wheel_verify",
+    "passed": true,
+    "stderr": "",
+    "stdout": "{\"authenticated\": false, \"bundle_bytes\": 1234, \"bundle_sha256\": \"b22d2de7b8c0773d57bed9d4910104644027bc4baa4d7c173b1400966cafc685\", \"compilation_status\": \"ok\", \"verified\": true}\n"
+  }
+]

@@ -22,8 +22,8 @@
 
 ## 技术材料的使用
 
-1. 从仓库根目录进入 `72610767/`，按 README 建立环境并安装；不要提交或复制虚拟环境。
-2. 运行单元测试、合成评估、真实案例评估、完整验收与干净安装验证。具体本轮结果见 [最终验证](../../72610767/docs/FINAL_VALIDATION.md)。
+1. 从仓库根目录进入 `contextforge/`，按 README 建立环境并安装；不要提交或复制虚拟环境。
+2. 运行单元测试、合成评估、真实案例评估、完整验收与干净安装验证。具体本轮结果见 [最终验证](../../contextforge/docs/FINAL_VALIDATION.md)。
 3. 正常演示使用新输出目录，检查 `bundle.md` 和 `report.json`，再执行 `verify`。
 4. 极小预算的受保护内容完整保留，`build` 返回 1；这与参数/致命错误返回 2 不同。完整 overflow 配对仍可 `verify` 成功。
 5. 修改独立副本的 bundle，观察校验失败；保留原始配对并再次校验。
@@ -41,7 +41,7 @@ PR 11 的原始周报存在命令、退出码和合并时间线的不一致，�
 
 ## 私下提交组装顺序
 
-1. 使用已生成的 IEEEtran Computer Society journal 排版 PDF，并保留 Markdown 与 LaTeX 可编辑源；需要修改时运行 `python 72610767/tools/build_course_materials.py` 后用 XeLaTeX 编译。
+1. 使用已生成的 IEEEtran Computer Society journal 排版 PDF，并保留 Markdown 与 LaTeX 可编辑源；需要修改时运行 `python contextforge/tools/build_course_materials.py` 后用 XeLaTeX 编译。
 2. 在本地私下版本补团队封面、真实 sprint 记录、图表、个人声明与反思。
 3. 生成并逐页检查 PDF，核对 150 词摘要、正文计数、图表和参考链接。
 4. 按七分钟讲稿排练，结合已生成的真实 CLI/查看器输出回放视频；若重新录屏，屏幕中不要出现私人路径、账号通知或密钥。

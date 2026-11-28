@@ -11,7 +11,7 @@
 <p>Read → scope → check → protect/select → render/report → verify. NFR 1: p95 ≤ 1 second, fixed 100-file/1 MiB corpus. NFR 2: byte-identical artifacts in 30 repeats.</p>
 <details><summary>Speaker notes</summary><p><strong>Speaker:</strong> “The pipeline separates reading, scope resolution, checks, selection, and reporting. Local deterministic processing avoids network and model dependencies. For performance, we defined a fixed one-hundred-file, one-MiB workload, with five warm-ups and thirty measured runs. For reproducibility, unchanged inputs must produce identical bundle and report bytes. Every decision carries its original source path and lines. These requirements influenced the architecture: stable ordering, bounded reads, exact rendered-byte accounting, and a structured report alongside the readable bundle.”</p>
 </details></section><section class="slide"><h2>Slide 4 - Normal end-to-end demonstration (2:10-3:10)</h2>
-<p><strong>Fix an authentication function.</strong> Supply task type, changed path, and a 4096-byte budget. Inspect <code>bundle.md</code> and <code>report.json</code>, then verify the saved pair. Run inside <code>72610767/</code>.</p>
+<p><strong>Fix an authentication function.</strong> Supply task type, changed path, and a 4096-byte budget. Inspect <code>bundle.md</code> and <code>report.json</code>, then verify the saved pair. Run inside <code>contextforge/</code>.</p>
 <pre><code class="language-bash">python -m contextforge build --repo examples/login_demo --task fix --changed src/auth/login.py --budget 4096 --out-dir .contextforge-output/presentation-normal
 python -m contextforge verify --report .contextforge-output/presentation-normal/report.json --bundle .contextforge-output/presentation-normal/bundle.md
 </code></pre>

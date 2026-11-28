@@ -4,7 +4,7 @@ ContextForge builds a task-specific instruction bundle for a coding agent, with 
 
 中文简介：输入“准备做什么、改哪些文件、允许多大篇幅”，工具整理项目中的 agent instructions。必需规则和判断不清的规则优先保留；每项决定都能查回原文件。它不是聊天机器人，也不会自动修改被分析的项目。
 
-This is the self-contained **0.2.0 implementation** in `72610767/` for CS5351. It extends the team's existing `week4_初版方案/` prototype; it is not a claim that all code was newly written by one member. All original member files remain outside this folder, unchanged.
+This is the self-contained **0.2.0 implementation** in `contextforge/` for CS5351. It extends the team's existing `week4_初版方案/` prototype; it is not a claim that all code was newly written by one member. All original member files remain outside this folder, unchanged.
 
 ## Start here
 
@@ -21,7 +21,7 @@ This is the self-contained **0.2.0 implementation** in `72610767/` for CS5351. I
 
 ## Install and run
 
-Use Python **3.11 or newer**. Run these commands inside `72610767/`:
+Use Python **3.11 or newer**. Run these commands inside `contextforge/`:
 
 ```bash
 python3 -m venv .venv

@@ -29,7 +29,7 @@ The tamper case changes only a copy: the first `Source:` becomes `SOURCE:` witho
 
 ## 重新采集 / Collect a fresh run
 
-使用 Python 3.11+，先按 [应用 README](../../72610767/README.md) 安装依赖。进入 `72610767/` 后运行：
+使用 Python 3.11+，先按 [应用 README](../../contextforge/README.md) 安装依赖。进入 `contextforge/` 后运行：
 
 ```text
 python tools/record_demo.py --output .contextforge-output/demo-replay-01
@@ -68,7 +68,7 @@ Rendering needs Pillow, ffmpeg/libx264 and a monospace TrueType font. `--replay`
 
 The final regression result is **442 passed, 6 skipped, 2 subtests passed**. Each run compares 35 bundle/report pairs, including five warm-ups and thirty timed processes; hashes are identical within and across both runs. The reader's 200 → 100 calls exclude the six checking-stage calls: total profiled CommonMark calls are 206 → 106. These are observed local results, not a universal speedup or a passed latency contract.
 
-数据来自 `final-reference` 与 `final-optimized` 的真实记录，已公开保存至 [attempts.json](../../72610767/evidence/final/attempts.json)、[最终性能数据](../../72610767/evidence/final/evaluation/performance.json) 和 [最终测试摘要](../../72610767/evidence/final/summary.json)。解释及范围见 [最终验证](../../72610767/docs/FINAL_VALIDATION.md)。
+数据来自 `final-reference` 与 `final-optimized` 的真实记录，已公开保存至 [attempts.json](../../contextforge/evidence/final/attempts.json)、[最终性能数据](../../contextforge/evidence/final/evaluation/performance.json) 和 [最终测试摘要](../../contextforge/evidence/final/summary.json)。解释及范围见 [最终验证](../../contextforge/docs/FINAL_VALIDATION.md)。
 
 合成时使用下列形式的 ffmpeg 命令；`process-card.png` 是上述真实数据排版后的本地卡片，须先生成，不能用此命令替代数据采集或直接声称重跑了评估。
 

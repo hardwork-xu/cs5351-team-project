@@ -101,7 +101,7 @@ metrics therefore remain `null` (`not_collected`).
 
 ## Rerun
 
-From `72610767/` (Python 3.11+, package installed):
+From `contextforge/` (Python 3.11+, package installed):
 
 ```bash
 python -m evaluation.run \

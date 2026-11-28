@@ -55,7 +55,7 @@ The report uses IEEEtran's Computer Society journal layout, with editable Markdo
 
 ## Reproduction
 
-From `72610767/`, install the declared dependencies in Python 3.11+ and use a new output directory:
+From `contextforge/`, install the declared dependencies in Python 3.11+ and use a new output directory:
 
 ```text
 python -m pip install -r requirements-dev.lock

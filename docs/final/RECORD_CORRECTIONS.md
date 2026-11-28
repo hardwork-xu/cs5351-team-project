@@ -15,7 +15,7 @@ python -m contextforge verify --report .contextforge-output/smoke-normal/report.
 
 Outputs are `bundle.md` and `report.json`. Build returns 0 normally, 1 for a completed overflow/needs-review result, and 2 for a fatal input/configuration/security/write error. An intact overflow pair verifies successfully with exit 0 while retaining `compilation_status: overflow`. A changed bundle is rejected with exit 2.
 
-These are the actual interface and expected outcomes. They do not prove which commands 72610640 previously ran. His original command/exit-code statements need original logs or his confirmation; no past test result is inferred from a corrected command. The fresh integration checks are separately recorded in [FINAL_VALIDATION](../../72610767/docs/FINAL_VALIDATION.md).
+These are the actual interface and expected outcomes. They do not prove which commands 72610640 previously ran. His original command/exit-code statements need original logs or his confirmation; no past test result is inferred from a corrected command. The fresh integration checks are separately recorded in [FINAL_VALIDATION](../../contextforge/docs/FINAL_VALIDATION.md).
 
 ## Verified GitHub timeline
 

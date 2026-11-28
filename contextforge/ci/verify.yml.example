@@ -1,4 +1,4 @@
-# TEMPLATE ONLY: files in 72610767/ci/ are not executed by GitHub Actions.
+# TEMPLATE ONLY: files in contextforge/ci/ are not executed by GitHub Actions.
 # Activation requires a separately authorized repository-root change:
 # copy this file to .github/workflows/contextforge.yml.
 name: ContextForge verification
@@ -6,11 +6,11 @@ name: ContextForge verification
 on:
   pull_request:
     paths:
-      - "72610767/**"
+      - "contextforge/**"
       - ".github/workflows/contextforge.yml"
   push:
     paths:
-      - "72610767/**"
+      - "contextforge/**"
       - ".github/workflows/contextforge.yml"
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     defaults:
       run:
-        working-directory: "72610767"
+        working-directory: contextforge
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: "72610767"
+        working-directory: contextforge
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,5 +62,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: synthetic-evaluation
-          path: 72610767/.contextforge-output/ci-evaluation/
+          path: contextforge/.contextforge-output/ci-evaluation/
           include-hidden-files: true

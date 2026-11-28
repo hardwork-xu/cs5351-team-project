@@ -22,19 +22,19 @@ MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_TOTAL_BYTES = 128 * 1024 * 1024
 MAX_FILES = 2000
 DIRECTORIES = (
-    "72610767/src", "72610767/tests", "72610767/evaluation", "72610767/tools",
-    "72610767/examples", "72610767/docs", "72610767/evidence", "72610767/ci", "docs",
+    "contextforge/src", "contextforge/tests", "contextforge/evaluation", "contextforge/tools",
+    "contextforge/examples", "contextforge/docs", "contextforge/evidence", "contextforge/ci", "docs",
 )
 REQUIRED = (
-    "72610767/README.md", "72610767/pyproject.toml", "72610767/MANIFEST.in",
-    "72610767/requirements-dev.lock", "72610767/src/contextforge/__init__.py",
-    "72610767/src/contextforge/__main__.py", "72610767/evaluation/cases.json",
-    "72610767/examples/login_demo/AGENTS.md",
+    "contextforge/README.md", "contextforge/pyproject.toml", "contextforge/MANIFEST.in",
+    "contextforge/requirements-dev.lock", "contextforge/src/contextforge/__init__.py",
+    "contextforge/src/contextforge/__main__.py", "contextforge/evaluation/cases.json",
+    "contextforge/examples/login_demo/AGENTS.md",
 )
 TOP_FILES = (
-    "README.md", "README_ZH.md", "GITHUB-GUIDE.md", "72610767/README.md",
-    "72610767/README_ZH.md", "72610767/pyproject.toml", "72610767/MANIFEST.in",
-    "72610767/requirements-dev.lock", "72610767/.gitignore",
+    "README.md", "README_ZH.md", "GITHUB-GUIDE.md", "contextforge/README.md",
+    "contextforge/README_ZH.md", "contextforge/pyproject.toml", "contextforge/MANIFEST.in",
+    "contextforge/requirements-dev.lock", "contextforge/.gitignore",
     ".gitignore", ".github/workflows/contextforge.yml",
     "docs/final/viewer.png",  # Reviewed synthetic screenshot; not arbitrary images.
     # These existing member records have no suffix. Keep their attribution via
@@ -136,11 +136,11 @@ def _package_readme() -> bytes:
 
 This package contains the maintained compiler, tests, frozen evaluation inputs,
 third-party licenses, human-review materials and available course documents.
-The active implementation is **72610767/**. Preserve that directory layout.
+The active implementation is **contextforge/**. Preserve that directory layout.
 
 ## Install and verify
 
-Python 3.11+ is required. From `72610767/`:
+Python 3.11+ is required. From `contextforge/`:
 
 ```text
 python -m venv .venv
@@ -160,14 +160,14 @@ python -m evaluation.run --cases evaluation/real_cases/real_cases.cases.json --o
 
 Use a new output directory for every rerun. For pinned development dependencies,
 install `requirements-dev.lock` before installing the package. See
-[the application README](72610767/README.md) for command exit codes and limits.
+[the application README](contextforge/README.md) for command exit codes and limits.
 
 ## Contents and status
 
 - [Final course materials](docs/final/), when supplied in the source checkout.
 - [Packaging instructions](docs/SUBMISSION.md).
-- [Human-review packet](72610767/evaluation/human_review/README.md).
-- [Course requirements and remaining human work](72610767/docs/COURSE_PROGRESS.md).
+- [Human-review packet](contextforge/evaluation/human_review/README.md).
+- [Course requirements and remaining human work](contextforge/docs/COURSE_PROGRESS.md).
 - `source-manifest.json`: every packaged file's exact byte count and SHA-256.
 
 Human review, personal reflections, meeting attendance and academic submission

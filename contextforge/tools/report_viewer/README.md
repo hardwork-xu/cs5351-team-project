@@ -6,7 +6,7 @@ This single HTML page displays a manually selected `report.json` and `bundle.md`
 
 ## Open a result
 
-Run these commands from the `72610767/` directory after [installation](../../README.md):
+Run these commands from the `contextforge/` directory after [installation](../../README.md):
 
 ```bash
 python -m contextforge build \

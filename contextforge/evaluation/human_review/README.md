@@ -86,7 +86,7 @@ After real submissions, the collection tool below reports exact four-state agree
 
 ## 6. Collect original responses and compare labels
 
-No completed human responses ship with this project. The collection tool and its synthetic tests do not constitute a human study. After both reviewers actually finish, run from `72610767/`:
+No completed human responses ship with this project. The collection tool and its synthetic tests do not constitute a human study. After both reviewers actually finish, run from `contextforge/`:
 
 ```bash
 python tools/collect_human_review.py --reviewer-a private/reviewer-a.md --reviewer-b private/reviewer-b.md --output .contextforge-output/review-01
@@ -114,7 +114,7 @@ Only the three reviewed cases receive supplied-label metrics; the other nine rem
 
 ## Reproduce the prepared packet — optional
 
-With the package installed, run from `72610767/`:
+With the package installed, run from `contextforge/`:
 
 ```bash
 python tools/prepare_human_review.py --output .contextforge-output/human-review-01

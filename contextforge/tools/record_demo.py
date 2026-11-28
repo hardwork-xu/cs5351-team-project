@@ -115,7 +115,7 @@ def record(project, python, output):
     evidence = {"schema_version": 1, "recorded_utc": datetime.now(timezone.utc).isoformat(),
                 "kind": "actual CLI execution evidence for an output replay; not a screen recording",
                 "input": "repository synthetic login_demo; no production or personal data",
-                "command_working_directory": "72610767", "run_path_placeholder": "<RUN>",
+                "command_working_directory": "contextforge", "run_path_placeholder": "<RUN>",
                 "commands": records, "reports": reports, "artifacts": artifacts,
                 "source_sha256": source_hashes,
                 "tamper_operation": {"description": "Copy the original bundle; replace the first Source: with SOURCE: (same byte length).",

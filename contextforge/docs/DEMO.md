@@ -1,6 +1,6 @@
 # Five-minute demonstration
 
-Run all commands inside `72610767/` after the README installation. The two example `AGENTS.md` files are synthetic compiler inputs, not instructions for the rest of this course repository. The small `login.py` is a fixture, not a production authentication service.
+Run all commands inside `contextforge/` after the README installation. The two example `AGENTS.md` files are synthetic compiler inputs, not instructions for the rest of this course repository. The small `login.py` is a fixture, not a production authentication service.
 
 ## 1. Explain the problem — 30 seconds
 

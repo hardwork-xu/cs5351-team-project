@@ -6,7 +6,7 @@ It builds on the team's earlier `week4_初版方案` harness; this copy adds saf
 materialization, input validation, an exact NFR corpus, and enforced performance
 and determinism checks. Historical results are not results for this copy.
 
-## Run from `72610767/`
+## Run from `contextforge/`
 
 ```bash
 python -m evaluation.run --cases evaluation/cases.json \

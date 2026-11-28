@@ -121,7 +121,7 @@ not the compiler's default policy label. Add a short reason for every answer;
 Chinese reasons are welcome. Blank means unfinished, not irrelevant or uncertain.
 
 Upstream content retains its original licenses and notices. See the existing
-[license copies](https://github.com/hardwork-xu/cs5351-team-project/blob/main/72610767/evaluation/real_cases/third_party/README.md). The frozen JSON corpus
+[license copies](https://github.com/hardwork-xu/cs5351-team-project/blob/main/contextforge/evaluation/real_cases/third_party/README.md). The frozen JSON corpus
 contains the source/reference file bytes; the links below identify each pinned file.
 """
     ]
