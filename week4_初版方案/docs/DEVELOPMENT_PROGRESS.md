@@ -13,7 +13,7 @@ The current working directory `F:\cs5351` is the **开发工具 handoff package*
 
 Files the startup prompt asks to read that are **absent here** (so could not be preserved/merged):
 `AGENTS.md`, `README.md`, `GITHUB-GUIDE.md`, `docs/topic-selection.md`,
-`week3_zheng shitao/ContextForge_待确认落实方案.md`, and any prior src/tests/lock files.
+`week3_72610903/ContextForge_待确认落实方案.md`, and any prior src/tests/lock files.
 
 Consequences recorded honestly:
 - There was **no pre-existing git repo**; `git status` initially failed with "not a git repository".

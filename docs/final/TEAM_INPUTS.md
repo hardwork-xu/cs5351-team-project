@@ -1,11 +1,11 @@
 # Participant-owned material for the course submission
 
-This file identifies the remaining inputs; it is not a completed team declaration. Do not infer equal effort, invent hours, or fill first-person reflections on behalf of another student. Keep student IDs in the private course-submission cover, outside GitHub.
+This file identifies the remaining inputs; it is not a completed team declaration. Do not infer equal effort, invent hours, or fill first-person reflections on behalf of another student. Use the six approved student IDs here and keep official names in the private course-submission cover.
 
 ## Administrative cover
 
 - Confirmed team name and course project number.
-- Official student names and student IDs for the private submission only.
+- Match the six student IDs to official names on the private course-submission cover.
 - Confirmed submission date, session, and portal requirements.
 
 ## Three sprint records
@@ -28,12 +28,12 @@ Each person supplies and approves their own section:
 
 | Member | Required statement | Current status |
 | --- | --- | --- |
-| Xu Yixian | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
-| Zheng Shitao | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
-| Li Sihan | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
-| Ou Ziran | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
-| Chang Ming | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
-| Liu Bo | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
+| 72610767 | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
+| 72610903 | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
+| 72610270 | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
+| 72610374 | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
+| 72610560 | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
+| 72610640 | Background/interests, actual contribution, reflection, evidence | Awaiting participant confirmation |
 
 Suggested reflection prompts: Which decision did you make and why? What failed in your own work? What did review or testing change? Which course concept affected the implementation? What would you do differently, using a concrete example?
 

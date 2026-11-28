@@ -38,9 +38,9 @@ Make a small change, run the relevant tests, then save it:
     git commit -m "feat: describe the change"
     git push -u origin feature/12-short-name
 
-Do not include passwords, API tokens, student IDs, or private personal data.
+The six team members are identified by their approved student IDs in this private repository. Exclude passwords, API tokens and any other private personal data.
 
-不要提交密码、API token、学号或不必要的个人信息。
+本私有仓库以经确认的六个学号标识组员。请勿提交密码、API token 或其他个人隐私信息。
 
 ### 4. Open a Pull Request / 创建 Pull Request
 

@@ -2,7 +2,7 @@
 
 Date: 2026-11-13 (Asia/Shanghai).
 
-This integration retains the five Weeks 4–8 records submitted by Liu Bo / `JamelNOB` in [PR #11](https://github.com/hardwork-xu/cs5351-team-project/pull/11), with student identifiers removed. Their first-person statements are the member's submitted accounts, not independently certified facts. This note supersedes the conflicting claims below; historical wording is retained to avoid silently replacing a member's testimony with new invented observations.
+This integration retains the five Weeks 4–8 records submitted by 72610640 / `JamelNOB` in [PR #11](https://github.com/hardwork-xu/cs5351-team-project/pull/11), with student identifiers removed. Their first-person statements are the member's submitted accounts, not independently certified facts. This note supersedes the conflicting claims below; historical wording is retained to avoid silently replacing a member's testimony with new invented observations.
 
 ## Commands and outputs
 
@@ -15,11 +15,11 @@ python -m contextforge verify --report .contextforge-output/smoke-normal/report.
 
 Outputs are `bundle.md` and `report.json`. Build returns 0 normally, 1 for a completed overflow/needs-review result, and 2 for a fatal input/configuration/security/write error. An intact overflow pair verifies successfully with exit 0 while retaining `compilation_status: overflow`. A changed bundle is rejected with exit 2.
 
-These are the actual interface and expected outcomes. They do not prove which commands Liu Bo previously ran. His original command/exit-code statements need original logs or his confirmation; no past test result is inferred from a corrected command. The fresh integration checks are separately recorded in [FINAL_VALIDATION](../../XuYixian/docs/FINAL_VALIDATION.md).
+These are the actual interface and expected outcomes. They do not prove which commands 72610640 previously ran. His original command/exit-code statements need original logs or his confirmation; no past test result is inferred from a corrected command. The fresh integration checks are separately recorded in [FINAL_VALIDATION](../../72610767/docs/FINAL_VALIDATION.md).
 
 ## Verified GitHub timeline
 
-- PR #8 merged into `feature/6-xuyixian-contextforge` on 2026-10-06 at 17:50 UTC (October 7 in Asia/Shanghai), not directly into main.
+- PR #8 merged into the head branch of PR #7 on 2026-10-06 at 17:50 UTC (October 7 in Asia/Shanghai), not directly into main.
 - PR #7 merged into main on 2026-10-22 at 15:58 UTC (October 22 at 23:58 in Asia/Shanghai). Thus both PRs were not already merged into main during the Week 7 period October 12–18.
 - The PR #9 approval by `JamelNOB` is dated October 29, after the Week 8 period October 19–25. Its visible smoke-test text is truncated; the approval exists, but that comment alone is not complete command/result evidence. Local test dates cannot be inferred from the review submission date.
 - The pilot contains three cases, not three reviewers. It requests two independent reviewers. It is outcome-hidden annotation, not a double-blind study.

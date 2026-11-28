@@ -14,9 +14,9 @@
 ### 1.1 已核对的事实
 
 - README 明确：推荐选题为 Task-Aware Agent Instruction Compiler，暂定，等待 Week 3 教授交流；当前没有产品代码或可执行测试。[R1]
-- Zheng Shitao 的 Week 3 文档要求本地 Python CLI、两类说明文件、显式任务与变更列表、保守保留、预算选择、引用/结构化冲突检查、Markdown/JSON 输出。[R2]
+- 72610903 的 Week 3 文档要求本地 Python CLI、两类说明文件、显式任务与变更列表、保守保留、预算选择、引用/结构化冲突检查、Markdown/JSON 输出。[R2]
 - PR #3 已合并，但其说明明确“合并文档不等于批准方案”。[R3]
-- PR #4 在核对时仍开放；当前 head 为 `eb40e1b4edc3aff4f463ccedf3e7496e0d5bef66`。其最新正文已列出两类文件，刘博表示“计划认领 B”，不是已确认分工。两个早先的 Copilot 线程仍未 resolved，但已 outdated；不能直接把旧评论当作当前正文仍遗漏格式的证明。[R4]
+- PR #4 在核对时仍开放；当前 head 为 `eb40e1b4edc3aff4f463ccedf3e7496e0d5bef66`。其最新正文已列出两类文件，72610640表示“计划认领 B”，不是已确认分工。两个早先的 Copilot 线程仍未 resolved，但已 outdated；不能直接把旧评论当作当前正文仍遗漏格式的证明。[R4]
 - 仓库要求 Issue → Branch → Commit/Test → PR → Review → Merge → Weekly Record；保留组员原材料，不重排周记录，不编造进度。[R1、R5]
 
 本轮任务是准备开发交接文件，没有向 GitHub 写入代码、创建任务、提交评审或合并 PR。执行代理必须再次检查实际工作区；新代码或新决议出现时保留并做差异说明，不拿本文旧快照覆盖它们。
@@ -649,7 +649,7 @@ v0.1 功能完成必须满足：两类文件、原文来源、保守选择、结
 ### 仓库依据（读取于 2026-09-21）
 
 - R1：README，main 快照中的“Current Status”“Team Workflow”。
-- R2：`week3_zheng shitao/ContextForge_待确认落实方案.md`，全篇，特别是范围、处理规则、模块、验收与两个NFR。
+- R2：`week3_72610903/ContextForge_待确认落实方案.md`，全篇，特别是范围、处理规则、模块、验收与两个NFR。
 - R3：PR #3，标题、状态及“合并不代表批准”的说明。
 - R4：PR #4 当前正文与 review threads；仅用于掌握模块意向和历史评审问题，不把它当正式分工决定。
 - R5：GITHUB-GUIDE.md，分支、PR、真实证据与周记录规则。
@@ -657,7 +657,7 @@ v0.1 功能完成必须满足：两类文件、原文来源、保守选择、结
 
 ```text
 R1 https://github.com/hardwork-xu/cs5351-team-project/blob/5b96a256a3e21c55a2ff5786b3d807204ea1a63d/README.md
-R2 https://github.com/hardwork-xu/cs5351-team-project/blob/5b96a256a3e21c55a2ff5786b3d807204ea1a63d/week3_zheng%20shitao/ContextForge_%E5%BE%85%E7%A1%AE%E8%AE%A4%E8%90%BD%E5%AE%9E%E6%96%B9%E6%A1%88.md
+R2 https://github.com/hardwork-xu/cs5351-team-project/commit/5b96a256a3e21c55a2ff5786b3d807204ea1a63d
 R3 https://github.com/hardwork-xu/cs5351-team-project/pull/3
 R4 https://github.com/hardwork-xu/cs5351-team-project/pull/4
 R5 https://github.com/hardwork-xu/cs5351-team-project/blob/5b96a256a3e21c55a2ff5786b3d807204ea1a63d/GITHUB-GUIDE.md

@@ -15,18 +15,18 @@ One file per week combines the meeting, discussion outcome and follow-up work. M
 
 ## Six-Member Overview / 六人三周活动总览
 
-The [郑世韬 week6 personal contribution](../members/week-06-zheng-shitao.md)
+The [72610903 week6 personal contribution](../members/week-06-72610903.md)
 records work performed on October 6–7. It is an individual contribution record;
 no Week 6 team meeting is claimed / 第六周个人续作见链接，未将个人工作记为组会。
 
 | Member / 成员 | Week 1 / 第一周 | Week 2 / 第二周 | Week 3-labelled work / 第三周材料 |
 | --- | --- | --- | --- |
-| Xu Yixian | [Three proposals / 三个方向](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md) | Meeting / 参加组会 | Topic confirmation and [proposal merge](https://github.com/hardwork-xu/cs5351-team-project/pull/3) / 定题与文档协调 |
-| Zheng Shitao | [Comparative research / 多方向调研](../archive/README.md) | Meeting / 参加组会 | [MVP, interfaces and evaluation / 落实方案](../members/week-03-zheng-shitao.md) |
-| Li Sihan | [Three tool proposals / 三个工具方向](../archive/week-01-li-sihan.md) | Meeting / 参加组会 | [EnvGuard research / 环境冲突调研](../archive/week-03-li-sihan-envguard.md) |
-| Ou Ziran | [Technical debt / 技术债方案](../archive/week-01-ou-ziran.md) | Meeting / 参加组会 | Meeting confirmed; no separate report / 参会，未见独立材料 |
-| Chang Ming | [RepoGuard / EnvGuard](../archive/week-01-chang-ming.md) | Meeting / 参加组会 | [Scope and evaluation / 范围与验证分析](../archive/week-03-chang-ming-envguard.md) |
-| Liu Bo | [ContextForge feasibility / 可行性分析](../archive/week-01-liu-bo.md) | Meeting / 参加组会 | [Reading/scope module proposal / 模块意向](../members/week-03-liu-bo.md) |
+| 72610767 | [Three proposals / 三个方向](https://github.com/hardwork-xu/cs5351-team-project/blob/0c26de519927a5adc47f5201ccc9f87e4c433b20/docs/topic-selection.md) | Meeting / 参加组会 | Topic confirmation and [proposal merge](https://github.com/hardwork-xu/cs5351-team-project/pull/3) / 定题与文档协调 |
+| 72610903 | [Comparative research / 多方向调研](../archive/README.md) | Meeting / 参加组会 | [MVP, interfaces and evaluation / 落实方案](../members/week-03-72610903.md) |
+| 72610270 | [Three tool proposals / 三个工具方向](../archive/week-01-72610270.md) | Meeting / 参加组会 | [EnvGuard research / 环境冲突调研](../archive/week-03-72610270-envguard.md) |
+| 72610374 | [Technical debt / 技术债方案](../archive/week-01-72610374.md) | Meeting / 参加组会 | Meeting confirmed; no separate report / 参会，未见独立材料 |
+| 72610560 | [RepoGuard / EnvGuard](../archive/week-01-72610560.md) | Meeting / 参加组会 | [Scope and evaluation / 范围与验证分析](../archive/week-03-72610560-envguard.md) |
+| 72610640 | [ContextForge feasibility / 可行性分析](../archive/week-01-72610640.md) | Meeting / 参加组会 | [Reading/scope module proposal / 模块意向](../members/week-03-72610640.md) |
 
 Week 2 has one collective discussion record; separate individual outputs have not been supplied. Week labels describe the source documents, not upload dates or completed code. September 21 submissions are recorded under Week 4 Monday.
 

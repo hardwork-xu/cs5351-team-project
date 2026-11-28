@@ -2,12 +2,12 @@
 
 ## Local functional checks / 本地功能验证
 
-The active suite lives in [`XuYixian/tests/`](../XuYixian/tests/). From the repository root, use Python 3.11+ in a virtual environment. Choose new output directories when rerunning the evaluations.
+The active suite lives in [`72610767/tests/`](../72610767/tests/). From the repository root, use Python 3.11+ in a virtual environment. Choose new output directories when rerunning the evaluations.
 
-活跃测试套件位于 [`XuYixian/tests/`](../XuYixian/tests/)。使用 Python 3.11 或更新版本，在虚拟环境中从仓库根目录执行以下命令。重复运行评估时，请换用新的输出目录。
+活跃测试套件位于 [`72610767/tests/`](../72610767/tests/)。使用 Python 3.11 或更新版本，在虚拟环境中从仓库根目录执行以下命令。重复运行评估时，请换用新的输出目录。
 
 ```text
-cd XuYixian
+cd 72610767
 python -m pip install -e ".[dev]"
 python -m pytest -q
 python -m evaluation.run --cases evaluation/cases.json --output .contextforge-output/synthetic-check
@@ -17,9 +17,9 @@ python -m evaluation.run --cases evaluation/real_cases/real_cases.cases.json --o
 ## CI and acceptance / 持续集成与验收
 
 - [GitHub Actions](../.github/workflows/contextforge.yml) runs the test suite and builds wheels. The three-OS compatibility jobs also check synthetic and frozen real cases and exercise the installed wheel.
-- [Final integration evidence](../XuYixian/docs/FINAL_VALIDATION.md) records 442 passed tests, 6 skips and 2 passed subtests on Windows on 2026-11-13. The full acceptance run passed 14 of 15 checks. Its measured p95 was 1126.808 ms against a 1000 ms target. Follow that record to reproduce full acceptance, including latency.
+- [Final integration evidence](../72610767/docs/FINAL_VALIDATION.md) records 442 passed tests, 6 skips and 2 passed subtests on Windows on 2026-11-13. The full acceptance run passed 14 of 15 checks. Its measured p95 was 1126.808 ms against a 1000 ms target. Follow that record to reproduce full acceptance, including latency.
 - [GitHub Actions](../.github/workflows/contextforge.yml) 运行测试并构建 wheel。三系统兼容性任务还验证合成案例、冻结真实案例，以及在干净环境中安装 wheel 后的运行情况。
-- [最终集成验证](../XuYixian/docs/FINAL_VALIDATION.md) 记录了 2026 年 11 月 13 日的 Windows 结果。442 项测试通过，6 项跳过，2 项子测试通过。完整验收通过 14 项，共 15 项。实测 p95 为 1126.808 ms，目标为 1000 ms。按该记录的复现步骤可运行含延迟测量的完整验收。
+- [最终集成验证](../72610767/docs/FINAL_VALIDATION.md) 记录了 2026 年 11 月 13 日的 Windows 结果。442 项测试通过，6 项跳过，2 项子测试通过。完整验收通过 14 项，共 15 项。实测 p95 为 1126.808 ms，目标为 1000 ms。按该记录的复现步骤可运行含延迟测量的完整验收。
 
 For each completed issue, record the behavior and requirement being verified, the command or procedure, the expected and observed results, and a link to the supporting CI run, log, screenshot or report.
 

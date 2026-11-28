@@ -1,0 +1,66 @@
+# TEMPLATE ONLY: files in 72610767/ci/ are not executed by GitHub Actions.
+# Activation requires a separately authorized repository-root change:
+# copy this file to .github/workflows/contextforge.yml.
+name: ContextForge verification
+
+on:
+  pull_request:
+    paths:
+      - "72610767/**"
+      - ".github/workflows/contextforge.yml"
+  push:
+    paths:
+      - "72610767/**"
+      - ".github/workflows/contextforge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: "72610767"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Test
+        run: python -m pytest -q --basetemp=.pytest-ci-tmp
+      - name: Build wheel
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+
+  synthetic-evaluation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "72610767"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e .
+      - name: Evaluate
+        run: >-
+          python -m evaluation.run
+          --cases evaluation/cases.json
+          --performance evaluation/performance_case.json
+          --output .contextforge-output/ci-evaluation
+      - name: Preserve raw evaluation output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-evaluation
+          path: 72610767/.contextforge-output/ci-evaluation/
+          include-hidden-files: true

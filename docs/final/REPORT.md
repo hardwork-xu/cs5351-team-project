@@ -2,9 +2,9 @@
 
 **CS5351 Software Engineering - final technical manuscript**
 
-**Team members:** Xu Yixian, Zheng Shitao, Li Sihan, Ou Ziran, Chang Ming, and Liu Bo. The repository identifies Xu Yixian as team leader. Student identifiers and the confirmed team name belong in the private course-submission cover, not the GitHub version. This manuscript consolidates technical material and documented repository evidence. Individual biographies, reflections, contribution weights, and missing meeting records remain participant-owned material; their absence is recorded in [TEAM_INPUTS.md](TEAM_INPUTS.md).
+**Team members:** 72610767, 72610903, 72610270, 72610374, 72610560, and 72610640. The repository identifies 72610767 as team leader. The repository uses the six approved student IDs. The private course cover also needs official names and the confirmed team name. This manuscript consolidates technical material and documented repository evidence. Individual biographies, reflections, contribution weights, and missing meeting records remain participant-owned material; their absence is recorded in [TEAM_INPUTS.md](TEAM_INPUTS.md).
 
-**Evidence boundary:** historical measurements below retain their dates and environments. The final integration rerun is recorded separately in [FINAL_VALIDATION.md](../../XuYixian/docs/FINAL_VALIDATION.md). A prepared protocol is not an executed human study, a repository contribution is not evidence of every planned activity, and this manuscript does not invent either.
+**Evidence boundary:** historical measurements below retain their dates and environments. The final integration rerun is recorded separately in [FINAL_VALIDATION.md](../../72610767/docs/FINAL_VALIDATION.md). A prepared protocol is not an executed human study, a repository contribution is not evidence of every planned activity, and this manuscript does not invent either.
 
 ## Abstract
 
@@ -62,7 +62,7 @@ Using shared parsing controls one source of experimental variation. If each meth
 
 ### 2.4 Reuse and attribution
 
-The active implementation under `XuYixian/` extends the team's earlier `week4_初版方案/` prototype. The provenance record identifies the earlier repository commit and describes which modules and tests were inherited. Parser, scope model, conservative selector, and viewer foundations were reused; later work hardened input handling, optimized selection accounting, restored complete demo inputs, bound report and bundle integrity, and improved evaluation evidence. The project therefore presents an evolution of a team artifact, not an independent implementation by one student.
+The active implementation under `72610767/` extends the team's earlier `week4_初版方案/` prototype. The provenance record identifies the earlier repository commit and describes which modules and tests were inherited. Parser, scope model, conservative selector, and viewer foundations were reused; later work hardened input handling, optimized selection accounting, restored complete demo inputs, bound report and bundle integrity, and improved evaluation evidence. The project therefore presents an evolution of a team artifact, not an independent implementation by one student.
 
 Third-party real-case instruction text is also reused material. The frozen corpus includes sources from Next.js, Jaeger, and uv, with pinned commits, file hashes, license copies, and the applicable NOTICE file. Those upstream maintainers are not course-team contributors, and the team does not claim authorship of their instructions. Including provenance and license material is part of making the benchmark reproducible. It allows a reader to distinguish synthetic policy examples created for this project from verbatim external instructions used to explore realistic source scope.
 
@@ -252,7 +252,7 @@ The repository's collaboration guide uses an Issue-to-branch-to-commit-and-test-
 
 Early records preserve several candidate developer-tool ideas rather than rewriting the history as if ContextForge had been selected immediately. The archived material includes technical-debt, contribution, documentation, and environment-related proposals. The current project brief records that the topic was selected in Week 3, with confirmation supplied by the team leader on September 21. The brief carefully distinguishes confirmed topic choice from technical details and work-package assignments that had not all been explicitly confirmed at that time.
 
-Zheng Shitao's Week 3 proposal made the bounded implementation more concrete through modules, interfaces, six proposed work packages, acceptance scenarios, and evaluation design. Issue 2 and PR 3 provide links to a documentation contribution. Their existence does not prove that every proposal was implemented or approved as a technical decision. Liu Bo's Week 3 material expresses interest in reading and scope matching. Other archived contributions remain visible and attributable even when their candidate topic was not selected.
+72610903's Week 3 proposal made the bounded implementation more concrete through modules, interfaces, six proposed work packages, acceptance scenarios, and evaluation design. Issue 2 and PR 3 provide links to a documentation contribution. Their existence does not prove that every proposal was implemented or approved as a technical decision. 72610640's Week 3 material expresses interest in reading and scope matching. Other archived contributions remain visible and attributable even when their candidate topic was not selected.
 
 The Week 4 prototype then supplies an implementation foundation. Its parser, scoping, selection, tests, and viewer show that the work progressed beyond a topic description. The later implementation explicitly cites this source rather than silently copying it under a new author. This is a practical application of reuse: the project can focus improvement on a bounded problem while preserving the original code and historical documentation. It also creates a responsibility to distinguish inherited behavior from newly validated behavior.
 
@@ -260,9 +260,9 @@ Available weekly records do not provide complete measured sprint estimates or a 
 
 ### 7.3 Sprint 2 evidence: quality and integration
 
-The ContextForge 0.2 work under `XuYixian/` adds a self-contained installable implementation and reproducible technical evidence. Issue 6 and PR 7 describe the delivery scope. The validation record captures both successful checks and failures encountered during the work. Missing demo inputs, platform-specific temporary-path handling, and localized Windows subprocess output each produced concrete remediation. Recording such failures provides stronger evidence of engineering practice than presenting only the final green test count.
+The ContextForge 0.2 work under `72610767/` adds a self-contained installable implementation and reproducible technical evidence. Issue 6 and PR 7 describe the delivery scope. The validation record captures both successful checks and failures encountered during the work. Missing demo inputs, platform-specific temporary-path handling, and localized Windows subprocess output each produced concrete remediation. Recording such failures provides stronger evidence of engineering practice than presenting only the final green test count.
 
-Zheng Shitao's follow-up adds Windows validation, compatibility CI, twelve pinned real-repository cases, byte-exact source validation, complete excluded-source assertions, and license material. The Windows test-helper fix captures command output as bytes where only the exit code is needed, avoiding an incorrect text-decoding assumption. This is a targeted repair to test infrastructure rather than a change to product semantics. The distinction matters because an environment-specific test warning should not be used as an excuse to weaken the compiler's filesystem safety policy.
+72610903's follow-up adds Windows validation, compatibility CI, twelve pinned real-repository cases, byte-exact source validation, complete excluded-source assertions, and license material. The Windows test-helper fix captures command output as bytes where only the exit code is needed, avoiding an incorrect text-decoding assumption. This is a targeted repair to test infrastructure rather than a change to product semantics. The distinction matters because an environment-specific test warning should not be used as an excuse to weaken the compiler's filesystem safety policy.
 
 The real-case builder work shows a second quality feedback loop. An initial set of new regression checks exposed provenance and exclusion-evidence defects; subsequent fixes preserved original bytes, rejected drift, and asserted every non-expected source. The recorded complete suite reached 354 passes and six Windows skips on October 7. The repository also records a successful six-job GitHub workflow for the associated code commit, covering operating-system and Python-version compatibility. Earlier prose saying that CI had not run remains historical context, while the later dated section establishes the newer state.
 
@@ -380,7 +380,7 @@ A preceding normal-execution run measured a mean of 1159.182 ms and p95 of 1299.
 
 Current real-case totals remain 216,004 bytes for the all-source baseline and 186,870 bytes for both path-only and ContextForge. The neutral comparison and lack of human relevance labels therefore remain unchanged. A separate actual demonstration records exit codes zero, zero, one, zero, two and zero for normal build, normal verification, overflow build, intact-overflow verification, tampered-copy rejection and original-pair re-verification. Its silent video explicitly identifies itself as an actual-output replay. A real viewer screenshot and an evidence-based process-improvement segment accompany the demonstration. These artifacts support reproducibility of the shown behavior; they do not establish a completed human study or authentic sprint attendance.
 
-The prepared delivery includes this manuscript in editable Markdown and LaTeX, an IEEEtran Computer Society journal-layout PDF, eight offline HTML slides with a seven-minute speaking script, a demonstration video, a deterministic source ZIP and per-file integrity hashes. Independent review responses, genuine sprint and meeting records, whole-team burndown, contribution agreements, reflections, biographies and the private team cover remain outstanding participant inputs. The final integration record is available at [Final validation](../../XuYixian/docs/FINAL_VALIDATION.md).
+The prepared delivery includes this manuscript in editable Markdown and LaTeX, an IEEEtran Computer Society journal-layout PDF, eight offline HTML slides with a seven-minute speaking script, a demonstration video, a deterministic source ZIP and per-file integrity hashes. Independent review responses, genuine sprint and meeting records, whole-team burndown, contribution agreements, reflections, biographies and the private team cover remain outstanding participant inputs. The final integration record is available at [Final validation](../../72610767/docs/FINAL_VALIDATION.md).
 
 ## 10. Threats to Validity and Limitations
 
@@ -412,7 +412,7 @@ Filesystem checks are conservative but are not a full sandbox. A hostile process
 
 ### 11.1 Reproducing a build
 
-A reviewer should begin with the active `XuYixian/` implementation, create a fresh Python environment, and install the package and declared development dependencies. Python 3.11 or newer is required. The supplied login demo offers a short deterministic task with explicit changed-file metadata. Each run uses a new output directory. The reviewer can inspect source lines in the report, compare included blocks with the bundle, and then invoke the read-only verifier on the saved pair.
+A reviewer should begin with the active `72610767/` implementation, create a fresh Python environment, and install the package and declared development dependencies. Python 3.11 or newer is required. The supplied login demo offers a short deterministic task with explicit changed-file metadata. Each run uses a new output directory. The reviewer can inspect source lines in the report, compare included blocks with the bundle, and then invoke the read-only verifier on the saved pair.
 
 The normal demonstration should be followed by two negative demonstrations. With a tiny budget, the build returns a review/overflow outcome while retaining protected content. The intact pair still verifies, and its compilation status remains overflow. In a separate copy, a same-length change to the bundle should cause verification failure. Rechecking the original pair demonstrates that the tamper test did not destroy the baseline evidence. These steps communicate the contract more clearly than an unexplained successful command.
 
@@ -432,7 +432,7 @@ New input-format support should be introduced with explicit uncertainty and reje
 
 The course requires presentation slides in Week 12 and the final report with source code in Week 13. Presentation formats may include HTML, slides, or video, with a seven-minute explanation of the main work. The assessment also calls for a demonstration video covering important end-to-end usage and actual process improvement. The technical manuscript is supplied in editable LaTeX and a reviewed IEEEtran Computer Society journal-layout PDF for the TSE report, alongside offline HTML slides and the actual-output demonstration video. A private cover still needs the confirmed team name and required student identifiers.
 
-The report's core technical text is accompanied by participant-owned appendices. Those include biographies, individual reflections, justified relative contributions, authentic sprint and meeting records, and whole-project burndown data. The repository copy must not expose student identifiers prohibited by its collaboration guide. The private course submission can contain required identifiers in the appropriate cover or administrative attachment. The team should verify the current course portal deadlines and upload slots rather than deriving a calendar date solely from week numbers.
+The report's core technical text is accompanied by participant-owned appendices. Those include biographies, individual reflections, justified relative contributions, authentic sprint and meeting records, and whole-project burndown data. The private repository uses the six approved student IDs as contributor labels. The private course submission can contain required identifiers in the appropriate cover or administrative attachment. The team should verify the current course portal deadlines and upload slots rather than deriving a calendar date solely from week numbers.
 
 ## 12. Conclusion
 
@@ -448,11 +448,11 @@ The project also illustrates software-engineering practice through bounded requi
 2. AGENTS.md, [official format documentation](https://agents.md/), accessed 2026-11-13.
 3. GitHub, [Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions), accessed 2026-11-13.
 4. H. Jiang, Q. Wu, C.-Y. Lin, Y. Yang, and L. Qiu, [LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](https://arxiv.org/abs/2310.05736), EMNLP 2023, arXiv:2310.05736.
-5. ContextForge team, [Architecture and requirements](../../XuYixian/docs/ARCHITECTURE.md), implementation contract.
-6. ContextForge team, [Provenance](../../XuYixian/docs/PROVENANCE.md), inherited implementation and changes.
-7. ContextForge team, [Validation](../../XuYixian/docs/VALIDATION.md), dated commands, results, environments, and limitations.
-8. ContextForge team, [Frozen real-case sources](../../XuYixian/evaluation/real_cases/SOURCES.md), corpus selection, provenance, and licenses.
-9. ContextForge team, [Human-review pilot](../../XuYixian/evaluation/human_review/README.md), prepared collection protocol.
+5. ContextForge team, [Architecture and requirements](../../72610767/docs/ARCHITECTURE.md), implementation contract.
+6. ContextForge team, [Provenance](../../72610767/docs/PROVENANCE.md), inherited implementation and changes.
+7. ContextForge team, [Validation](../../72610767/docs/VALIDATION.md), dated commands, results, environments, and limitations.
+8. ContextForge team, [Frozen real-case sources](../../72610767/evaluation/real_cases/SOURCES.md), corpus selection, provenance, and licenses.
+9. ContextForge team, [Human-review pilot](../../72610767/evaluation/human_review/README.md), prepared collection protocol.
 10. ContextForge team, [GitHub collaboration guide](../../GITHUB-GUIDE.md), review and privacy requirements.
 11. ContextForge team, [Weekly records](../weekly/README.md) and [personal follow-up evidence](../solo-progress.md), repository process evidence.
 12. IEEE, [Publication template selector](https://template-selector.ieee.org/secure/templateSelector/publicationType), select Transactions, IEEE Transactions on Software Engineering, Original Research, then Word or LaTeX as directed by the course.
@@ -461,14 +461,14 @@ The project also illustrates software-engineering practice through bounded requi
 
 | Claim | Inspectable evidence | Interpretation boundary |
 | --- | --- | --- |
-| Selection contract | `XuYixian/src/contextforge/` and tests | Explicit supported behavior, not universal semantics |
-| Historical acceptance | `XuYixian/evidence/summary.json`, `commands.json` | Dated source/environment only |
+| Selection contract | `72610767/src/contextforge/` and tests | Explicit supported behavior, not universal semantics |
+| Historical acceptance | `72610767/evidence/summary.json`, `commands.json` | Dated source/environment only |
 | Performance | `performance.json`, `perf-durations.json` | Fixed workload, machine-specific |
 | Kernel optimization | `selector-benchmark.json` | Kernel timing, same policy |
 | Real cases | `evaluation/real_cases/` | Pinned selected inputs, no human ground truth |
 | Human pilot | `evaluation/human_review/` | Prepared packet, no inferred responses |
 | Historical CI | [Run 37505404589](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) | Associated code commit only |
-| Current integration | [Final validation](../../XuYixian/docs/FINAL_VALIDATION.md) | Actual rerun results and source state |
+| Current integration | [Final validation](../../72610767/docs/FINAL_VALIDATION.md) | Actual rerun results and source state |
 | Participant evidence | [Team inputs](TEAM_INPUTS.md) | Genuine records required |
 
 ## Appendix B. Attribution and AI assistance

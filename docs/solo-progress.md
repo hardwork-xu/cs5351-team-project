@@ -1,4 +1,4 @@
-# solo-progress（郑世韬 / cloudwallker 个人续作进度）
+# solo-progress（72610903 / cloudwallker 个人续作进度）
 
 本文件只记录真实完成状态，供跨会话续作使用；不包含本机私密信息。所有结论来自实际运行，未经运行的检查标注"未验证"。
 
@@ -16,7 +16,7 @@
 
 本次改动文件：
 
-- `XuYixian/tests/test_remediation_r1.py`：`_make_link_dir` 中 `mklink` 子进程调用去掉 `text=True`。原因：中文 Windows 上 `cmd /c mklink` 输出 GBK 控制台文本，Astral 版 Python（UTF-8 模式默认开启）按 UTF-8 解码导致读取线程 `UnicodeDecodeError`，产生 2 个未处理线程异常警告（测试本身仍通过）。该函数只消费 `returncode` 与 `link.exists()`，按字节捕获即修复，全部区域设置下稳健。产品源码 `src/` 不生成子进程，无同类问题；其余 `subprocess` 调用（`tools/validate.py`、`evaluation/run.py` 等）或已带 `encoding="utf-8"`，或父子同为 `sys.executable` 编码一致，核实无需改动。
+- `72610767/tests/test_remediation_r1.py`：`_make_link_dir` 中 `mklink` 子进程调用去掉 `text=True`。原因：中文 Windows 上 `cmd /c mklink` 输出 GBK 控制台文本，Astral 版 Python（UTF-8 模式默认开启）按 UTF-8 解码导致读取线程 `UnicodeDecodeError`，产生 2 个未处理线程异常警告（测试本身仍通过）。该函数只消费 `returncode` 与 `link.exists()`，按字节捕获即修复，全部区域设置下稳健。产品源码 `src/` 不生成子进程，无同类问题；其余 `subprocess` 调用（`tools/validate.py`、`evaluation/run.py` 等）或已带 `encoding="utf-8"`，或父子同为 `sys.executable` 编码一致，核实无需改动。
 
 实际运行的命令与退出码：
 
@@ -32,7 +32,7 @@
 - NFR 2 确定性：35 次调用（5 预热 + 30 正式）bundle 哈希唯一、report 哈希唯一。
 - 源清单运行前后一致。
 
-日志和结果路径：本地 `XuYixian/.contextforge-output/windows-20261006-setup-01/`（install.log、pytest.log、validate.log）与 `XuYixian/.contextforge-output/windows-20261006-01/`（summary.json、commands.json、source-manifest.json、evaluation/、demos/、dist/ 等）。该目录被 `.gitignore` 排除，保留在本机；如需归档为仓库证据另行提交清理后的摘录。
+日志和结果路径：本地 `72610767/.contextforge-output/windows-20261006-setup-01/`（install.log、pytest.log、validate.log）与 `72610767/.contextforge-output/windows-20261006-01/`（summary.json、commands.json、source-manifest.json、evaluation/、demos/、dist/ 等）。该目录被 `.gitignore` 排除，保留在本机；如需归档为仓库证据另行提交清理后的摘录。
 
 已确认的限制：
 
@@ -43,14 +43,14 @@
 
 状态：配置完成，运行未验证（等待用户授权推送后才能获得真实运行链接）
 
-本次改动文件：新增 `.github/workflows/contextforge.yml`（改编自 `XuYixian/ci/verify.yml.example`，模板保留未动）。
+本次改动文件：新增 `.github/workflows/contextforge.yml`（改编自 `72610767/ci/verify.yml.example`，模板保留未动）。
 
 设计要点：
 
 - `tests` job：沿用模板的 Python 3.11/3.12/3.13 版本矩阵（ubuntu），pytest + wheel 构建。
-- `compat` job：ubuntu/windows/macos 三平台 × Python 3.12，bash shell 统一，默认工作目录 `XuYixian`；每平台执行 pytest、不带 `--performance` 的合成评估（已本地验证退出 0：`--performance` 为可选参数）、wheel 构建、干净 venv 安装 wheel 并运行 build/verify 演示（干净环境导入的是安装的 wheel，非源码树）。
+- `compat` job：ubuntu/windows/macos 三平台 × Python 3.12，bash shell 统一，默认工作目录 `72610767`；每平台执行 pytest、不带 `--performance` 的合成评估（已本地验证退出 0：`--performance` 为可选参数）、wheel 构建、干净 venv 安装 wheel 并运行 build/verify 演示（干净环境导入的是安装的 wheel，非源码树）。
 - 功能与性能分离：CI 不断言 p95 合同；完整 NFR 验收只在预先记录的参考环境运行（阶段一已在参考 Windows 机完成，p95 722.018 ms 通过），此决定写入 workflow 头部注释。无 `continue-on-error`。
-- artifact：`if: always()` 上传 `XuYixian/.contextforge-output/`（`include-hidden-files: true`，路径含 `XuYixian/` 前缀）；`if: failure()` 另存 pytest 临时目录。触发 paths 覆盖 `XuYixian/**`（含代码、测试、依赖 lock）与 workflow 文件自身。权限 `contents: read`，无 secret。
+- artifact：`if: always()` 上传 `72610767/.contextforge-output/`（`include-hidden-files: true`，路径含 `72610767/` 前缀）；`if: failure()` 另存 pytest 临时目录。触发 paths 覆盖 `72610767/**`（含代码、测试、依赖 lock）与 workflow 文件自身。权限 `contents: read`，无 secret。
 
 实际运行的命令与退出码：
 
@@ -66,10 +66,10 @@
 
 本次改动文件：
 
-- 新增 `XuYixian/evaluation/real_cases/real_cases.cases.json`（12 案例内嵌逐字快照内容）
-- 新增 `XuYixian/evaluation/real_cases/provenance.json`（仓库 URL、完整 commit SHA、每文件 SHA-256、每案例源 commit 及真实变更路径清单）
-- 新增 `XuYixian/evaluation/real_cases/SOURCES.md`（筛选记录、快照保真说明、任务出处、复跑命令、结果读法）
-- 新增 `XuYixian/tools/build_real_cases.py`（一次性构建器：从抓取缓存生成案例，changed_files 必须在源 commit 真实清单中，否则拒绝；现有框架可直接消费内嵌 files 格式，无需适配层改动）
+- 新增 `72610767/evaluation/real_cases/real_cases.cases.json`（12 案例内嵌逐字快照内容）
+- 新增 `72610767/evaluation/real_cases/provenance.json`（仓库 URL、完整 commit SHA、每文件 SHA-256、每案例源 commit 及真实变更路径清单）
+- 新增 `72610767/evaluation/real_cases/SOURCES.md`（筛选记录、快照保真说明、任务出处、复跑命令、结果读法）
+- 新增 `72610767/tools/build_real_cases.py`（一次性构建器：从抓取缓存生成案例，changed_files 必须在源 commit 真实清单中，否则拒绝；现有框架可直接消费内嵌 files 格式，无需适配层改动）
 
 案例来源（2026-10-06 钉住）：vercel/next.js `b22e5a29`（MIT）、jaegertracing/jaeger `e4fd10c9`（Apache-2.0）、astral-sh/uv `d9598746`（Apache-2.0）；每仓库 4 案例，任务与变更路径取自各仓库真实 commit（fix/feature/refactor/docs/test 各有覆盖）。筛选记录含排除原因（如 zed 许可证 NOASSERTION、deno/pip 等无受支持指令文件、rust 树截断仅记录）。jaeger 的 `.github/copilot-instructions.md` 为不受支持格式，如实记录而非改造。
 
@@ -84,7 +84,7 @@
 - 无显式可选策略时 contextforge 与 baseline_path 相同——符合设计，已在 SOURCES.md 说明；jg03（命中嵌套作用域）与 uv 系（仅根文件）三方法一致。
 - 字节结论不外推 token、费用或 AI 编程成功率。
 
-日志和结果路径：本地 `XuYixian/.contextforge-output/real-eval-20261006-01/`（metrics.json、assertions.json）及干跑目录；被 gitignore 排除，复跑命令见 SOURCES.md。
+日志和结果路径：本地 `72610767/.contextforge-output/real-eval-20261006-01/`（metrics.json、assertions.json）及干跑目录；被 gitignore 排除，复跑命令见 SOURCES.md。
 
 已确认的限制：案例为真实 commit 派生的设计输入，非观察到的真实用户工作负载；单轮单机运行；无人工相关性标签。
 
@@ -96,18 +96,18 @@
 
 本次改动文件：
 
-- `XuYixian/docs/VALIDATION.md`：追加"Follow-up delivery — Windows validation and real-repository cases (2026-10-06)"一节（Windows 14/14、p95 722.018 ms、346+6 跳过原因、mklink 测试修复、真实案例结果、CI 未运行声明、三类演示退出码、查看页未重测说明）；macOS 历史记录原文未动。
-- `XuYixian/docs/TECHNICAL_REPORT.md`：新增第 7 节 Follow-up delivery（继承 vs 新增、AI 协助方式、各结果注明环境）；原 1–6 节未动。
-- `XuYixian/docs/DEMO.md`：新增第 5 节 mismatch 演示（独立副本篡改、预期 exit 2、原证据不受影响）；原章节号顺序调整（原 5/6 节顺延为 6/7），演示词未改。
-- `XuYixian/docs/COURSE_PROGRESS.md`：追加 Follow-up status 一节（已完成项、仍需真人事项、"真实仓库案例≠观察到的用户研究"的定性）。
-- `XuYixian/docs/PROVENANCE.md`：追加 Follow-up changes 一节（4 项改动、署名规则不变）。
-- `XuYixian/README.md`：Verify 节加入真实案例命令、两个已记录环境、CI workflow 存在但未运行的声明。
+- `72610767/docs/VALIDATION.md`：追加"Follow-up delivery — Windows validation and real-repository cases (2026-10-06)"一节（Windows 14/14、p95 722.018 ms、346+6 跳过原因、mklink 测试修复、真实案例结果、CI 未运行声明、三类演示退出码、查看页未重测说明）；macOS 历史记录原文未动。
+- `72610767/docs/TECHNICAL_REPORT.md`：新增第 7 节 Follow-up delivery（继承 vs 新增、AI 协助方式、各结果注明环境）；原 1–6 节未动。
+- `72610767/docs/DEMO.md`：新增第 5 节 mismatch 演示（独立副本篡改、预期 exit 2、原证据不受影响）；原章节号顺序调整（原 5/6 节顺延为 6/7），演示词未改。
+- `72610767/docs/COURSE_PROGRESS.md`：追加 Follow-up status 一节（已完成项、仍需真人事项、"真实仓库案例≠观察到的用户研究"的定性）。
+- `72610767/docs/PROVENANCE.md`：追加 Follow-up changes 一节（4 项改动、署名规则不变）。
+- `72610767/README.md`：Verify 节加入真实案例命令、两个已记录环境、CI workflow 存在但未运行的声明。
 - 根 `README.md`：当前进度追加 2026-10-06 中英文条目（唯一活跃代码入口、双平台验收、真实案例、CI 未运行）。
-- `src/README.md`、`tests/README.md`：指向 `XuYixian/` 活跃入口并给出最新运行数字。
+- `src/README.md`、`tests/README.md`：指向 `72610767/` 活跃入口并给出最新运行数字。
 - `docs/weekly/week-04.md`：追加 2026-10-06 补充记录，未改动原文，未将 9/22 组会标记为已召开。
 - 个人任务追踪表即本文件（`docs/solo-progress.md`）；个人进度图可随时由本表生成，本轮未生成图表文件。
 
-实际运行的命令与退出码（演示，日志 `XuYixian/.contextforge-output/windows-20261006-setup-01/demos.log`）：
+实际运行的命令与退出码（演示，日志 `72610767/.contextforge-output/windows-20261006-setup-01/demos.log`）：
 
 - 正常：`build --budget 4096` → 0；`verify` → 0（`compilation_status: ok`，1234 字节）。
 - overflow：`build --budget 1` → 1（有意）；两份产物完整写出，必需内容 1234 字节全保留；`verify` → 0 且如实显示 `compilation_status: overflow`。
@@ -119,7 +119,7 @@
 
 ## 阶段五 提交准备与 week6 修复（2026-10-07）
 
-贡献标注：**郑世韬 week6**（Zheng Shitao / `cloudwallker`）。
+贡献标注：**72610903 week6**（72610903 / `cloudwallker`）。
 用户已明确授权修复并推送；个人分支以 PR #7 的固定 head 为基线。
 
 GLM 最初实施产生五个未推送个人提交：`703fba7`、`3d6ad9e`、`2cfd798`、
@@ -130,7 +130,7 @@ week6 个人提交，远端已有历史及原成员提交保持不变。备份�
 本轮实际修复：
 
 - 添加固定提交的 Next.js MIT、Jaeger Apache-2.0/NOTICE、uv Apache-2.0
-  原文与来源哈希，见 `XuYixian/evaluation/real_cases/third_party/`。
+  原文与来源哈希，见 `72610767/evaluation/real_cases/third_party/`。
 - 构建器用同一原始字节生成嵌入文本、SHA-256 和长度；核对固定来源清单，
   拒绝换行转换、内容变化、pin 或任务记录漂移。
 - 十二案例增加所有非预期指令来源的排除断言，补充八项回归测试。
@@ -159,8 +159,8 @@ week6 个人提交，远端已有历史及原成员提交保持不变。备份�
 上游虚构 DCO 示例及依法保留的上游版权信息保留，原始执行日志与本机缓存不提交。
 
 推送前检查候选文件、实际 index 和整理后的待推提交，固定 SHA 推送到个人分支。
-PR #7 未合并期间，续作 PR 的 base 为 `feature/6-xuyixian-contextforge`；
-PR 标题和说明标注“郑世韬 week6”，等待真实组员审核后决定合并。
+PR #7 未合并期间，续作 PR 以 PR #7 的开发分支为目标；
+PR 标题和说明标注“72610903 week6”，等待真实组员审核后决定合并。
 
 仍未验证/待人工事项：
 
@@ -172,9 +172,9 @@ PR 标题和说明标注“郑世韬 week6”，等待真实组员审核后决�
 ## 发布与 CI 实跑记录（2026-10-07）
 
 - 修复代码提交：`2722e5c8cb7e7a1db812f616362555cf45cb3b9d`，
-  提交说明标注“郑世韬 week6”，已推送个人分支。
+  提交说明标注“72610903 week6”，已推送个人分支。
 - 已创建 [PR #8](https://github.com/hardwork-xu/cs5351-team-project/pull/8)，
-  标题及说明均标注“郑世韬 week6”，base 为 PR #7 分支；未自行合并。
+  标题及说明均标注“72610903 week6”，base 为 PR #7 分支；未自行合并。
 - 远端 SHA 与扫描提交一致；GitHub 返回作者和提交者均归属 `cloudwallker`。
 - [GitHub CI 实跑](https://github.com/hardwork-xu/cs5351-team-project/actions/runs/37505404589) **六个 jobs 全部 success**：三系统 Python 3.12
   执行全套测试、合成评估、十二个真实案例、wheel 安装及 build/verify；

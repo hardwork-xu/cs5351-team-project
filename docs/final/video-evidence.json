@@ -29,7 +29,7 @@
     "final_duration_seconds": 130,
     "base_sha256": "ec90d431a7a4b6ebc087e77240aa94b805d3056dfab761f689deac978c915497",
     "base_preserved_as": "demo-base-112s.mp4 (local workspace temporary storage)",
-    "base_generator": "XuYixian/tools/record_demo.py",
+    "base_generator": "72610767/tools/record_demo.py",
     "base_generator_does_not_generate_full_final_video": true,
     "append_card_generator": "one-time script outside repository; versioned Python source unchanged",
     "append_card_generator_sha256": "d111befdbc75708fcdac2f60eec19c39074589694f9dd5608af33801b32f2b8d",
@@ -53,10 +53,10 @@
       "p95_ms": 1126.808
     },
     "published_sources": [
-      "XuYixian/evidence/final/attempts.json",
-      "XuYixian/evidence/final/evaluation/performance.json",
-      "XuYixian/evidence/final/summary.json",
-      "XuYixian/docs/FINAL_VALIDATION.md"
+      "72610767/evidence/final/attempts.json",
+      "72610767/evidence/final/evaluation/performance.json",
+      "72610767/evidence/final/summary.json",
+      "72610767/docs/FINAL_VALIDATION.md"
     ],
     "reader_parse_calls": {
       "before": 200,

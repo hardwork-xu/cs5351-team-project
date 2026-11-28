@@ -4,7 +4,7 @@
 >
 > **Status / 状态:** Selected in Week 3; confirmation reported by the team leader on 2026-09-21 / 第三周已确认，组长于 9 月 21 日补充确认。
 
-This is Xu Yixian's original second proposal, previously called **ContextForge**. The topic is confirmed. Detailed MVP choices, work-package assignments and NFR thresholds below remain proposals until explicitly agreed; no specific professor feedback or vote count has been provided.
+This is 72610767's original second proposal, previously called **ContextForge**. The topic is confirmed. Detailed MVP choices, work-package assignments and NFR thresholds below remain proposals until explicitly agreed; no specific professor feedback or vote count has been provided.
 
 已确认的是选题方向。以下功能细节、分工和非功能指标仍需落实；没有提供的教授原话或投票结果不代写。另见 [Week 3 record / 第三周记录](weekly/week-03.md) 和 [archived alternatives / 未采用方向归档](archive/README.md)。
 
@@ -55,11 +55,11 @@ Two **proposed**, not yet achieved, non-functional requirements:
 
 ## Current Supporting Material / 当前落实材料
 
-- [Zheng Shitao: Week 3 implementation proposal](members/week-03-zheng-shitao.md) — proposed scope, interfaces, six work packages, test cases and evaluation.
-- [Liu Bo: Week 3 feasibility and module preparation](members/week-03-liu-bo.md) — supports this direction and expresses interest in work package B, reading and scope matching.
+- [72610903: Week 3 implementation proposal](members/week-03-72610903.md) — proposed scope, interfaces, six work packages, test cases and evaluation.
+- [72610640: Week 3 feasibility and module preparation](members/week-03-72610640.md) — supports this direction and expresses interest in work package B, reading and scope matching.
 - [Original research and archived alternatives](archive/README.md) — preserves all earlier topics and member contributions, including the EnvGuard research.
 
-这些原文保持不变。其中“待定”等表述反映作者当时的状态；最新选题状态以本页和第三周记录为准。Liu Bo 的工作包意向不等于已经正式分派。
+这些原文保持不变。其中“待定”等表述反映作者当时的状态；最新选题状态以本页和第三周记录为准。72610640 的工作包意向不等于已经正式分派。
 
 ## Decisions Still Needed / 接下来需要落实
 

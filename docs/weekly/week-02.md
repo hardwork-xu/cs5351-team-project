@@ -12,7 +12,7 @@ The team continued comparing the leader's and members' proposals for feasibility
 
 ## Team Activity / 小组工作
 
-Xu Yixian, Zheng Shitao, Li Sihan, Ou Ziran, Chang Ming and Liu Bo attended. The available evidence supports this collective topic discussion; no separate Week 2 individual outputs or speaking notes were supplied.
+72610767, 72610903, 72610270, 72610374, 72610560 and 72610640 attended. The available evidence supports this collective topic discussion; no separate Week 2 individual outputs or speaking notes were supplied.
 
 六人均参加组会。当前只有集体讨论信息，没有第二周逐人工作条目，因此不额外安排虚构的个人成果。
 

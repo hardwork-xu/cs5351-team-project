@@ -13,20 +13,20 @@ After the first two weeks' feasibility and innovation comparisons, the team sele
 
 ## Member Follow-Up / 个人材料与后续交流
 
-- **Xu Yixian:** confirmed the topic outcome and merged [PR #3](https://github.com/hardwork-xu/cs5351-team-project/pull/3), bringing the implementation proposal into the repository / 确认定题结果，合入落实方案文档。
-- **Zheng Shitao:** proposed the MVP, interfaces, work packages and evaluation; expressed interest in F or D / 提出落实方案，F 或 D 为个人意向。[Proposal](../members/week-03-zheng-shitao.md).
-- **Liu Bo:** supported ContextForge and proposed B, reading and scope matching / 支持当前方向，提出读取与作用域模块意向。[Note](../members/week-03-liu-bo.md).
-- **Chang Ming:** refined EnvGuard's scope and evaluation and described switching effort to the selected project / 比较替代方向并说明定题后转入正式项目。[Archived note](../archive/week-03-chang-ming-envguard.md).
-- **Li Sihan:** prepared EnvGuard research and possible validation cases / 整理环境冲突调研与验证设想。[Archived report](../archive/week-03-li-sihan-envguard.md).
-- **Ou Ziran:** attendance confirmed; no separate Week 3 individual report is available / 确认参会，未见第三周独立材料。
+- **72610767:** confirmed the topic outcome and merged [PR #3](https://github.com/hardwork-xu/cs5351-team-project/pull/3), bringing the implementation proposal into the repository / 确认定题结果，合入落实方案文档。
+- **72610903:** proposed the MVP, interfaces, work packages and evaluation; expressed interest in F or D / 提出落实方案，F 或 D 为个人意向。[Proposal](../members/week-03-72610903.md).
+- **72610640:** supported ContextForge and proposed B, reading and scope matching / 支持当前方向，提出读取与作用域模块意向。[Note](../members/week-03-72610640.md).
+- **72610560:** refined EnvGuard's scope and evaluation and described switching effort to the selected project / 比较替代方向并说明定题后转入正式项目。[Archived note](../archive/week-03-72610560-envguard.md).
+- **72610270:** prepared EnvGuard research and possible validation cases / 整理环境冲突调研与验证设想。[Archived report](../archive/week-03-72610270-envguard.md).
+- **72610374:** attendance confirmed; no separate Week 3 individual report is available / 确认参会，未见第三周独立材料。
 
-These are summaries of Week 3-labelled submissions, not attributed meeting speeches or accepted assignments. Chang, Li and Liu uploaded their notes on September 21; those actual submissions belong to [Week 4 Monday](week-04.md). The EnvGuard selection wording in Li's report is preserved and explained in the archive.
+These are summaries of Week 3-labelled submissions, not attributed meeting speeches or accepted assignments. 72610560, 72610270 and 72610640 uploaded their notes on September 21; those actual submissions belong to [Week 4 Monday](week-04.md). The EnvGuard selection wording in the report by 72610270 is preserved and explained in the archive.
 
 以上不作为逐人发言或已生效分工；标注第三周的材料如在第四周上传，仍保留实际提交日期。
 
 ## Repository Activity / 仓库活动
 
-On September 20, Zheng Shitao opened [Issue #2](https://github.com/hardwork-xu/cs5351-team-project/issues/2) and submitted the implementation proposal through [PR #3](https://github.com/hardwork-xu/cs5351-team-project/pull/3), merged by Xu Yixian. Merging a proposal records a documentation contribution, not proof of working code or technical approval.
+On September 20, 72610903 opened [Issue #2](https://github.com/hardwork-xu/cs5351-team-project/issues/2) and submitted the implementation proposal through [PR #3](https://github.com/hardwork-xu/cs5351-team-project/pull/3), merged by 72610767. Merging a proposal records a documentation contribution, not proof of working code or technical approval.
 
 9 月 20 日完成方案文档的提交与合并；不将文档合并写成代码完成或所有技术细节获批。
 
