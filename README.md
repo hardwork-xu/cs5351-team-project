@@ -93,7 +93,7 @@ Member documents have been moved into the appropriate folders, not discarded. Re
 
 **Issue → Branch → Commit and Test → PR → Review → Merge → Weekly Record**
 
-Team / 成员: 72610767 (leader), 72610903, 72610270, 72610374, 72610560 and 72610640.
+Team / 成员: 72610767, 72610903, 72610270, 72610374, 72610560 and 72610640.
 
 Confirm module ownership and acceptance criteria before development. Keep actual work, tests and remaining-work observations in the weekly record; the burndown files currently have no measured data.
 
