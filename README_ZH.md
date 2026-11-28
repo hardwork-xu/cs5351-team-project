@@ -51,6 +51,8 @@ flowchart LR
 
 ## 测试
 
+参见[双语测试指南](tests/README.md)，了解 GitHub Actions 的验证范围及如何复现本地性能验收。
+
 在 `XuYixian/` 运行：
 
 ```bash
