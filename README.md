@@ -2,9 +2,9 @@
 
 CS5351 Software Engineering · Six-member team project / 六人小组项目
 
-A local tool that prepares task-relevant instructions for an AI coding assistant, preserves mandatory rules, and explains its choices.
+A local tool that compiles task-relevant project instructions for an AI coding assistant. It preserves required rules, applies a byte budget and reports where each rule came from.
 
-根据当前编程任务整理必要的项目说明，保留重要规则，并解释每条规则的来源和处理理由。原选题名称：ContextForge。
+ContextForge 根据编程任务整理相关项目指令，保留必需规则，按字节预算生成指令包，并在报告中标明每条规则的来源和处理理由。
 
 English | [中文](README_ZH.md)
 
@@ -38,7 +38,8 @@ flowchart LR
 - [Course report](docs/final/REPORT.md), [PDF](docs/final/REPORT.pdf), [offline slides](docs/final/PRESENTATION.html) and [seven-minute script](docs/final/PRESENTATION.md)
 - [Actual demonstration video and evidence](docs/final/DEMO_VIDEO.md)
 - [Submission instructions](docs/SUBMISSION.md) and [Chinese course checklist](docs/final/SUBMISSION_ZH.md)
-- [Fresh integration verification](XuYixian/docs/FINAL_VALIDATION.md)
+- [Local tests and CI scope](tests/README.md)
+- [Final integration verification](XuYixian/docs/FINAL_VALIDATION.md)
 - [Human-review forms and result collection](XuYixian/evaluation/human_review/README.md)
 - [Team inputs still required](docs/final/TEAM_INPUTS.md) and [record corrections](docs/final/RECORD_CORRECTIONS.md)
 
